@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\PreparationStation;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
@@ -32,6 +33,7 @@ class UpdateCategoryRequest extends FormRequest
                 Rule::unique('categories')->where('restaurant_id', $this->route('restaurant')->id)->ignore($this->route('category')),
             ],
             'description' => ['sometimes', 'nullable', 'string', 'max:2000'],
+            'preparation_station' => ['sometimes', Rule::enum(PreparationStation::class)],
             'position' => ['sometimes', 'integer', 'min:0'],
             'is_active' => ['sometimes', 'boolean'],
         ];

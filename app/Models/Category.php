@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\PreparationStation;
 use Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,11 +10,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['restaurant_id', 'name', 'slug', 'description', 'position', 'is_active', 'archived_at'])]
+#[Fillable(['restaurant_id', 'name', 'slug', 'description', 'preparation_station', 'position', 'is_active', 'archived_at'])]
 class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */
     use HasFactory;
+
+    protected $attributes = [
+        'preparation_station' => 'kitchen',
+    ];
 
     public function restaurant(): BelongsTo
     {
@@ -28,6 +33,7 @@ class Category extends Model
     protected function casts(): array
     {
         return [
+            'preparation_station' => PreparationStation::class,
             'is_active' => 'boolean',
             'archived_at' => 'datetime',
         ];

@@ -15,7 +15,7 @@ class OrderController extends Controller
     public function index(OrderIndexRequest $request, Restaurant $restaurant): AnonymousResourceCollection
     {
         $orders = $restaurant->orders()
-            ->with(['restaurantTable', 'items.options'])
+            ->with(['restaurantTable', 'items.options', 'preparationStations'])
             ->when($request->filled('status'), fn ($query) => $query->where('preparation_status', $request->string('status')->toString()))
             ->when($request->filled('mode'), fn ($query) => $query->where('mode', $request->string('mode')->toString()))
             ->when($request->filled('table_id'), fn ($query) => $query->where('restaurant_table_id', $request->integer('table_id')))
@@ -34,7 +34,7 @@ class OrderController extends Controller
         $this->ensureBelongsToRestaurant($restaurant, $order);
         Gate::authorize('viewOrders', $restaurant);
 
-        return new OrderResource($order->load(['restaurantTable', 'items.options', 'statusHistories.user']));
+        return new OrderResource($order->load(['restaurantTable', 'items.options', 'preparationStations', 'statusHistories.user']));
     }
 
     private function ensureBelongsToRestaurant(Restaurant $restaurant, Order $order): void

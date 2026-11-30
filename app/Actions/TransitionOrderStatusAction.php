@@ -44,6 +44,22 @@ class TransitionOrderStatusAction
             };
 
             $lockedOrder->update(['preparation_status' => $status, ...$timestamps]);
+            $stationStatus = match ($status) {
+                'accepted' => 'accepted',
+                'preparing' => 'preparing',
+                'ready', 'served', 'completed' => 'ready',
+                'rejected', 'cancelled' => 'cancelled',
+                default => null,
+            };
+            if ($stationStatus !== null) {
+                $stationTimestamps = match ($stationStatus) {
+                    'accepted' => ['accepted_at' => now()],
+                    'preparing' => ['started_at' => now()],
+                    'ready' => ['ready_at' => now()],
+                    default => [],
+                };
+                $lockedOrder->preparationStations()->update(['status' => $stationStatus, ...$stationTimestamps]);
+            }
             $lockedOrder->statusHistories()->create([
                 'user_id' => $user->id,
                 'from_status' => $fromStatus,
@@ -51,7 +67,7 @@ class TransitionOrderStatusAction
                 'reason' => $reason,
             ]);
 
-            return $lockedOrder->load(['restaurantTable', 'items.options', 'statusHistories.user']);
+            return $lockedOrder->load(['restaurantTable', 'items.options', 'preparationStations', 'statusHistories.user']);
         });
 
         $this->recordAuditLog->handle($user, 'order.status_changed', $updatedOrder, $updatedOrder->restaurant, [

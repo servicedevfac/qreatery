@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Category;
 use App\Models\Restaurant;
+use App\PreparationStation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -26,6 +27,7 @@ class CategoryFactory extends Factory
             'name' => Str::title($name),
             'slug' => Str::slug($name).'-'.fake()->unique()->numberBetween(1, 99999),
             'description' => fake()->optional()->sentence(),
+            'preparation_station' => PreparationStation::Kitchen->value,
             'position' => 0,
             'is_active' => true,
             'archived_at' => null,

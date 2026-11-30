@@ -32,6 +32,7 @@ class OrderResource extends JsonResource
             'currency' => $this->currency,
             'table' => new RestaurantTableResource($this->whenLoaded('restaurantTable')),
             'items' => OrderItemResource::collection($this->whenLoaded('items')),
+            'preparation_stations' => OrderPreparationStationResource::collection($this->whenLoaded('preparationStations')),
             'status_history' => OrderStatusHistoryResource::collection($this->whenLoaded('statusHistories')),
             'accepted_at' => $this->accepted_at,
             'ready_at' => $this->ready_at,
