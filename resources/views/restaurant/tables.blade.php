@@ -1,14 +1,12 @@
 @php
-    $tables = $restaurant->restaurantTables()->whereNull('archived_at')->with(['qrCodes'])->orderBy('id')->get();
-    $takeawayQr = $restaurant->qrCodes()->where('type', 'takeaway')->where('status', 'active')->first();
-    $qrConfig = $restaurant->settings['qr_options'] ?? [];
-    
-    // Commandes actives par table pour identifier l'occupation en temps réel
-    $activeOrdersByTable = $restaurant->orders()
-        ->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready'])
-        ->whereNotNull('restaurant_table_id')
-        ->get()
-        ->groupBy('restaurant_table_id');
+    $demoService = $demoService ?? app(\App\Services\RestaurantDemoDataService::class);
+    $isDemoSession = $isDemoSession ?? $demoService->isDemoSession(auth()->user(), $restaurant);
+    $tablesData = $demoService->getTablesData($restaurant, $isDemoSession);
+
+    $tables = $tablesData['tables'];
+    $takeawayQr = $tablesData['takeawayQr'];
+    $qrConfig = $tablesData['qrConfig'];
+    $activeOrdersByTable = $tablesData['activeOrdersByTable'];
 @endphp
 
 <div class="space-y-6">
@@ -71,9 +69,8 @@
             <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 013-4.5V11a7 7 0 1114 0v1.5a5 5 0 013 4.5 4 4 0 01-4 4H7z"/></svg>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-bold text-gray-700 dark:text-gray-300">Teinte QR :</span>
+                    <span class="font-bold text-gray-700 dark:text-gray-300">Couleur du QR code :</span>
                     <span class="w-3.5 h-3.5 rounded-full inline-block border border-gray-300" style="background-color: {{ $qrConfig['qr_color'] ?? '#F97316' }}"></span>
-                    <span class="font-mono text-[11px] text-gray-500">{{ $qrConfig['qr_color'] ?? '#F97316' }}</span>
                 </div>
             </div>
         </div>
@@ -96,7 +93,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Accès Comptoir / Devanture</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Actif</span>
                 </div>
-                <h4 class="font-bold text-base text-brand-text dark:text-white mt-1">QR Code « À Emporter » (Takeaway)</h4>
+                <h4 class="font-bold text-base text-brand-text dark:text-white mt-1">QR code « À emporter »</h4>
                 <p class="text-xs text-gray-500 mt-0.5 max-w-lg">
                     Placez ce QR Code au comptoir ou sur votre devanture. Les clients le scannent pour commander à emporter sans être rattachés à une table.
                 </p>

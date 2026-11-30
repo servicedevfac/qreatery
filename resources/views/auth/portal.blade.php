@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#F97316">
 
-    <title>Connexion — {{ config('app.name', 'Qreatery') }}</title>
+    <title>Connexion · Qreatery</title>
 
     @fonts
 

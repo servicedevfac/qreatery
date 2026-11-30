@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Models\Restaurant;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -31,7 +32,7 @@ class ReportSummarySheet implements FromArray, WithHeadings, WithTitle
             ['Encaissé (unité mineure)', $payments['charged_minor']],
             ['Remboursé (unité mineure)', $payments['refunded_minor']],
             ['Net collecté (unité mineure)', $payments['net_collected_minor']],
-            ['Devise', $payments['currency']],
+            ['Devise', Restaurant::currencyLabelFor($payments['currency'])],
         ];
     }
 

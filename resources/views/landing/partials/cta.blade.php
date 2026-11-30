@@ -1,4 +1,4 @@
-<section class="py-16 sm:py-24 bg-[#0B0F19] relative overflow-hidden">
+<section class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] relative overflow-hidden">
     <!-- Fond lumineux stylisé -->
     <div class="absolute inset-0 bg-radial-[at_center] from-brand-orange/15 via-transparent to-transparent -z-10" aria-hidden="true"></div>
 

@@ -1,4 +1,4 @@
-<section id="showcase" class="py-16 sm:py-24 bg-[#0B0F19] border-t border-gray-800/80">
+<section id="showcase" class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] border-t border-gray-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- En-tête de section -->
@@ -107,7 +107,7 @@
                         </ul>
                         <div class="pt-2">
                             <a
-                                href="/?restaurant=restaurant-demo"
+                                href="/?restaurant=restaurant-repos"
                                 class="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm"
                             >
                                 <span>Tester le menu client en direct</span>
@@ -144,10 +144,8 @@
 
                             <!-- Carte produit 1 -->
                             <div class="bg-[#111827] border border-gray-800 rounded-brand p-3 flex gap-3 items-center">
-                                <div class="w-16 h-16 rounded-brand bg-brand-orange/20 border border-brand-orange/30 flex items-center justify-center text-brand-orange shrink-0">
-                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                                    </svg>
+                                <div class="w-16 h-16 rounded-brand bg-gradient-to-br from-amber-500/40 via-orange-600/30 to-red-700/30 border border-brand-orange/30 flex items-center justify-center text-4xl shrink-0" role="img" aria-label="Photo du plat : poulet braisé et alloco">
+                                    <span aria-hidden="true">🍗</span>
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="text-xs font-bold text-white truncate">Poulet Braisé & Alloco</div>
@@ -159,10 +157,8 @@
 
                             <!-- Carte produit 2 -->
                             <div class="bg-[#111827] border border-gray-800 rounded-brand p-3 flex gap-3 items-center">
-                                <div class="w-16 h-16 rounded-brand bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                    </svg>
+                                <div class="w-16 h-16 rounded-brand bg-gradient-to-br from-rose-600/40 via-fuchsia-700/30 to-red-900/30 border border-rose-500/30 flex items-center justify-center text-4xl shrink-0" role="img" aria-label="Photo de la boisson : jus de bissap">
+                                    <span aria-hidden="true">🍹</span>
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="text-xs font-bold text-white truncate">Jus de Bissap Maison</div>
@@ -211,11 +207,11 @@
                             </li>
                             <li class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                                Orange : 15 à 30 min d'attente
+                                Orange : 15 à 45 min d'attente
                             </li>
                             <li class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
-                                Rouge clignotant : Alerte de retard critique (+45 min)
+                                Rouge clignotant : plus de 45 min d'attente
                             </li>
                         </ul>
                         <div class="pt-2">
@@ -240,7 +236,7 @@
                             </div>
                             <div class="flex items-center gap-2 text-[11px] text-gray-400">
                                 <span class="flex items-center gap-1">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> WebSocket Reverb OK
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Connecté
                                 </span>
                             </div>
                         </div>
@@ -346,15 +342,15 @@
                                 <div class="text-gray-400 font-semibold border-b border-gray-800 pb-1">Lignes du ticket</div>
                                 <div class="flex justify-between text-gray-200">
                                     <span>1x Poulet braisé</span>
-                                    <span class="font-mono">4 500 F</span>
+                                    <span class="font-mono">4 500 FCFA</span>
                                 </div>
                                 <div class="flex justify-between text-gray-200">
                                     <span>2x Alloco mûres</span>
-                                    <span class="font-mono">2 000 F</span>
+                                    <span class="font-mono">2 000 FCFA</span>
                                 </div>
                                 <div class="flex justify-between text-gray-200">
                                     <span>2x Jus de Gingembre</span>
-                                    <span class="font-mono">2 000 F</span>
+                                    <span class="font-mono">2 000 FCFA</span>
                                 </div>
                                 <div class="pt-2 border-t border-gray-800 flex justify-between font-bold text-white">
                                     <span>Total Net</span>
@@ -447,7 +443,7 @@
                         <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
                             <div class="bg-[#111827] p-3 rounded-brand border border-gray-800">
                                 <div class="text-[10px] text-gray-400 font-semibold">Chiffre du jour</div>
-                                <div class="text-xs sm:text-sm font-black text-white font-mono mt-1">185 000 F</div>
+                                <div class="text-xs sm:text-sm font-black text-white font-mono mt-1">185 000 FCFA</div>
                                 <div class="text-[9px] text-emerald-400 font-bold mt-0.5">Encaissé</div>
                             </div>
                             <div class="bg-[#111827] p-3 rounded-brand border border-gray-800">
@@ -457,7 +453,7 @@
                             </div>
                             <div class="bg-[#111827] p-3 rounded-brand border border-gray-800">
                                 <div class="text-[10px] text-gray-400 font-semibold">Panier moyen</div>
-                                <div class="text-xs sm:text-sm font-black text-white font-mono mt-1">6 600 F</div>
+                                <div class="text-xs sm:text-sm font-black text-white font-mono mt-1">6 600 FCFA</div>
                                 <div class="text-[9px] text-gray-400 mt-0.5">Par table</div>
                             </div>
                         </div>

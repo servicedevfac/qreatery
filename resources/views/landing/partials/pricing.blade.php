@@ -1,11 +1,11 @@
 @php
-    // Récupération des plans dynamiques ou fallback conforme aux seeds officiels du projet
+    // Plans dynamiques, ou formules par défaut alignées sur les seeds du projet
     $displayPlans = (isset($plans) && count($plans) > 0) ? $plans : [
         [
             'name' => 'Formule Starter',
             'slug' => 'starter',
             'description' => 'Idéal pour les petits restaurants et bars démarrant avec les commandes par QR code.',
-            'price_formatted' => '15 000 FCFA',
+            'price_formatted' => '15 000',
             'period' => 'par mois',
             'is_featured' => false,
             'limits' => 'Jusqu\'à 5 employés • 10 tables',
@@ -20,13 +20,13 @@
             'name' => 'Formule Pro',
             'slug' => 'pro',
             'description' => 'La solution complète pour restaurants dynamiques : KDS cuisine temps réel et caisse POS.',
-            'price_formatted' => '35 000 FCFA',
+            'price_formatted' => '35 000',
             'period' => 'par mois',
             'is_featured' => true,
             'limits' => 'Jusqu\'à 20 employés • 40 tables',
             'features' => [
                 'Prise de commande QR table & à emporter',
-                'Écran cuisine KDS en temps réel (WebSocket)',
+                'Écran cuisine : les commandes arrivent instantanément',
                 'Caisse tactile POS et division de note',
                 'Paiements Espèces, Mobile Money et Cartes',
                 'Rapports financiers et exports PDF/XLSX',
@@ -37,7 +37,7 @@
             'name' => 'Formule Entreprise',
             'slug' => 'enterprise',
             'description' => 'Accompagnement sur-mesure pour franchises, groupes et établissements à fort volume.',
-            'price_formatted' => '75 000 FCFA',
+            'price_formatted' => '75 000',
             'period' => 'par mois',
             'is_featured' => false,
             'limits' => 'Jusqu\'à 100 employés • 200 tables',
@@ -52,7 +52,7 @@
     ];
 @endphp
 
-<section id="pricing" class="py-16 sm:py-24 bg-[#0B0F19] border-t border-gray-800/80">
+<section id="pricing" class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] border-t border-gray-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- En-tête de section -->
@@ -82,8 +82,7 @@
                         $limitsStr = $plan['limits'];
                         $planFeatures = $plan['features'];
                     } else {
-                        $priceUnits = number_format($plan->price_minor / 100, 0, ',', ' ');
-                        $priceStr = $priceUnits . ' ' . $plan->currency;
+                        $priceStr = number_format($plan->price_minor / 100, 0, ',', ' ');
                         $limitsStr = 'Jusqu\'à ' . ($plan->limits['employees'] ?? 10) . ' employés • ' . ($plan->limits['tables'] ?? 20) . ' tables';
                         $planFeatures = is_array($plan->features) ? $plan->features : [];
                     }
@@ -106,9 +105,9 @@
 
                         <!-- Prix -->
                         <div class="pt-4 border-t border-gray-800/80">
-                            <div class="flex items-baseline gap-1.5">
-                                <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">{{ $priceStr }}</span>
-                                <span class="text-xs text-gray-400 font-medium">/ mois</span>
+                            <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                                <span class="text-3xl lg:text-4xl font-extrabold text-white font-mono tracking-tight whitespace-nowrap">{{ $priceStr }}</span>
+                                <span class="text-sm font-bold text-gray-300 whitespace-nowrap">FCFA <span class="text-xs text-gray-400 font-medium">/ mois</span></span>
                             </div>
                             <div class="text-[11px] text-brand-orange font-semibold mt-1">
                                 {{ $limitsStr }}
@@ -130,12 +129,22 @@
 
                     <!-- Bouton CTA du plan -->
                     <div class="pt-8 mt-6 border-t border-gray-800/80">
+                        @php
+                            $contactEmail = config('qreatery.contact.email');
+                            $contactWhatsapp = preg_replace('/\D+/', '', (string) config('qreatery.contact.whatsapp'));
+                            $planRequestMessage = "Bonjour, je souhaite souscrire à la {$planName} de Qreatery pour mon restaurant.";
+                            $planRequestUrl = $contactWhatsapp
+                                ? 'https://wa.me/' . $contactWhatsapp . '?text=' . rawurlencode($planRequestMessage)
+                                : 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Souscription — ' . $planName) . '&body=' . rawurlencode($planRequestMessage);
+                        @endphp
                         <a
-                            href="/login"
+                            href="{{ $planRequestUrl }}"
+                            @if($contactWhatsapp) target="_blank" rel="noopener" @endif
                             class="w-full block text-center py-3 px-4 rounded-brand text-xs font-bold transition-all {{ $isPro ? 'bg-brand-orange hover:bg-brand-orange-dark text-white shadow-md' : 'bg-gray-800 hover:bg-gray-700 text-white' }}"
                         >
                             Choisir cette formule
                         </a>
+                        <p class="mt-2 text-center text-[11px] text-gray-500">Notre équipe vous recontacte pour activer votre compte.</p>
                     </div>
 
                 </div>
@@ -147,7 +156,7 @@
         <div class="mt-12 text-center text-xs text-gray-400 max-w-xl mx-auto space-y-1">
             <p class="flex items-center justify-center gap-1.5">
                 <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>Tous les tarifs sont indiqués en Francs CFA (XOF) hors taxes applicables.</span>
+                <span>Tous les tarifs sont indiqués en francs CFA (FCFA), hors taxes applicables.</span>
             </p>
             <p>Aucun frais d'installation masqué. Assistance et formation au démarrage incluses.</p>
         </div>

@@ -41,7 +41,7 @@
             <td class="number">{{ number_format($report['payments']['charged_minor'] / 100, 2, ',', ' ') }}</td>
             <td class="number">{{ number_format($report['payments']['refunded_minor'] / 100, 2, ',', ' ') }}</td>
             <td class="number">{{ number_format($report['payments']['net_collected_minor'] / 100, 2, ',', ' ') }}</td>
-            <td>{{ $report['payments']['currency'] }}</td>
+            <td>{{ \App\Models\Restaurant::currencyLabelFor($report['payments']['currency']) }}</td>
         </tr>
     </table>
 
@@ -52,7 +52,7 @@
             <tr>
                 <td>{{ $product['product_name'] }}</td>
                 <td class="number">{{ $product['quantity'] }}</td>
-                <td class="number">{{ number_format($product['revenue_minor'] / 100, 2, ',', ' ') }} {{ $report['payments']['currency'] }}</td>
+                <td class="number">{{ number_format($product['revenue_minor'] / 100, 2, ',', ' ') }} {{ \App\Models\Restaurant::currencyLabelFor($report['payments']['currency']) }}</td>
             </tr>
         @empty
             <tr><td colspan="3">Aucune vente pour cette période.</td></tr>

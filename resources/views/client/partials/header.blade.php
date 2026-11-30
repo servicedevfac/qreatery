@@ -2,12 +2,17 @@
     <div class="max-w-md mx-auto flex items-center justify-between gap-3">
         <!-- Logo et nom du restaurant -->
         <div class="flex items-center gap-2.5 min-w-0">
+            @php $initialRestaurantName = $clientRestaurant->name ?? null; @endphp
             <div id="client-restaurant-logo" class="w-10 h-10 rounded-brand bg-brand-orange text-white flex items-center justify-center font-black text-xl shadow-sm shrink-0 overflow-hidden">
-                <span id="client-restaurant-initial">R</span>
+                <span id="client-restaurant-initial">{{ $initialRestaurantName ? mb_strtoupper(mb_substr($initialRestaurantName, 0, 1)) : 'Q' }}</span>
             </div>
             <div class="min-w-0">
                 <h1 id="client-restaurant-name" class="text-sm font-bold truncate leading-tight text-brand-text dark:text-white">
-                    Chargement...
+                    @if($initialRestaurantName)
+                        {{ $initialRestaurantName }}
+                    @else
+                        <span class="inline-block h-4 w-32 rounded bg-gray-200 dark:bg-gray-800 animate-pulse align-middle" aria-label="Chargement du restaurant"></span>
+                    @endif
                 </h1>
                 <div class="flex items-center gap-1.5 mt-0.5">
                     <span id="client-table-badge" class="hidden text-[11px] font-semibold text-brand-orange bg-brand-orange/10 px-2 py-0.5 rounded-full border border-brand-orange/20">
@@ -24,7 +29,7 @@
         <div class="flex items-center gap-2 shrink-0">
             <!-- Accès rapide Espace Gestion Propriétaire / Staff -->
             <a
-                href="/?view=restaurant&restaurant={{ request('restaurant', 'restaurant-demo') }}"
+                href="/?view=restaurant&restaurant={{ request('restaurant', 'restaurant-repos') }}"
                 class="touch-target p-2 rounded-brand bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border text-gray-500 hover:text-brand-orange dark:text-gray-400 dark:hover:text-brand-orange transition-colors focus-ring"
                 title="Accéder à l'espace de gestion restaurant (Propriétaire / Personnel)"
                 aria-label="Espace de gestion restaurant"

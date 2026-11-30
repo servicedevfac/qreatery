@@ -33,7 +33,10 @@ class BuildRestaurantReportAction
         $chargesMinor = (int) (clone $payments)->where('type', 'charge')->sum('amount_minor');
         $refundsMinor = (int) (clone $payments)->where('type', 'refund')->sum('amount_minor');
         $orderCount = (clone $orders)->count();
-        $averageBasketMinor = $orderCount === 0 ? 0 : (int) round((float) (clone $orders)->avg('total_minor'));
+        $billableOrders = (clone $orders)->whereNotIn('preparation_status', ['cancelled', 'rejected']);
+        $salesMinor = (int) (clone $billableOrders)->sum('total_minor');
+        $billableOrderCount = (clone $billableOrders)->count();
+        $averageBasketMinor = $billableOrderCount === 0 ? 0 : (int) round($salesMinor / $billableOrderCount);
         $preparationDurations = (clone $orders)
             ->whereNotNull('accepted_at')
             ->whereNotNull('ready_at')
@@ -80,6 +83,7 @@ class BuildRestaurantReportAction
                 'completed' => (clone $orders)->where('preparation_status', 'completed')->count(),
                 'cancelled' => (clone $orders)->where('preparation_status', 'cancelled')->count(),
                 'rejected' => (clone $orders)->where('preparation_status', 'rejected')->count(),
+                'sales_minor' => $salesMinor,
                 'average_basket_minor' => $averageBasketMinor,
                 'by_mode' => $ordersByMode->all(),
                 'average_preparation_seconds' => $preparationDurations->isEmpty() ? null : (int) round($preparationDurations->average()),

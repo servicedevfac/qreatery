@@ -1,4 +1,4 @@
-<section class="py-16 sm:py-24 bg-[#0B0F19] border-t border-gray-800/80">
+<section class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] border-t border-gray-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- En-tête de section -->

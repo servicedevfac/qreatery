@@ -25,8 +25,8 @@ class UserSeeder extends Seeder
         ])->delete();
 
         // 1. Super-Administrateur Plateforme SaaS
-        $admin = User::query()->firstOrNew(['email' => 'admin@qreatery.test']);
-        $admin->name = 'Super Administrateur Qreatery';
+        $admin = User::query()->firstOrNew(['email' => 'admin@repos.test']);
+        $admin->name = 'Super Administrateur repos';
         $admin->password = $password;
         $admin->is_active = true;
         $admin->email_verified_at = now();
@@ -34,8 +34,8 @@ class UserSeeder extends Seeder
         $admin->save();
 
         // 2. Propriétaire du Restaurant
-        $owner = User::query()->firstOrNew(['email' => 'owner@qreatery.test']);
-        $owner->name = 'Alexandre Danho (Propriétaire)';
+        $owner = User::query()->firstOrNew(['email' => 'owner@repos.test']);
+        $owner->name = 'Alexandre Danho';
         $owner->password = $password;
         $owner->is_active = true;
         $owner->email_verified_at = now();
@@ -43,8 +43,8 @@ class UserSeeder extends Seeder
         $owner->save();
 
         // 3. Manager / Responsable de Salle
-        $manager = User::query()->firstOrNew(['email' => 'manager@qreatery.test']);
-        $manager->name = 'Marc Kouassi (Manager de Salle)';
+        $manager = User::query()->firstOrNew(['email' => 'manager@repos.test']);
+        $manager->name = 'Marc Kouassi';
         $manager->password = $password;
         $manager->is_active = true;
         $manager->email_verified_at = now();
@@ -52,8 +52,8 @@ class UserSeeder extends Seeder
         $manager->save();
 
         // 4. Caissier (Poste Caisse Tactile POS)
-        $cashier = User::query()->firstOrNew(['email' => 'cashier@qreatery.test']);
-        $cashier->name = 'Aminata Diallo (Caissière)';
+        $cashier = User::query()->firstOrNew(['email' => 'cashier@repos.test']);
+        $cashier->name = 'Aminata Diallo';
         $cashier->password = $password;
         $cashier->is_active = true;
         $cashier->email_verified_at = now();
@@ -61,8 +61,8 @@ class UserSeeder extends Seeder
         $cashier->save();
 
         // 5. Chef Cuisinier (Écran Cuisine KDS)
-        $cook = User::query()->firstOrNew(['email' => 'cook@qreatery.test']);
-        $cook->name = 'Chef Ibrahim Traoré (Cuisine KDS)';
+        $cook = User::query()->firstOrNew(['email' => 'cook@repos.test']);
+        $cook->name = 'Ibrahim Traoré';
         $cook->password = $password;
         $cook->is_active = true;
         $cook->email_verified_at = now();
@@ -70,8 +70,8 @@ class UserSeeder extends Seeder
         $cook->save();
 
         // 6. Serveur de Salle
-        $waiter = User::query()->firstOrNew(['email' => 'waiter@qreatery.test']);
-        $waiter->name = 'Jean-Luc Yao (Serveur de Salle)';
+        $waiter = User::query()->firstOrNew(['email' => 'waiter@repos.test']);
+        $waiter->name = 'Jean-Luc Yao';
         $waiter->password = $password;
         $waiter->is_active = true;
         $waiter->email_verified_at = now();

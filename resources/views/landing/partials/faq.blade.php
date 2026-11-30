@@ -1,4 +1,4 @@
-<section id="faq" class="py-16 sm:py-24 bg-[#0B0F19] border-t border-gray-800/80">
+<section id="faq" class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] border-t border-gray-800/80">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- En-tête de section -->
@@ -79,7 +79,7 @@
                     </span>
                 </button>
                 <div id="faq-answer-3" role="region" aria-labelledby="faq-question-3" class="hidden px-6 pb-5 pt-1 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-gray-800/80">
-                    Dès qu'une commande est confirmée (par le client à table ou par le serveur/caissier), elle apparaît instantanément sur l'écran cuisine KDS grâce à notre liaison WebSocket temps réel. Chaque bon affiche la table, les plats, les notes spéciales et un chronomètre d'attente avec alertes de couleur (vert, orange et rouge).
+                    Dès qu'une commande est confirmée (par le client à table ou par le serveur/caissier), elle apparaît instantanément sur l'écran cuisine KDS en temps réel, sans recharger la page. Chaque bon affiche la table, les plats, les notes spéciales et un chronomètre d'attente avec alertes de couleur (vert, orange et rouge).
                 </div>
             </div>
 

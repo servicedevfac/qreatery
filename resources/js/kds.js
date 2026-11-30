@@ -43,7 +43,7 @@ import { createRealtimeClient } from './realtime.js';
     function getDelaySeverity(elapsedMinutes) {
         if (elapsedMinutes < 15) {
             return {
-                label: `${elapsedMinutes}m`,
+                label: `${elapsedMinutes} min`,
                 badgeClass: 'bg-emerald-950/60 border-emerald-700/60 text-emerald-400',
                 cardBorder: 'border-brand-dark-border',
                 isUrgent: false,
@@ -51,7 +51,7 @@ import { createRealtimeClient } from './realtime.js';
         }
         if (elapsedMinutes < 30) {
             return {
-                label: `${elapsedMinutes}m`,
+                label: `${elapsedMinutes} min`,
                 badgeClass: 'bg-amber-950/60 border-amber-600/70 text-amber-400',
                 cardBorder: 'border-amber-700/40',
                 isUrgent: false,
@@ -59,7 +59,7 @@ import { createRealtimeClient } from './realtime.js';
         }
         if (elapsedMinutes <= 45) {
             return {
-                label: `${elapsedMinutes}m`,
+                label: `${elapsedMinutes} min`,
                 badgeClass: 'bg-orange-950/80 border-orange-500 text-orange-300 font-bold',
                 cardBorder: 'border-orange-500/70',
                 isUrgent: false,
@@ -67,7 +67,7 @@ import { createRealtimeClient } from './realtime.js';
         }
         // Retard critique > 45 minutes (Rouge clignotant EF-Cmd-04)
         return {
-            label: `RETARD (${elapsedMinutes}m)`,
+            label: `Retard ${elapsedMinutes} min`,
             badgeClass: 'bg-rose-950 border-rose-500 text-rose-300 font-black animate-pulse shadow-sm',
             cardBorder: 'border-rose-500 shadow-rose-950/40 shadow-lg',
             isUrgent: true,
@@ -86,7 +86,7 @@ import { createRealtimeClient } from './realtime.js';
         // Détection des paramètres d'URL
         const urlParams = new URLSearchParams(window.location.search);
         state.restaurantId = urlParams.get('restaurant_id') || null;
-        state.restaurantSlug = urlParams.get('restaurant') || 'restaurant-demo';
+        state.restaurantSlug = urlParams.get('restaurant') || 'restaurant-repos';
 
         // 1. Tenter de charger les restaurants de l'utilisateur pour vérifier la session
         const authOk = await resolveUserRestaurants();
@@ -300,7 +300,7 @@ import { createRealtimeClient } from './realtime.js';
                     document.getElementById('kds-error-message').textContent =
                         `Erreur ${response.status} lors de la récupération des commandes.`;
                 }
-                if (connLabel) connLabel.textContent = 'Connexion interrompue';
+                if (connLabel) connLabel.textContent = 'Hors ligne';
                 if (connBadge) {
                     connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-950/60 border border-rose-800 text-rose-400 text-xs font-semibold';
                 }
@@ -309,9 +309,15 @@ import { createRealtimeClient } from './realtime.js';
             }
 
             if (errorBanner) errorBanner.classList.add('hidden');
-            if (connLabel) connLabel.textContent = 'Temps réel actif';
-            if (connBadge) {
-                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-xs font-semibold';
+            // Le badge de connexion est piloté par initRealtime() : un chargement REST réussi ne prouve pas le temps réel.
+            // On efface seulement l'état « Hors ligne » laissé par une erreur précédente.
+            if (connLabel && connLabel.textContent === 'Hors ligne') {
+                connLabel.textContent = state.isDegraded ? 'Mise à jour auto' : 'En direct';
+                if (connBadge) {
+                    connBadge.className = state.isDegraded
+                        ? 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-700 text-amber-300 text-xs font-semibold whitespace-nowrap'
+                        : 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-xs font-semibold whitespace-nowrap';
+                }
             }
 
             const json = await response.json();
@@ -410,6 +416,19 @@ import { createRealtimeClient } from './realtime.js';
         }
     }
 
+    // Numéro court lisible en cuisine : « ORD-20261130-QQAED5 » devient « QQAED5 ».
+    function shortOrderNumber(order) {
+        const raw = String(order.number || order.id || '');
+        const parts = raw.split('-');
+        return parts.length > 1 ? parts[parts.length - 1] : raw;
+    }
+
+    // « 4 » devient « Table 4 » ; « Terrasse 1 » reste tel quel.
+    function formatTableLabel(table) {
+        const label = String(table?.label || table?.id || '--');
+        return /^\d+$/.test(label) ? `Table ${label}` : label;
+    }
+
     // Création du DOM pour un ticket de commande
     function createOrderCard(order) {
         const elapsed = getElapsedMinutes(order.created_at);
@@ -421,8 +440,8 @@ import { createRealtimeClient } from './realtime.js';
 
         const isTakeaway = order.mode === 'takeaway';
         const modeBadge = isTakeaway
-            ? '<span class="px-2.5 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wider bg-purple-950/80 text-purple-200 border border-purple-700/80 shadow-xs">À emporter</span>'
-            : `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wider bg-sky-950/80 text-sky-200 border border-sky-700/80 shadow-xs">Table ${escapeHtml(order.table?.label || order.table?.id || '--')}</span>`;
+            ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wide whitespace-nowrap bg-purple-950/80 text-purple-200 border border-purple-700/80 shadow-xs">À emporter</span>'
+            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wide whitespace-nowrap bg-sky-950/80 text-sky-200 border border-sky-700/80 shadow-xs">${escapeHtml(formatTableLabel(order.table))}</span>`;
 
         const createdDate = order.created_at ? new Date(order.created_at) : null;
         const timeReceived = createdDate ? createdDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
@@ -452,16 +471,16 @@ import { createRealtimeClient } from './realtime.js';
 
         card.innerHTML = `
             <!-- En-tête ticket -->
-            <div class="flex items-center justify-between gap-2 border-b border-gray-800/80 pb-2.5">
-                <div class="flex items-center gap-2">
-                    <h3 class="text-base font-black text-white font-mono tracking-tight">
-                        #${escapeHtml(order.number || order.id)}
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800/80 pb-2.5">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h3 class="text-base font-black text-white font-mono tracking-tight whitespace-nowrap" title="${escapeHtml(order.number || order.id)}">
+                        #${escapeHtml(shortOrderNumber(order))}
                     </h3>
                     ${modeBadge}
                 </div>
-                <div class="flex items-center gap-2">
-                    ${timeReceived ? `<span class="text-[11px] text-gray-400 font-mono hidden sm:inline">${timeReceived}</span>` : ''}
-                    <span class="px-2.5 py-0.5 rounded-md text-xs font-black font-mono border ${delayInfo.badgeClass} shadow-xs">
+                <div class="flex items-center gap-2 shrink-0">
+                    ${timeReceived ? `<span class="text-[11px] text-gray-400 font-mono hidden xl:inline">${timeReceived}</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-md text-xs font-black font-mono border whitespace-nowrap ${delayInfo.badgeClass} shadow-xs">
                         ${delayInfo.label}
                     </span>
                     <button type="button" class="btn-order-detail p-1 rounded hover:bg-gray-800 text-gray-400 hover:text-white transition-colors" title="Voir le détail complet" aria-label="Détail commande #${order.id}">
@@ -478,7 +497,7 @@ import { createRealtimeClient } from './realtime.js';
             ` : ''}
 
             <!-- Liste des articles commandés -->
-            <ul class="space-y-0.5 max-h-52 overflow-y-auto pr-1">
+            <ul class="space-y-0.5">
                 ${itemsHtml}
             </ul>
 
@@ -667,7 +686,7 @@ import { createRealtimeClient } from './realtime.js';
     function openRejectModal(order, targetStatus) {
         document.getElementById('kds-reject-order-id').value = order.id;
         document.getElementById('kds-reject-target-status').value = targetStatus;
-        document.getElementById('kds-reject-order-number').textContent = `#${order.number || order.id}`;
+        document.getElementById('kds-reject-order-number').textContent = `#${shortOrderNumber(order)}`;
         document.getElementById('kds-reject-reason').value = '';
         document.getElementById('kds-reject-reason-preset').value = '';
         document.getElementById('kds-reject-error')?.classList.add('hidden');
@@ -714,7 +733,7 @@ import { createRealtimeClient } from './realtime.js';
 
     // Détail complet d'une commande
     function openOrderDetailModal(order) {
-        document.getElementById('kds-detail-number').textContent = `#${order.number || order.id}`;
+        document.getElementById('kds-detail-number').textContent = `#${shortOrderNumber(order)}`;
         document.getElementById('kds-detail-status-badge').textContent = order.preparation_status;
         document.getElementById('kds-detail-mode').textContent = order.mode === 'takeaway' ? 'À emporter' : 'Sur place';
         document.getElementById('kds-detail-table').textContent = order.table ? `Table ${order.table.label || order.table.id}` : 'Sans table';
@@ -900,23 +919,27 @@ import { createRealtimeClient } from './realtime.js';
         const connBadge = document.getElementById('kds-connection-badge');
 
         function setBadgeConnected() {
-            if (connLabel) connLabel.textContent = 'Temps réel actif';
+            if (connLabel) connLabel.textContent = 'En direct';
             if (connBadge) {
-                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-xs font-semibold';
+                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-xs font-semibold whitespace-nowrap';
+                connBadge.title = 'Les nouvelles commandes apparaissent instantanément.';
             }
         }
 
+        // Liaison instantanée indisponible : l'écran se met à jour tout seul toutes les 10 secondes.
         function setBadgeDegraded() {
-            if (connLabel) connLabel.textContent = 'Secours actif (10s)';
+            if (connLabel) connLabel.textContent = 'Mise à jour auto';
             if (connBadge) {
-                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-600 text-amber-300 text-xs font-bold animate-pulse';
+                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-700 text-amber-300 text-xs font-semibold whitespace-nowrap';
+                connBadge.title = 'Les commandes sont actualisées automatiquement toutes les 10 secondes.';
             }
         }
 
         function setBadgeConnecting() {
-            if (connLabel) connLabel.textContent = 'Connexion en cours...';
+            if (connLabel) connLabel.textContent = 'Connexion…';
             if (connBadge) {
-                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-900 border border-gray-700 text-gray-400 text-xs font-medium';
+                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-900 border border-gray-700 text-gray-400 text-xs font-medium whitespace-nowrap';
+                connBadge.title = '';
             }
         }
 
@@ -924,7 +947,8 @@ import { createRealtimeClient } from './realtime.js';
             onStateChange(st) {
                 if (st === 'connected') {
                     setBadgeConnected();
-                } else if (st === 'connecting') {
+                } else if (st === 'connecting' && !state.isDegraded) {
+                    // En mode secours, on garde un libellé stable au lieu d'alterner à chaque tentative.
                     setBadgeConnecting();
                 }
             },
@@ -1028,7 +1052,7 @@ import { createRealtimeClient } from './realtime.js';
                         renderBoard();
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     }
 

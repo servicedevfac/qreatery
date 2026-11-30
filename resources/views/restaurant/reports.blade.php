@@ -1,6 +1,7 @@
 @php
-    $action = app(\App\Actions\BuildRestaurantReportAction::class);
-    $report = $action->handle($restaurant, []);
+    $demoService = $demoService ?? app(\App\Services\RestaurantDemoDataService::class);
+    $isDemoSession = $isDemoSession ?? $demoService->isDemoSession(auth()->user(), $restaurant);
+    $report = $demoService->getReportsData($restaurant, $isDemoSession);
 @endphp
 
 <div class="space-y-6">
@@ -28,16 +29,25 @@
 
     <!-- Grille des 4 Métriques Clés -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Net Collecté -->
+        <!-- Chiffre d'affaires & encaissements -->
+        @php
+            $salesMinor = $report['orders']['sales_minor'] ?? $report['payments']['net_collected_minor'];
+        @endphp
         <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg p-5 shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Chiffre d'Affaires Net</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Chiffre d'affaires</span>
             <div class="mt-3">
-                <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ number_format($report['payments']['net_collected_minor'] / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $report['payments']['currency'] }}</span>
+                <p class="text-2xl font-black text-brand-text dark:text-white whitespace-nowrap">
+                    {{ number_format($salesMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <div class="flex items-center justify-between text-[11px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
-                    <span>Encaissé : {{ number_format($report['payments']['charged_minor'] / 100, 0, ',', ' ') }} F</span>
-                    <span class="text-red-500">Remb. : {{ number_format($report['payments']['refunded_minor'] / 100, 0, ',', ' ') }} F</span>
+                <div class="space-y-1 text-[11px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
+                    <div class="flex items-center justify-between gap-2">
+                        <span>Encaissé</span>
+                        <span class="whitespace-nowrap font-semibold text-gray-600 dark:text-gray-300">{{ number_format($report['payments']['charged_minor'] / 100, 0, ',', ' ') }} {{ $restaurant->currency_label }}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span>Remboursé</span>
+                        <span class="whitespace-nowrap font-semibold text-red-500">{{ number_format($report['payments']['refunded_minor'] / 100, 0, ',', ' ') }} {{ $restaurant->currency_label }}</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -47,7 +57,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Volume Commandes</span>
             <div class="mt-3">
                 <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ $report['orders']['total'] }} <span class="text-xs font-semibold text-gray-500">commandes</span>
+                    {{ $report['orders']['total'] }} <span class="text-xs font-semibold text-gray-500">{{ $report['orders']['total'] > 1 ? 'commandes' : 'commande' }}</span>
                 </p>
                 <div class="flex items-center justify-between text-[11px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
                     <span class="text-emerald-600 font-semibold">Terminées : {{ $report['orders']['completed'] }}</span>
@@ -61,10 +71,10 @@
             <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Panier Moyen</span>
             <div class="mt-3">
                 <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ number_format($report['orders']['average_basket_minor'] / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $report['payments']['currency'] }}</span>
+                    {{ number_format($report['orders']['average_basket_minor'] / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
                 <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
-                    Dépense moyenne par client
+                    Montant moyen par commande (hors annulations)
                 </p>
             </div>
         </div>
@@ -78,7 +88,11 @@
                     $avgMin = $avgSec ? round($avgSec / 60) : 0;
                 @endphp
                 <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ $avgMin > 0 ? $avgMin : '12' }} <span class="text-xs font-semibold text-gray-500">minutes</span>
+                    @if($avgMin > 0)
+                        {{ $avgMin }} <span class="text-xs font-semibold text-gray-500">min</span>
+                    @else
+                        — <span class="text-xs font-semibold text-gray-500">pas encore de donnée</span>
+                    @endif
                 </p>
                 <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
                     Entre acceptation et plat prêt
@@ -92,7 +106,7 @@
         <!-- 2/3 : Top 10 des Ventes -->
         <div class="lg:col-span-2 bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm overflow-hidden">
             <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border">
-                <h4 class="text-sm font-bold text-brand-text dark:text-white">Plats les plus vendus (Top Ventes)</h4>
+                <h4 class="text-sm font-bold text-brand-text dark:text-white">Plats les plus vendus</h4>
                 <p class="text-xs text-gray-500">Classement par volume de commandes sur la période</p>
             </div>
 
@@ -108,13 +122,13 @@
                                     {{ $prod['product_name'] }}
                                 </p>
                                 <p class="text-xs text-gray-500">
-                                    {{ $prod['quantity'] }} portion(s) commandée(s)
+                                    {{ $prod['quantity'] }} {{ $prod['quantity'] > 1 ? 'portions commandées' : 'portion commandée' }}
                                 </p>
                             </div>
                         </div>
 
                         <span class="font-black text-sm text-brand-text dark:text-white whitespace-nowrap">
-                            {{ number_format($prod['revenue_minor'] / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $report['payments']['currency'] }}</span>
+                            {{ number_format($prod['revenue_minor'] / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                         </span>
                     </div>
                 @empty
@@ -161,7 +175,7 @@
                         <div class="flex items-center justify-between text-xs font-semibold mb-1">
                             <span class="flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
                                 <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                                <span>À emporter (Takeaway)</span>
+                                <span>À emporter</span>
                             </span>
                             <span class="text-blue-600 font-bold">{{ $takeawayCount }} ({{ $takeawayPct }}%)</span>
                         </div>
@@ -175,7 +189,7 @@
             <!-- Note d'immuabilité -->
             <div class="mt-6 pt-4 border-t border-gray-100 dark:border-brand-dark-border text-[11px] text-gray-400 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                <span>Conformément à REC-04, les rapports utilisent les instantanés (snapshots) figés au moment de chaque commande.</span>
+                <span>Les montants sont calculés avec les prix en vigueur au moment de chaque commande.</span>
             </div>
         </div>
     </div>

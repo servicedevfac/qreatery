@@ -1,19 +1,19 @@
-<div class="h-full flex flex-col justify-between p-4 bg-white dark:bg-[#0B0F19]">
+<div class="md:h-full flex flex-col justify-between p-4 bg-white dark:bg-[#0B0F19]">
     <!-- En-tête du ticket : Mode de service & Table -->
     <div class="space-y-3 pb-3 border-b border-gray-200 dark:border-gray-800/80 shrink-0">
-        <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <span class="text-sm font-black text-brand-text dark:text-white uppercase tracking-wider font-mono">
-                    Ticket #<span id="pos-ticket-number">Nouveau</span>
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm font-black text-brand-text dark:text-white whitespace-nowrap">
+                    Ticket en cours
                 </span>
-                <span id="pos-ticket-count-badge" class="px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange text-[11px] font-black font-mono border border-brand-orange/30 shadow-2xs">
+                <span id="pos-ticket-count-badge" class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange text-[11px] font-black font-mono border border-brand-orange/30 shadow-2xs">
                     0 article
                 </span>
             </div>
             <button
                 type="button"
                 id="btn-pos-clear-cart"
-                class="text-xs text-rose-500 hover:text-rose-600 font-bold transition-colors disabled:opacity-30 disabled:pointer-events-none px-2 py-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                class="shrink-0 whitespace-nowrap text-xs text-rose-500 hover:text-rose-600 font-bold transition-colors disabled:opacity-30 disabled:pointer-events-none px-2 py-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/40"
                 disabled
             >
                 Vider
@@ -58,7 +58,7 @@
     </div>
 
     <!-- Liste des lignes d'articles du ticket (Défilante) -->
-    <div id="pos-ticket-items" class="flex-1 overflow-y-auto py-2 space-y-2 pr-1 divide-y divide-gray-100 dark:divide-gray-800/50">
+    <div id="pos-ticket-items" class="flex-1 min-h-[120px] md:overflow-y-auto py-2 space-y-2 pr-1 divide-y divide-gray-100 dark:divide-gray-800/50">
         <!-- État vide -->
         <div id="pos-ticket-empty" class="h-full flex flex-col items-center justify-center text-center p-6 text-gray-400">
             <svg class="w-10 h-10 mb-2 opacity-40 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -81,8 +81,8 @@
                 <span id="pos-summary-tax" class="font-bold font-mono text-gray-700 dark:text-gray-200">0 FCFA</span>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-gray-800 text-sm">
-                <span class="font-black text-brand-text dark:text-white uppercase tracking-wider">Total TTC</span>
-                <span id="pos-summary-total" class="text-xl font-black text-brand-orange font-mono">0 FCFA</span>
+                <span class="font-black text-brand-text dark:text-white uppercase tracking-wider whitespace-nowrap">Total TTC</span>
+                <span id="pos-summary-total" class="text-xl font-black text-brand-orange font-mono whitespace-nowrap">0 FCFA</span>
             </div>
         </div>
 

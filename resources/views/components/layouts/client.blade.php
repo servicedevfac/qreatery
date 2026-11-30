@@ -11,7 +11,7 @@
     <meta name="reverb-port" content="{{ config('broadcasting.connections.reverb.options.port') }}">
     <meta name="reverb-scheme" content="{{ config('broadcasting.connections.reverb.options.scheme') }}">
 
-    <title>{{ $title ?? config('app.name', 'APP RESTAURANT') }}</title>
+    <title>{{ $title ?? 'Qreatery' }}</title>
     <meta name="description" content="{{ $description ?? 'Consultez le menu et commandez en toute simplicité.' }}">
 
     @fonts
@@ -34,11 +34,11 @@
             <div class="max-w-md mx-auto flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-9 h-9 rounded-brand bg-brand-orange text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-                        {{ substr($restaurantName ?? config('app.name', 'R'), 0, 1) }}
+                        {{ substr($restaurantName ?? 'Qreatery', 0, 1) }}
                     </div>
                     <div class="min-w-0">
                         <h1 class="text-sm font-semibold truncate leading-tight">
-                            {{ $restaurantName ?? config('app.name', 'APP RESTAURANT') }}
+                            {{ $restaurantName ?? 'Qreatery' }}
                         </h1>
                         @if(isset($tableLabel))
                             <p class="text-xs text-brand-orange font-medium flex items-center gap-1">

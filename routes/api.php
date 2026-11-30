@@ -18,6 +18,8 @@ use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\OrderStatusController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\PaymentRefundController;
+use App\Http\Controllers\Api\V1\PreparationStationOrderController;
+use App\Http\Controllers\Api\V1\PreparationStationStatusController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ProductImageController;
 use App\Http\Controllers\Api\V1\PublicAssistanceRequestController;
@@ -61,8 +63,12 @@ Route::middleware(['auth:sanctum', 'verified', 'platform.admin'])
         Route::get('audit-logs', AdminAuditLogController::class)->name('audit-logs.index');
         Route::apiResource('plans', AdminPlanController::class)->only(['index', 'store', 'show', 'update']);
         Route::get('restaurants', [AdminRestaurantController::class, 'index'])->name('restaurants.index');
+        Route::post('restaurants', [AdminRestaurantController::class, 'store'])->name('restaurants.store');
         Route::patch('restaurants/{restaurant}/status', [AdminRestaurantController::class, 'updateStatus'])
             ->name('restaurants.status.update');
+        Route::get('subscriptions', [AdminSubscriptionController::class, 'allSubscriptions'])->name('subscriptions.all');
+        Route::post('subscriptions', [AdminSubscriptionController::class, 'createGlobal'])->name('subscriptions.store_global');
+        Route::get('subscriptions/{subscription}', [AdminSubscriptionController::class, 'showGlobal'])->name('subscriptions.show_global');
         Route::apiResource('restaurants.subscriptions', AdminSubscriptionController::class)
             ->only(['index', 'store', 'show']);
         Route::patch('subscriptions/{subscription}/status', AdminSubscriptionStatusController::class)
@@ -130,6 +136,10 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->name('api.v1.')->
         ->name('restaurants.orders.kitchen-ticket');
     Route::patch('restaurants/{restaurant}/orders/{order}/status', OrderStatusController::class)
         ->name('restaurants.orders.status.update');
+    Route::get('restaurants/{restaurant}/preparation-stations/{station}/orders', PreparationStationOrderController::class)
+        ->name('restaurants.preparation-stations.orders.index');
+    Route::patch('restaurants/{restaurant}/orders/{order}/preparation-stations/{station}/status', PreparationStationStatusController::class)
+        ->name('restaurants.orders.preparation-stations.status.update');
     Route::apiResource('restaurants.orders', OrderController::class)
         ->only(['index', 'show']);
     Route::apiResource('restaurants.assistance-requests', AssistanceRequestController::class)

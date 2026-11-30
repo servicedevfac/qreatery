@@ -1,4 +1,4 @@
-<section id="features" class="py-16 sm:py-24 bg-[#0B0F19] relative">
+<section id="features" class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- En-tête de section -->
@@ -98,11 +98,11 @@
                 <ul class="pt-3 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
                     <li class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                        <span>Codes couleur d'attente : Vert (&lt;15m), Orange, Rouge (&gt;45m)</span>
+                        <span>Couleurs d'attente : vert (moins de 15 min), orange (15 à 45 min), rouge (plus de 45 min)</span>
                     </li>
                     <li class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                        <span>Mise à jour en direct via WebSockets et fallback sécurisé</span>
+                        <span>Nouvelles commandes affichées instantanément, même si la connexion faiblit</span>
                     </li>
                     <li class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>

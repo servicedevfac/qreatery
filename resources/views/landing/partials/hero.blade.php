@@ -10,7 +10,7 @@
                 <!-- Badge d'annonce -->
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-xs font-bold tracking-wide">
                     <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-                    <span>Plateforme SaaS Restauration Tout-en-un</span>
+                    <span>Logiciel de gestion tout-en-un pour restaurants</span>
                 </div>
 
                 <!-- Titre H1 -->
@@ -52,19 +52,19 @@
                         <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                         </svg>
-                        Multi-postes en temps réel (WebSocket)
+                        Salle, cuisine et caisse synchronisées instantanément
                     </span>
                     <span class="flex items-center gap-1.5 font-medium">
                         <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                         </svg>
-                        Mobile First sans application pour le client
+                        Vos clients commandent sans télécharger d'application
                     </span>
                     <span class="flex items-center gap-1.5 font-medium">
                         <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                         </svg>
-                        Isolation stricte multi-établissements
+                        Plusieurs restaurants, chacun avec ses propres données
                     </span>
                 </div>
             </div>
@@ -72,20 +72,20 @@
             <!-- Colonne Droite : Composition visuelle des interfaces réelles -->
             <div class="lg:col-span-6 relative">
                 <!-- Conteneur d'illustration UI -->
-                <div class="relative mx-auto max-w-lg lg:max-w-none">
+                <div class="relative mx-auto max-w-lg lg:max-w-none sm:mb-10">
                     
                     <!-- Carte 1 : Écran Cuisine KDS (Arrière-plan principal) -->
                     <div class="bg-[#111827] border border-gray-700/80 rounded-brand-xl p-4 sm:p-5 shadow-2xl glow-card">
                         <!-- En-tête simulation KDS -->
                         <div class="flex items-center justify-between border-b border-gray-800 pb-3 mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                                <span class="text-xs font-bold text-gray-300 ml-2 tracking-wide uppercase">Écran Cuisine KDS — En direct</span>
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="shrink-0 w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="shrink-0 w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="shrink-0 w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="text-xs font-bold text-gray-300 ml-2 tracking-wide uppercase truncate">Écran cuisine — En direct</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-mono font-bold flex items-center gap-1">
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                                     Connecté
                                 </span>
@@ -93,12 +93,12 @@
                         </div>
 
                         <!-- Grille de commandes KDS réelles -->
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                             <!-- Bon KDS 1 -->
                             <div class="bg-[#0B0F19] border border-brand-orange/40 rounded-brand p-3 space-y-2">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="font-bold text-brand-orange">Table 4</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold flex items-center gap-1">
+                                    <span class="font-bold text-brand-orange whitespace-nowrap">Table 4</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         08 min
                                     </span>
@@ -117,8 +117,8 @@
                             <!-- Bon KDS 2 -->
                             <div class="bg-[#0B0F19] border border-gray-800 rounded-brand p-3 space-y-2">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="font-bold text-white">À emporter</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1">
+                                    <span class="font-bold text-white whitespace-nowrap">À emporter</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         03 min
                                     </span>
@@ -163,7 +163,7 @@
                     </div>
 
                     <!-- Badge Flottant : Encaissement Caisse POS -->
-                    <div class="absolute -top-5 -left-4 hidden sm:flex items-center gap-2.5 bg-[#111827] border border-gray-700 px-3.5 py-2.5 rounded-brand-lg shadow-xl">
+                    <div class="absolute -bottom-8 -left-4 hidden sm:flex z-10 items-center gap-2.5 bg-[#111827] border border-gray-700 px-3.5 py-2.5 rounded-brand-lg shadow-xl">
                         <div class="w-8 h-8 rounded-brand bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />

@@ -1,5 +1,5 @@
 <x-layouts.landing
-    title="Qreatery — Solution SaaS Complète pour Restaurants et Maquis"
+    title="Qreatery — Logiciel de gestion pour restaurants et maquis"
     description="Digitalisez votre restaurant : menus par QR code, commande en ligne, écran cuisine KDS en temps réel, caisse tactile POS et suivi des ventes en FCFA."
 >
     <!-- Section 2 : Hero Principal -->

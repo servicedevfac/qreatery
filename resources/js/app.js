@@ -32,7 +32,8 @@ window.showToast = function(message, type, timeout) {
     if (!container) {
         container = document.createElement('div');
         container.id = 'toast-container';
-        container.className = 'fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4';
+        // En bas de l'écran : les notifications ne masquent plus les boutons de l'en-tête.
+        container.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4';
         document.body.appendChild(container);
     }
 
