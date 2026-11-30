@@ -40,7 +40,7 @@ class RestaurantSeeder extends Seeder
                 'timezone' => 'Africa/Abidjan',
                 'status' => RestaurantStatus::Active,
                 'settings' => [
-                    'tax_rate' => 0.18,
+                    'tax_rate' => 18,
                     'service_fee_rate' => 0.05,
                     'kds_sound' => true,
                     'auto_accept_orders' => false,

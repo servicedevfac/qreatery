@@ -11,7 +11,7 @@
                     <span class="font-black text-xl text-white tracking-tight">QREATERY</span>
                 </a>
                 <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
-                    La plateforme SaaS tout-en-un pour la restauration moderne. Menus par QR code, commande en ligne, écran cuisine KDS en direct, caisse tactile POS et pilotage des ventes.
+                    La solution tout-en-un pour gérer votre restaurant : menu par QR code, commandes à table, écran cuisine, caisse et suivi des ventes.
                 </p>
                 <div class="pt-2 text-xs text-gray-400 flex items-center gap-1.5">
                     <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -63,18 +63,49 @@
                 </ul>
             </div>
 
-            <!-- Colonne 5 : Connexion & Plateforme -->
-            <div class="space-y-3">
-                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Espace Pro</h3>
+            <!-- Colonne 5 : Contact & Espace pro -->
+            @php
+                $contact = config('qreatery.contact');
+                $whatsappDigits = preg_replace('/\D+/', '', (string) ($contact['whatsapp'] ?? ''));
+            @endphp
+            <div id="contact" class="space-y-3 scroll-mt-20">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Nous contacter</h3>
                 <ul class="space-y-2 text-xs">
-                    <li>
+                    @if(!empty($contact['email']))
+                        <li>
+                            <a href="mailto:{{ $contact['email'] }}" class="hover:text-brand-orange transition-colors flex items-center gap-1.5 break-all">
+                                <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <span>{{ $contact['email'] }}</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if(!empty($contact['phone']))
+                        <li>
+                            <a href="tel:{{ preg_replace('/[^\d+]/', '', $contact['phone']) }}" class="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                <span>{{ $contact['phone'] }}</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if($whatsappDigits)
+                        <li>
+                            <a href="https://wa.me/{{ $whatsappDigits }}" target="_blank" rel="noopener" class="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                <span>WhatsApp</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if(!empty($contact['address']))
+                        <li class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>{{ $contact['address'] }}</span>
+                        </li>
+                    @endif
+                    <li class="pt-2">
                         <a href="/login" class="text-brand-orange hover:text-brand-orange-dark font-bold transition-colors inline-flex items-center gap-1">
                             <span>Connexion à votre espace</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
-                    </li>
-                    <li class="pt-2 text-[11px] text-gray-400">
-                        Accès réservé aux propriétaires, gestionnaires, caissiers et équipes en cuisine.
                     </li>
                 </ul>
             </div>
@@ -87,9 +118,7 @@
                 © {{ date('Y') }} Qreatery. Tous droits réservés.
             </div>
             <div class="flex items-center gap-4">
-                <span>Plateforme SaaS Restauration</span>
-                <span>•</span>
-                <span>Version 1.0</span>
+                <span>Logiciel de gestion pour restaurants et maquis</span>
             </div>
         </div>
     </div>

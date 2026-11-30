@@ -31,10 +31,28 @@
 @elseif(request('view') === 'restaurant' || request('view') === 'restaurant-admin' || request('view') === 'resto')
     @include('restaurant.index')
 @elseif(request('view') === 'client' || request()->has('restaurant') || request()->has('qr') || request()->has('tracking') || request()->has('table'))
-<x-layouts.client>
+@php
+    // Nom du restaurant rendu côté serveur : l'en-tête et l'onglet sont corrects avant le chargement du menu.
+    $clientRestaurant = request()->filled('restaurant')
+        ? \App\Models\Restaurant::query()->where('slug', request('restaurant'))->first()
+        : null;
+    if (! $clientRestaurant && ! request()->filled('qr') && ! request()->filled('tracking')) {
+        $clientRestaurant = \App\Models\Restaurant::query()->where('slug', 'restaurant-repos')->first();
+    }
+
+    // Menu pré-chargé dans la page : évite un aller-retour API et l'écran de chargement.
+    $initialMenu = null;
+    if ($clientRestaurant && ! request()->filled('qr') && ! request()->filled('tracking') && $clientRestaurant->status?->value === 'active') {
+        $initialMenu = app(\App\Http\Controllers\Api\V1\PublicMenuController::class)(request(), $clientRestaurant)
+            ->response()
+            ->getData(true);
+    }
+    $clientPageTitle = $clientRestaurant ? 'Menu — ' . $clientRestaurant->name . ' · Qreatery' : 'Menu · Qreatery';
+@endphp
+<x-layouts.client :title="$clientPageTitle">
     <!-- Slot d'en-tête mobile -->
     <x-slot name="header">
-        @include('client.partials.header')
+        @include('client.partials.header', ['clientRestaurant' => $clientRestaurant])
     </x-slot>
 
     <div class="space-y-4">
@@ -45,7 +63,7 @@
         @include('client.partials.category-bar')
 
         <!-- État de chargement initial (Skeleton Loader) -->
-        <div id="client-loading-state" class="space-y-4 py-4 animate-pulse">
+        <div id="client-loading-state" class="space-y-4 py-4 animate-pulse {{ $initialMenu ? 'hidden' : '' }}">
             <div class="h-5 w-36 bg-gray-200 dark:bg-gray-800 rounded-brand"></div>
             <div class="space-y-3">
                 <div class="h-24 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border p-3 flex gap-3">
@@ -100,6 +118,12 @@
 
     <!-- Modale d'assistance / Appel serveur -->
     @include('client.partials.assistance-modal')
+
+    @if($initialMenu)
+        <script>
+            window.QreateryInitialMenu = @json(['slug' => $clientRestaurant->slug, 'payload' => $initialMenu]);
+        </script>
+    @endif
 
     <!-- Scripts client -->
     @push('scripts')

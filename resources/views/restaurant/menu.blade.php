@@ -46,7 +46,7 @@
             <!-- Filtre par Catégorie -->
             <div class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
                 <button type="button" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-brand-orange text-white" data-category="">
-                    Tous
+                    Toutes
                 </button>
                 @foreach($categories as $cat)
                     <button type="button" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors whitespace-nowrap" data-category="{{ $cat->id }}">
@@ -70,12 +70,12 @@
                                 <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-orange-100 dark:bg-brand-orange/15 text-brand-orange inline-block mb-1">
                                     {{ $prod->category?->name ?? 'Sans catégorie' }}
                                 </span>
-                                <h4 class="font-bold text-sm text-brand-text dark:text-white truncate" title="{{ $prod->name }}">
+                                <h4 class="font-bold text-sm text-brand-text dark:text-white leading-snug break-words" title="{{ $prod->name }}">
                                     {{ $prod->name }}
                                 </h4>
                             </div>
-                            <span class="font-black text-sm text-brand-text dark:text-white shrink-0">
-                                {{ number_format($prod->price_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency }}</span>
+                            <span class="font-black text-sm text-brand-text dark:text-white shrink-0 whitespace-nowrap">
+                                {{ number_format($prod->price_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                             </span>
                         </div>
 
@@ -87,7 +87,7 @@
                         <div class="mt-3 flex flex-wrap gap-1">
                             @if($prod->variants->isNotEmpty())
                                 <span class="text-[10px] px-2 py-0.5 rounded bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 font-medium">
-                                    {{ $prod->variants->count() }} variante(s)
+                                    {{ $prod->variants->count() }} {{ $prod->variants->count() > 1 ? 'variantes' : 'variante' }}
                                 </span>
                             @endif
                             @foreach($prod->optionGroups as $grp)
@@ -108,8 +108,8 @@
                     <div class="mt-4 pt-3 border-t border-gray-100 dark:border-brand-dark-border flex items-center justify-between">
                         <!-- Switch Disponibilité Rapide -->
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" class="sr-only toggle-product-availability" data-id="{{ $prod->id }}" {{ $prod->is_available ? 'checked' : '' }}>
-                            <div class="w-8 h-4 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500"></div>
+                            <input type="checkbox" class="sr-only peer toggle-product-availability" data-id="{{ $prod->id }}" {{ $prod->is_available ? 'checked' : '' }}>
+                            <div class="relative w-9 h-5 bg-gray-300 dark:bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-orange after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow after:transition-all peer-checked:after:translate-x-4"></div>
                             <span class="ml-2 text-xs font-semibold availability-label {{ $prod->is_available ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400' }}">
                                 {{ $prod->is_available ? 'En stock' : 'Rupture' }}
                             </span>
@@ -227,7 +227,7 @@
                                     <span class="text-gray-700 dark:text-gray-300">{{ $opt->name }}</span>
                                     <span class="font-semibold text-brand-orange">
                                         @if($opt->price_delta_minor > 0)
-                                            +{{ number_format($opt->price_delta_minor / 100, 0, ',', ' ') }} {{ $restaurant->currency }}
+                                            +{{ number_format($opt->price_delta_minor / 100, 0, ',', ' ') }} {{ $restaurant->currency_label }}
                                         @else
                                             Inclus (0 F)
                                         @endif

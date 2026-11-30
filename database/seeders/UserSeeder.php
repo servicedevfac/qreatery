@@ -35,7 +35,7 @@ class UserSeeder extends Seeder
 
         // 2. Propriétaire du Restaurant
         $owner = User::query()->firstOrNew(['email' => 'owner@repos.test']);
-        $owner->name = 'Alexandre Danho (Propriétaire)';
+        $owner->name = 'Alexandre Danho';
         $owner->password = $password;
         $owner->is_active = true;
         $owner->email_verified_at = now();
@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
 
         // 3. Manager / Responsable de Salle
         $manager = User::query()->firstOrNew(['email' => 'manager@repos.test']);
-        $manager->name = 'Marc Kouassi (Manager de Salle)';
+        $manager->name = 'Marc Kouassi';
         $manager->password = $password;
         $manager->is_active = true;
         $manager->email_verified_at = now();
@@ -53,7 +53,7 @@ class UserSeeder extends Seeder
 
         // 4. Caissier (Poste Caisse Tactile POS)
         $cashier = User::query()->firstOrNew(['email' => 'cashier@repos.test']);
-        $cashier->name = 'Aminata Diallo (Caissière)';
+        $cashier->name = 'Aminata Diallo';
         $cashier->password = $password;
         $cashier->is_active = true;
         $cashier->email_verified_at = now();
@@ -62,7 +62,7 @@ class UserSeeder extends Seeder
 
         // 5. Chef Cuisinier (Écran Cuisine KDS)
         $cook = User::query()->firstOrNew(['email' => 'cook@repos.test']);
-        $cook->name = 'Chef Ibrahim Traoré (Cuisine KDS)';
+        $cook->name = 'Ibrahim Traoré';
         $cook->password = $password;
         $cook->is_active = true;
         $cook->email_verified_at = now();
@@ -71,7 +71,7 @@ class UserSeeder extends Seeder
 
         // 6. Serveur de Salle
         $waiter = User::query()->firstOrNew(['email' => 'waiter@repos.test']);
-        $waiter->name = 'Jean-Luc Yao (Serveur de Salle)';
+        $waiter->name = 'Jean-Luc Yao';
         $waiter->password = $password;
         $waiter->is_active = true;
         $waiter->email_verified_at = now();

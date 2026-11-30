@@ -1,4 +1,5 @@
 import { createRealtimeClient } from './realtime.js';
+import { productVisualHtml } from './product-visual.js';
 
 (function () {
     'use strict';
@@ -676,9 +677,7 @@ import { createRealtimeClient } from './realtime.js';
 
         const imageHtml = product.image_url
             ? `<img src="${product.image_url}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover">`
-            : `<div class="w-full h-full bg-gradient-to-br from-amber-500/10 to-orange-500/20 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center font-black text-xl text-brand-orange">
-                ${escapeHtml((product.name || 'P').charAt(0).toUpperCase())}
-               </div>`;
+            : productVisualHtml(product.name, product.category_name, 'text-5xl');
 
         card.innerHTML = `
             <div class="h-28 sm:h-32 rounded-brand-lg overflow-hidden bg-gray-100 dark:bg-[#0B0F19] mb-2.5 relative group">
@@ -1467,7 +1466,7 @@ import { createRealtimeClient } from './realtime.js';
             const items = order.items || state.ticket || [];
             itemsList.innerHTML = items.map(item => `
                 <div class="flex items-start justify-between py-0.5">
-                    <span class="truncate pr-2">${item.quantity}x ${escapeHtml(item.product_name || item.productName)}</span>
+                    <span class="pr-2 break-words">${item.quantity}x ${escapeHtml(item.product_name || item.productName)}</span>
                     <span class="font-bold shrink-0">${formatMoney(item.line_total_minor || item.lineTotalMinor)}</span>
                 </div>
             `).join('');

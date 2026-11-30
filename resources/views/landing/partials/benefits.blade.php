@@ -1,4 +1,4 @@
-<section id="benefits" class="py-16 sm:py-24 bg-[#0B0F19] border-t border-gray-800/80">
+<section id="benefits" class="py-12 sm:py-16 scroll-mt-20 bg-[#0B0F19] border-t border-gray-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- En-tête de section -->
@@ -88,7 +88,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">
-                    Sécurité & Isolation stricte des données
+                    Vos données restent privées
                 </h3>
                 <p class="text-sm text-gray-400 leading-relaxed">
                     Chaque restaurant possède son espace totalement isolé. Vos recettes, chiffres de vente et informations clients restent strictement confidentiels.

@@ -46,7 +46,7 @@
 
                 <div>
                     <label for="prod-price" class="font-bold text-gray-700 dark:text-gray-300 block mb-1">
-                        Prix de vente ({{ $restaurant->currency }}) <span class="text-red-500">*</span>
+                        Prix de vente ({{ $restaurant->currency_label }}) <span class="text-red-500">*</span>
                     </label>
                     <input
                         type="number"
@@ -163,7 +163,7 @@
 
                 <div>
                     <label for="edit-prod-price" class="font-bold text-gray-700 dark:text-gray-300 block mb-1">
-                        Prix de vente ({{ $restaurant->currency }}) <span class="text-red-500">*</span>
+                        Prix de vente ({{ $restaurant->currency_label }}) <span class="text-red-500">*</span>
                     </label>
                     <input
                         type="number"

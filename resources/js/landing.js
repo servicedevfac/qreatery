@@ -53,7 +53,8 @@ function initNavbarScroll() {
 
     var handleScroll = function () {
         if (window.scrollY > 20) {
-            navbar.classList.add('shadow-md', 'bg-white/95', 'dark:bg-brand-dark/95', 'py-3');
+            // L'en-tête reste sombre au défilement : le logo et les liens sont en texte clair.
+            navbar.classList.add('shadow-md', 'py-3');
             navbar.classList.remove('py-4');
         } else {
             navbar.classList.remove('shadow-md', 'py-3');

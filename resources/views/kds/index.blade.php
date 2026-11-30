@@ -1,35 +1,35 @@
 <x-layouts.kds :restaurant-name="$restaurantName ?? 'Cuisine'">
     <!-- En-tête KDS spécifique avec métriques en direct -->
     <x-slot name="headerMetrics">
-        <div class="hidden sm:flex items-center gap-2">
-            <span class="text-xs font-black text-gray-400 uppercase tracking-wider">File active :</span>
+        <div class="flex items-center gap-2 whitespace-nowrap">
+            <span class="text-xs font-black text-gray-400 uppercase tracking-wider">En cours</span>
             <span id="kds-metric-total" class="px-2.5 py-0.5 rounded-full bg-brand-orange text-white text-xs font-black shadow-sm font-mono">
                 0
             </span>
         </div>
-        <div class="flex items-center gap-1.5 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-[#111827] border border-gray-800 text-gray-300 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.6)]"></span>
-                <span class="text-[11px] font-semibold text-gray-400">Attente:</span>
+                <span class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">Attente</span>
                 <span id="kds-metric-pending" class="font-bold text-white font-mono">0</span>
             </div>
             <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-[#111827] border border-gray-800 text-gray-300 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_6px_rgba(249,115,22,0.6)]"></span>
-                <span class="text-[11px] font-semibold text-gray-400">Prépa:</span>
+                <span class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">Préparation</span>
                 <span id="kds-metric-preparing" class="font-bold text-white font-mono">0</span>
             </div>
             <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-[#111827] border border-gray-800 text-gray-300 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.6)]"></span>
-                <span class="text-[11px] font-semibold text-gray-400">Prêtes:</span>
+                <span class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">Prêtes</span>
                 <span id="kds-metric-ready" class="font-bold text-white font-mono">0</span>
             </div>
         </div>
     </x-slot>
 
     <!-- Conteneur KDS Kanban -->
-    <div class="h-full flex flex-col space-y-3">
+    <div class="md:h-full flex flex-col space-y-3">
         <!-- Barre de filtres et d'outils KDS -->
-        <div class="flex items-center justify-between gap-3 bg-[#0B0F19] px-4 py-2.5 rounded-brand-lg border border-gray-800/80 shadow-md shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B0F19] px-3 sm:px-4 py-2.5 rounded-brand-lg border border-gray-800/80 shadow-md shrink-0">
             <div class="flex items-center gap-2.5 flex-wrap">
                 <!-- Filtre de mode -->
                 <div class="inline-flex rounded-brand p-1 bg-[#111827] border border-gray-800 text-xs font-semibold shadow-inner">
@@ -94,9 +94,9 @@
         </div>
 
         <!-- Grille Kanban des colonnes KDS -->
-        <div id="kds-kanban-board" class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 min-h-0 overflow-hidden">
+        <div id="kds-kanban-board" class="md:flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 md:min-h-0 md:overflow-hidden">
             <!-- Colonne 1 : NOUVELLES COMMANDES (En attente) -->
-            <div class="flex flex-col rounded-brand-xl bg-[#0B0F19] border border-gray-800/80 border-t-4 border-t-amber-500 min-h-0 overflow-hidden shadow-xl">
+            <div class="flex flex-col rounded-brand-xl bg-[#0B0F19] border border-gray-800/80 border-t-4 border-t-amber-500 md:min-h-0 md:overflow-hidden shadow-xl">
                 <!-- En-tête de colonne -->
                 <div class="px-4 py-3 bg-gradient-to-r from-amber-950/40 to-transparent border-b border-gray-800/80 flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2.5">
@@ -111,13 +111,13 @@
                 </div>
 
                 <!-- Liste défilante des tickets -->
-                <div id="kds-col-pending" class="flex-1 overflow-y-auto p-3 space-y-3.5" tabindex="0">
+                <div id="kds-col-pending" class="md:flex-1 md:overflow-y-auto p-3 space-y-3.5" tabindex="0">
                     <!-- Cartes injectées en JS -->
                 </div>
             </div>
 
             <!-- Colonne 2 : EN PRÉPARATION (Au fourneaux) -->
-            <div class="flex flex-col rounded-brand-xl bg-[#0B0F19] border border-gray-800/80 border-t-4 border-t-brand-orange min-h-0 overflow-hidden shadow-xl">
+            <div class="flex flex-col rounded-brand-xl bg-[#0B0F19] border border-gray-800/80 border-t-4 border-t-brand-orange md:min-h-0 md:overflow-hidden shadow-xl">
                 <!-- En-tête de colonne -->
                 <div class="px-4 py-3 bg-gradient-to-r from-brand-orange/20 to-transparent border-b border-gray-800/80 flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2.5">
@@ -132,13 +132,13 @@
                 </div>
 
                 <!-- Liste défilante des tickets -->
-                <div id="kds-col-preparing" class="flex-1 overflow-y-auto p-3 space-y-3.5" tabindex="0">
+                <div id="kds-col-preparing" class="md:flex-1 md:overflow-y-auto p-3 space-y-3.5" tabindex="0">
                     <!-- Cartes injectées en JS -->
                 </div>
             </div>
 
             <!-- Colonne 3 : PRÊTES AU COMPTOIR (Passe-plat) -->
-            <div class="flex flex-col rounded-brand-xl bg-[#0B0F19] border border-gray-800/80 border-t-4 border-t-emerald-500 min-h-0 overflow-hidden shadow-xl">
+            <div class="flex flex-col rounded-brand-xl bg-[#0B0F19] border border-gray-800/80 border-t-4 border-t-emerald-500 md:min-h-0 md:overflow-hidden shadow-xl">
                 <!-- En-tête de colonne -->
                 <div class="px-4 py-3 bg-gradient-to-r from-emerald-950/40 to-transparent border-b border-gray-800/80 flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2.5">
@@ -153,7 +153,7 @@
                 </div>
 
                 <!-- Liste défilante des tickets -->
-                <div id="kds-col-ready" class="flex-1 overflow-y-auto p-3 space-y-3.5" tabindex="0">
+                <div id="kds-col-ready" class="md:flex-1 md:overflow-y-auto p-3 space-y-3.5" tabindex="0">
                     <!-- Cartes injectées en JS -->
                 </div>
             </div>

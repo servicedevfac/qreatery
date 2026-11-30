@@ -14,7 +14,7 @@
 
         <div class="flex items-center gap-2">
             <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-light dark:bg-brand-orange/15 text-brand-orange">
-                {{ $orders->count() }} commande(s) au total
+                {{ $orders->count() }} {{ $orders->count() > 1 ? 'commandes' : 'commande' }} au total
             </span>
         </div>
     </div>
@@ -34,7 +34,7 @@
             <div class="flex items-center gap-1.5 w-full sm:w-auto">
                 <span class="text-xs text-gray-500 font-medium">Mode :</span>
                 <button type="button" class="filter-mode-btn px-3 py-1 rounded-brand text-xs font-bold bg-brand-orange text-white" data-mode="">
-                    Tous
+                    Toutes
                 </button>
                 <button type="button" class="filter-mode-btn px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="dine_in">
                     Sur place
@@ -49,7 +49,7 @@
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
             <span class="text-gray-500 font-medium whitespace-nowrap mr-1">Statut :</span>
             <button type="button" class="filter-status-btn px-3 py-1 rounded-full font-bold bg-brand-orange text-white shrink-0" data-status="">
-                Tous
+                Toutes
             </button>
             <button type="button" class="filter-status-btn px-3 py-1 rounded-full font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shrink-0" data-status="pending">
                 En attente
@@ -133,7 +133,7 @@
 
                             <!-- Client -->
                             <td class="p-3.5">
-                                <div class="font-semibold text-brand-text dark:text-white">{{ $order->customer_name ?: 'Client comptoir' }}</div>
+                                <div class="font-semibold text-brand-text dark:text-white">{{ $order->customer_name ?: 'Client sans nom' }}</div>
                                 @if($order->customer_phone)
                                     <div class="text-[10px] text-gray-400 font-mono">{{ $order->customer_phone }}</div>
                                 @endif
@@ -146,7 +146,7 @@
 
                             <!-- Montant Total -->
                             <td class="p-3.5 text-right font-black text-brand-text dark:text-white whitespace-nowrap">
-                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-400 font-normal">{{ $restaurant->currency }}</span>
+                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-400 font-normal">{{ $restaurant->currency_label }}</span>
                             </td>
 
                             <!-- Statut Préparation -->

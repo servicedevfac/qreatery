@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#F97316">
     <meta name="color-scheme" content="light dark">
 
-    <title>{{ $title ?? 'Qreatery — Plateforme SaaS de Gestion des Restaurants et Maquis' }}</title>
+    <title>{{ $title ?? 'Qreatery — Logiciel de gestion pour restaurants et maquis' }}</title>
     <meta name="description" content="{{ $description ?? 'Solution complète de digitalisation pour restaurants : Menus QR code, commande à table, écran cuisine KDS en temps réel, caisse tactile POS et suivi des ventes.' }}">
 
     <!-- Open Graph / Meta Réseaux -->

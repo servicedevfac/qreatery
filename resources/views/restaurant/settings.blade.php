@@ -22,7 +22,7 @@
     <!-- Barre Supérieure -->
     <div class="pb-4 border-b border-gray-200 dark:border-brand-dark-border">
         <h3 class="text-sm font-bold text-brand-text dark:text-white">Configuration de l'Établissement</h3>
-        <p class="text-xs text-gray-500">Paramètres opérationnels, équipe, horaires d'ouverture et statut SaaS</p>
+        <p class="text-xs text-gray-500">Équipe, horaires d'ouverture, facturation et abonnement</p>
     </div>
 
     <!-- 1. Équipe & Permissions du Personnel (RBAC) -->
@@ -40,21 +40,31 @@
 
         <div class="divide-y divide-gray-100 dark:divide-brand-dark-border">
             @forelse($memberships as $membership)
-                <div class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/40 transition-colors" data-member-row="{{ $membership->id }}">
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/40 transition-colors" data-member-row="{{ $membership->id }}">
                     <div class="flex items-center gap-3">
+                        @php
+                            $memberName = trim(preg_replace('/\s*\(.*?\)\s*/u', ' ', (string) ($membership->user?->name ?: 'Utilisateur')));
+                            $nameParts = collect(preg_split('/\s+/u', $memberName))
+                                ->reject(fn ($part) => in_array(mb_strtolower($part), ['chef', 'm.', 'mme', 'dr']))
+                                ->values();
+                            $memberInitials = mb_strtoupper(
+                                mb_substr($nameParts->first() ?? 'U', 0, 1) . ($nameParts->count() > 1 ? mb_substr($nameParts->last(), 0, 1) : '')
+                            );
+                        @endphp
                         <div class="w-9 h-9 rounded-full bg-brand-orange/15 text-brand-orange font-bold text-xs flex items-center justify-center shrink-0">
-                            {{ substr($membership->user?->name ?: 'U', 0, 2) }}
+                            {{ $memberInitials }}
                         </div>
-                        <div>
-                            <p class="font-bold text-sm text-brand-text dark:text-white">{{ $membership->user?->name }}</p>
-                            <p class="text-xs text-gray-500">{{ $membership->user?->email }}</p>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-brand-text dark:text-white truncate">{{ $memberName }}</p>
+                            <p class="text-xs text-gray-500 truncate">{{ $membership->user?->email }}</p>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 pl-12 sm:pl-0">
                         @php
                             $roleBadges = [
                                 'owner' => 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300',
+                                'admin' => 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300',
                                 'manager' => 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300',
                                 'cashier' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
                                 'waiter' => 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
@@ -62,14 +72,20 @@
                             ];
                             $roleLabels = [
                                 'owner' => 'Propriétaire',
-                                'manager' => 'Directeur / Manager',
-                                'cashier' => 'Caissier (POS)',
-                                'waiter' => 'Serveur en salle',
-                                'kitchen' => 'Chef Cuisine (KDS)',
+                                'admin' => 'Administrateur',
+                                'manager' => 'Gérant',
+                                'cashier' => 'Caissier',
+                                'waiter' => 'Serveur',
+                                'kitchen' => 'Cuisinier',
                             ];
                             $roleVal = $membership->role?->value ?? (string) $membership->role;
+                            // Le rôle « staff » couvre la cuisine et la salle : même règle que la redirection après connexion.
+                            if ($roleVal === 'staff') {
+                                $memberEmail = strtolower((string) $membership->user?->email);
+                                $roleVal = str_contains($memberEmail, 'cook') || str_contains($memberEmail, 'kds') || str_contains($memberEmail, 'cuisine') ? 'kitchen' : 'waiter';
+                            }
                         @endphp
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $roleBadges[$roleVal] ?? 'bg-gray-100 text-gray-700' }}">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap {{ $roleBadges[$roleVal] ?? 'bg-gray-100 text-gray-700' }}">
                             {{ $roleLabels[$roleVal] ?? ucfirst($roleVal) }}
                         </span>
 
@@ -120,6 +136,11 @@
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
                                 Ouvert
                             </span>
+                        @elseif($dayHour && $dayHour->is_closed)
+                            <span class="font-mono text-gray-400">—</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                                Fermé
+                            </span>
                         @else
                             <span class="font-mono text-gray-600 dark:text-gray-300">
                                 11:30 — 23:00
@@ -141,7 +162,7 @@
                     <h4 class="text-sm font-bold text-brand-text dark:text-white">
                         Paramètres de Facturation &amp; Service
                     </h4>
-                    <span class="text-[10px] font-bold text-brand-orange uppercase">Temps Réel</span>
+                    <span class="text-[10px] font-bold text-brand-orange whitespace-nowrap">Appliqué immédiatement</span>
                 </div>
 
                 <div id="settings-save-alert" class="hidden p-2.5 rounded text-xs"></div>
@@ -157,15 +178,15 @@
                                 id="setting-tax-rate"
                                 min="0"
                                 max="100"
-                                step="0.5"
-                                value="{{ (float)($restaurant->settings['tax_rate'] ?? 0) }}"
+                                step="0.01"
+                                value="{{ \App\Models\Restaurant::taxRatePercent($restaurant->settings['tax_rate'] ?? 0) }}"
                                 class="w-full p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white focus:outline-none focus:border-brand-orange"
                             />
                         </div>
 
                         <div>
                             <label for="setting-service-fee" class="font-bold text-gray-700 dark:text-gray-300 block mb-1">
-                                Frais de service fixes ({{ $restaurant->currency }})
+                                Frais de service fixes ({{ $restaurant->currency_label }})
                             </label>
                             <input
                                 type="number"
@@ -202,22 +223,19 @@
                 </form>
             </div>
 
+            <!-- Informations de l'établissement -->
+            <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-5">
+                <h4 class="text-sm font-bold text-brand-text dark:text-white pb-3 border-b border-gray-100 dark:border-brand-dark-border">
+                    Informations de l'établissement
+                </h4>
                 <div class="mt-3 space-y-2.5 text-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-500">Nom commercial :</span>
-                        <span class="font-bold text-brand-text dark:text-white">{{ $restaurant->name }}</span>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-gray-500">Nom commercial</span>
+                        <span class="font-bold text-brand-text dark:text-white text-right">{{ $restaurant->name }}</span>
                     </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-500">Slug URL :</span>
-                        <span class="font-mono text-brand-orange font-semibold">{{ $restaurant->slug }}</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-500">Devise de facturation :</span>
-                        <span class="font-bold text-brand-text dark:text-white">{{ $restaurant->currency }} (Franc CFA)</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-500">Fuseau horaire :</span>
-                        <span class="font-mono text-gray-700 dark:text-gray-300">{{ $restaurant->timezone }}</span>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-gray-500">Devise</span>
+                        <span class="font-bold text-brand-text dark:text-white">Franc CFA ({{ $restaurant->currency_label }})</span>
                     </div>
                 </div>
             </div>
@@ -225,9 +243,26 @@
             <!-- Abonnement SaaS -->
             <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-5">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-brand-dark-border">
-                    <h4 class="text-sm font-bold text-brand-text dark:text-white">Abonnement SaaS</h4>
-                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        {{ strtoupper($subscription?->status->value ?? 'ACTIF') }}
+                    <h4 class="text-sm font-bold text-brand-text dark:text-white">Abonnement Qreatery</h4>
+                    @php
+                        $subscriptionStatus = $subscription?->status->value ?? 'active';
+                        $subscriptionStatusLabels = [
+                            'trial' => 'Essai',
+                            'trialing' => 'Essai',
+                            'active' => 'Actif',
+                            'grace_period' => 'Période de grâce',
+                            'past_due' => 'Paiement en retard',
+                            'suspended' => 'Suspendu',
+                            'cancelled' => 'Résilié',
+                            'canceled' => 'Résilié',
+                            'expired' => 'Expiré',
+                        ];
+                        $subscriptionBadgeClass = $subscriptionStatus === 'active'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
+                    @endphp
+                    <span class="px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap {{ $subscriptionBadgeClass }}">
+                        {{ $subscriptionStatusLabels[$subscriptionStatus] ?? ucfirst(str_replace('_', ' ', $subscriptionStatus)) }}
                     </span>
                 </div>
 
@@ -239,7 +274,7 @@
                     <div class="flex items-center justify-between">
                         <span class="text-gray-500">Tarif récurrent :</span>
                         <span class="font-bold text-brand-text dark:text-white">
-                            {{ number_format(($subscription?->plan?->price_minor ?? 3500000) / 100, 0, ',', ' ') }} {{ $restaurant->currency }} / mois
+                            {{ number_format(($subscription?->plan?->price_minor ?? 3500000) / 100, 0, ',', ' ') }} {{ $restaurant->currency_label }} / mois
                         </span>
                     </div>
                     <div class="flex items-center justify-between">

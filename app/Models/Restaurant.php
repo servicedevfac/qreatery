@@ -5,6 +5,7 @@ namespace App\Models;
 use App\RestaurantStatus;
 use Database\Factories\RestaurantFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -33,6 +34,34 @@ class Restaurant extends Model
         'timezone' => 'Africa/Abidjan',
         'status' => 'active',
     ];
+
+    /**
+     * Libellé monétaire affiché aux utilisateurs (FCFA pour le code ISO XOF).
+     */
+    public static function currencyLabelFor(?string $currency): string
+    {
+        $currency = strtoupper((string) ($currency ?: 'XOF'));
+
+        return $currency === 'XOF' ? 'FCFA' : $currency;
+    }
+
+    /**
+     * Normalise un taux de TVA en pourcentage (0.18 historique devient 18).
+     */
+    public static function taxRatePercent(mixed $taxRate): float
+    {
+        $rate = (float) $taxRate;
+
+        return $rate > 0 && $rate < 1 ? round($rate * 100, 2) : $rate;
+    }
+
+    /**
+     * Libellé monétaire de l'établissement, prêt pour l'affichage.
+     */
+    protected function currencyLabel(): Attribute
+    {
+        return Attribute::get(fn (): string => self::currencyLabelFor($this->currency));
+    }
 
     public function memberships(): HasMany
     {

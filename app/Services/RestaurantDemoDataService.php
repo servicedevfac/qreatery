@@ -72,13 +72,21 @@ class RestaurantDemoDataService
     {
         if (! $isDemo) {
             $ordersToday = $restaurant->orders()->with(['restaurantTable'])->whereDate('created_at', today())->get();
-            $activeOrders = $ordersToday->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready']);
 
-            $chargesTodayMinor = (int) $restaurant->payments()
+            // Les commandes non clôturées occupent une table quel que soit leur jour de création,
+            // comme sur la page « Tables & QR codes ».
+            $activeOrders = $restaurant->orders()
+                ->with(['restaurantTable'])
+                ->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready'])
+                ->get();
+
+            $todaysCharges = $restaurant->payments()
                 ->where('status', 'succeeded')
                 ->where('type', 'charge')
-                ->whereDate('processed_at', today())
-                ->sum('amount_minor');
+                ->whereDate('processed_at', today());
+
+            $chargesTodayMinor = (int) (clone $todaysCharges)->sum('amount_minor');
+            $paidOrdersTodayCount = (int) (clone $todaysCharges)->whereNotNull('order_id')->distinct()->count('order_id');
 
             $tables = $restaurant->restaurantTables()->where('is_active', true)->whereNull('archived_at')->get();
             $occupiedTables = $activeOrders->whereNotNull('restaurant_table_id')->pluck('restaurant_table_id')->unique()->count();
@@ -86,7 +94,7 @@ class RestaurantDemoDataService
             $pendingAssistance = $restaurant->assistanceRequests()->where('status', 'pending')->with('restaurantTable')->latest()->take(5)->get();
             $lateOrders = $activeOrders->filter(function ($order) {
                 return $order->created_at && $order->created_at->diffInMinutes(now()) >= 45;
-            });
+            })->take(5);
 
             $recentOrders = $restaurant->orders()->with(['restaurantTable', 'items'])->latest()->take(6)->get();
 
@@ -96,7 +104,7 @@ class RestaurantDemoDataService
                 'activeOrdersCount' => $activeOrders->count(),
                 'totalTables' => $tables->count(),
                 'occupiedTables' => $occupiedTables,
-                'averageBasketMinor' => $ordersToday->isNotEmpty() ? (int) round($chargesTodayMinor / max(1, $ordersToday->count())) : 0,
+                'averageBasketMinor' => $paidOrdersTodayCount > 0 ? (int) round($chargesTodayMinor / $paidOrdersTodayCount) : 0,
                 'pendingAssistance' => $pendingAssistance,
                 'lateOrders' => $lateOrders,
                 'recentOrders' => $recentOrders,
@@ -170,6 +178,7 @@ class RestaurantDemoDataService
             ],
             'orders' => [
                 'total' => 42,
+                'sales_minor' => 34440000,
                 'completed' => 38,
                 'cancelled' => 4,
                 'average_basket_minor' => 820000,

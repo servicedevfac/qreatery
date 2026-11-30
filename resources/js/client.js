@@ -1,4 +1,5 @@
 import { createRealtimeClient } from './realtime.js';
+import { isDrinkCategory, productVisualHtml } from './product-visual.js';
 
 (function () {
     'use strict';
@@ -109,7 +110,6 @@ import { createRealtimeClient } from './realtime.js';
         // Cas 3 : Accès par slug restaurant ou restaurant par défaut (mode à emporter par défaut)
         state.restaurantSlug = slugFromUrl || 'restaurant-repos';
         setOrderMode('takeaway');
-        showLoading(true);
         await loadMenu(state.restaurantSlug);
     }
 
@@ -239,22 +239,32 @@ import { createRealtimeClient } from './realtime.js';
 
     // Chargement du menu public via l'API backend
     async function loadMenu(slug) {
-        showLoading(true);
+        const preloaded = window.QreateryInitialMenu;
+        const hasPreloadedMenu = preloaded && preloaded.slug === slug && preloaded.payload && preloaded.payload.data;
+        if (!hasPreloadedMenu) {
+            showLoading(true);
+        }
         try {
-            const response = await fetch(`/api/v1/public/restaurants/${encodeURIComponent(slug)}/menu`, {
-                headers: { 'Accept': 'application/json' }
-            });
+            let json;
+            if (hasPreloadedMenu) {
+                json = preloaded.payload;
+                window.QreateryInitialMenu = null;
+            } else {
+                const response = await fetch(`/api/v1/public/restaurants/${encodeURIComponent(slug)}/menu`, {
+                    headers: { 'Accept': 'application/json' }
+                });
 
-            if (!response.ok) {
-                if (response.status === 404) {
-                    showError('Établissement introuvable', 'Le menu de ce restaurant n\'est pas accessible actuellement.');
-                } else {
-                    showError('Erreur de chargement', 'Une erreur est survenue lors de la récupération de la carte.');
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        showError('Établissement introuvable', 'Le menu de ce restaurant n\'est pas accessible actuellement.');
+                    } else {
+                        showError('Erreur de chargement', 'Une erreur est survenue lors de la récupération de la carte.');
+                    }
+                    return;
                 }
-                return;
-            }
 
-            const json = await response.json();
+                json = await response.json();
+            }
             const menuData = json.data;
 
             state.restaurant = menuData.restaurant;
@@ -287,6 +297,8 @@ import { createRealtimeClient } from './realtime.js';
         if (nameEl) nameEl.textContent = state.restaurant.name;
         if (initialEl) initialEl.textContent = (state.restaurant.name || 'R').charAt(0).toUpperCase();
 
+        document.title = `Menu — ${state.restaurant.name} · Qreatery`;
+
         if (state.restaurant.logo_url && logoEl) {
             logoEl.innerHTML = `<img src="${state.restaurant.logo_url}" alt="${state.restaurant.name}" class="w-full h-full object-cover">`;
         }
@@ -308,7 +320,7 @@ import { createRealtimeClient } from './realtime.js';
         bar.innerHTML = `
             <button
                 type="button"
-                class="category-pill ${state.activeCategory === 'all' ? 'active bg-brand-orange text-white shadow-2xs' : 'bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-300 hover:bg-gray-50'} shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all focus-ring"
+                class="category-pill ${state.activeCategory === 'all' ? 'active bg-brand-orange text-white shadow-2xs' : 'bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-300 hover:bg-gray-50'} shrink-0 snap-start whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all focus-ring"
                 data-category-id="all"
             >
                 Tout le menu
@@ -321,7 +333,7 @@ import { createRealtimeClient } from './realtime.js';
 
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `category-pill ${state.activeCategory === String(cat.id) ? 'active bg-brand-orange text-white shadow-2xs' : 'bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-300 hover:bg-gray-50'} shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all focus-ring`;
+            btn.className = `category-pill ${state.activeCategory === String(cat.id) ? 'active bg-brand-orange text-white shadow-2xs' : 'bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-300 hover:bg-gray-50'} shrink-0 snap-start whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all focus-ring`;
             btn.setAttribute('data-category-id', cat.id);
             btn.innerHTML = `${escapeHtml(cat.name)} <span class="opacity-75 text-[10px]">(${count})</span>`;
             btn.addEventListener('click', () => {
@@ -377,7 +389,7 @@ import { createRealtimeClient } from './realtime.js';
                     <h2 class="text-sm font-black text-brand-text dark:text-white uppercase tracking-wider">
                         ${escapeHtml(cat.name)}
                     </h2>
-                    <span class="text-xs text-gray-400 font-semibold">${products.length} plat${products.length > 1 ? 's' : ''}</span>
+                    <span class="text-xs text-gray-400 font-semibold">${products.length} ${isDrinkCategory(cat.name) ? 'boisson' : 'plat'}${products.length > 1 ? 's' : ''}</span>
                 </div>
                 <div class="grid grid-cols-1 gap-3" data-products-grid></div>
             `;
@@ -385,7 +397,7 @@ import { createRealtimeClient } from './realtime.js';
             const grid = section.querySelector('[data-products-grid]');
 
             products.forEach(product => {
-                const card = createProductCardElement(product);
+                const card = createProductCardElement(product, cat.name);
                 grid.appendChild(card);
             });
 
@@ -407,7 +419,7 @@ import { createRealtimeClient } from './realtime.js';
     }
 
     // Création du DOM pour une carte produit
-    function createProductCardElement(product) {
+    function createProductCardElement(product, categoryName) {
         const card = document.createElement('article');
         card.className = `p-3.5 rounded-brand-lg bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border shadow-xs flex gap-3.5 transition-all hover:border-brand-orange/40 ${!product.is_available ? 'opacity-60 grayscale' : ''}`;
 
@@ -416,9 +428,7 @@ import { createRealtimeClient } from './realtime.js';
 
         const imageHtml = product.image_url
             ? `<img src="${product.image_url}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" loading="lazy">`
-            : `<div class="w-full h-full bg-brand-light dark:bg-brand-dark flex items-center justify-center text-2xl font-bold text-brand-orange select-none">
-                 ${escapeHtml(product.name.charAt(0).toUpperCase())}
-               </div>`;
+            : productVisualHtml(product.name, categoryName);
 
         card.innerHTML = `
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-brand overflow-hidden shrink-0 bg-gray-100 dark:bg-brand-dark relative">
@@ -438,7 +448,7 @@ import { createRealtimeClient } from './realtime.js';
                 <div class="flex items-center justify-between gap-2 pt-2 mt-1">
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-black text-brand-orange">${formattedPrice}</span>
-                        ${product.preparation_minutes ? `<span class="text-[10px] text-gray-400 font-medium hidden sm:inline-flex items-center gap-0.5"><svg class="w-3 h-3 inline text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${product.preparation_minutes}m</span>` : ''}
+                        ${product.preparation_minutes ? `<span class="text-[10px] text-gray-400 font-medium hidden sm:inline-flex items-center gap-0.5"><svg class="w-3 h-3 inline text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${product.preparation_minutes} min</span>` : ''}
                     </div>
 
                     ${product.is_available ? `

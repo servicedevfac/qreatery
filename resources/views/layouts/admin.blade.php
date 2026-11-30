@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#F97316">
 
-    <title>{{ $title ?? 'Administration — ' . config('app.name', 'APP RESTAURANT') }}</title>
+    <title>{{ isset($title) && $title !== '' ? (str_contains($title, 'Qreatery') ? $title : $title . ' · Qreatery') : 'Administration · Qreatery' }}</title>
 
     @fonts
 
@@ -14,7 +14,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="h-full bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-gray-100 font-sans antialiased flex flex-col md:flex-row selection:bg-brand-orange selection:text-white">
+<body class="h-full bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-gray-100 font-sans antialiased flex flex-col md:flex-row overflow-x-hidden selection:bg-brand-orange selection:text-white">
 @php
     $activeSection = $activeSection ?? request('section', 'dashboard');
     $currentRestaurantSlug = request('restaurant', 'restaurant-repos');
@@ -31,7 +31,8 @@
                 'owner' => 'Propriétaire',
                 'manager' => 'Gérant',
                 'cashier' => 'Caissier',
-                'staff' => 'Personnel',
+                'admin' => 'Administrateur',
+                'staff' => str_contains(strtolower((string) $user->email), 'cook') || str_contains(strtolower((string) $user->email), 'cuisine') ? 'Cuisinier' : 'Serveur',
                 default => ucfirst($roleValue),
             };
         }
@@ -52,8 +53,18 @@
             </button>
         </div>
 
+        @if(isset($sidebarTop))
+            <div class="px-4 py-3 border-b border-gray-200 dark:border-brand-dark-border">
+                {{ $sidebarTop }}
+            </div>
+        @endif
+
         <!-- Navigation principale -->
         <nav class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Navigation latérale">
+            <div class="pb-1 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                Activité
+            </div>
+
             <!-- Tableau de bord -->
             <a href="{{ $queryResto }}&section=dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-semibold transition-colors {{ $activeSection === 'dashboard' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'dashboard' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -66,22 +77,30 @@
                 <span>Commandes</span>
             </a>
 
+            <!-- Rapports & Ventes -->
+            <a href="{{ $queryResto }}&section=reports" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'reports' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
+                <svg class="w-5 h-5 {{ $activeSection === 'reports' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                <span>Rapports &amp; Ventes</span>
+            </a>
+
+            <div class="pt-4 pb-1 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                Carte
+            </div>
+
             <!-- Menu & Produits -->
             <a href="{{ $queryResto }}&section=menu" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'menu' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'menu' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                 <span>Menu &amp; Produits</span>
             </a>
 
+            <div class="pt-4 pb-1 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                Établissement
+            </div>
+
             <!-- Tables & QR Codes -->
             <a href="{{ $queryResto }}&section=tables" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'tables' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'tables' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                 <span>Tables &amp; QR Codes</span>
-            </a>
-
-            <!-- Rapports & Ventes -->
-            <a href="{{ $queryResto }}&section=reports" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'reports' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
-                <svg class="w-5 h-5 {{ $activeSection === 'reports' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                <span>Rapports &amp; Ventes</span>
             </a>
 
             <!-- Équipe & Paramètres -->
@@ -150,7 +169,7 @@
     <div id="admin-sidebar-backdrop" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden"></div>
 
     <!-- Conteneur de page principal -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto overflow-x-hidden">
         <!-- Bandeau d'alerte période de grâce / abonnement (DEC-07 / DEC-08) -->
         @if(isset($gracePeriodAlert))
             <div class="bg-amber-500 text-white px-4 py-2 text-xs font-semibold flex items-center justify-between shadow-sm">
@@ -163,19 +182,22 @@
         @endif
 
         <!-- En-tête supérieur Admin -->
-        <header class="h-16 bg-white dark:bg-brand-dark-card border-b border-gray-200 dark:border-brand-dark-border px-4 sm:px-6 flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-3">
-                <button type="button" id="admin-open-sidebar" class="md:hidden text-gray-600 dark:text-gray-300 p-2 rounded-brand hover:bg-gray-100 dark:hover:bg-brand-dark" aria-label="Ouvrir le menu">
+        <header class="min-h-16 bg-white dark:bg-brand-dark-card border-b border-gray-200 dark:border-brand-dark-border px-4 sm:px-6 py-2 flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+                <button type="button" id="admin-open-sidebar" class="md:hidden shrink-0 text-gray-600 dark:text-gray-300 p-2 rounded-brand hover:bg-gray-100 dark:hover:bg-brand-dark" aria-label="Ouvrir le menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
                 <div class="min-w-0">
+                    @if(isset($headerSubtitle))
+                        <p class="text-[11px] font-semibold text-gray-500 truncate">{{ $headerSubtitle }}</p>
+                    @endif
                     <h2 class="text-base font-bold text-brand-text dark:text-white truncate">
                         {{ $headerTitle ?? 'Administration' }}
                     </h2>
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 @if(isset($headerActions))
                     {{ $headerActions }}
                 @endif
@@ -183,7 +205,7 @@
         </header>
 
         <!-- Contenu de la page -->
-        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
             @if(session('success'))
                 <x-toast type="success" :message="session('success')" class="mb-4" />
             @endif

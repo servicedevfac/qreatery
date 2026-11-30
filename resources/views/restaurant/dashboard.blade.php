@@ -21,13 +21,13 @@
     @if($lateOrders->isNotEmpty() || $pendingAssistance->isNotEmpty())
         <div class="space-y-3">
             @foreach($lateOrders as $lateOrder)
-                <div class="bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 p-4 rounded-brand-lg flex items-center justify-between animate-pulse">
+                <div class="bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 p-4 rounded-brand-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                         <div>
-                            <p class="text-sm font-bold">Alerte Retard Critique (+45 min) — Commande #{{ $lateOrder->number }}</p>
+                            <p class="text-sm font-bold">Commande en retard (plus de 45 min) — n° {{ substr($lateOrder->number, -6) }}</p>
                             <p class="text-xs text-red-600/80 dark:text-red-400/80">
-                                Lancée il y a {{ $lateOrder->created_at->diffInMinutes(now()) }} minutes • {{ $lateOrder->mode === 'dine_in' ? 'Table ' . ($lateOrder->restaurantTable?->label ?? 'N/A') : 'À emporter' }}
+                                Lancée {{ $lateOrder->created_at->locale('fr')->diffForHumans() }} • {{ $lateOrder->mode === 'dine_in' ? ($lateOrder->restaurantTable?->label ?? 'Sur place') : 'À emporter' }}
                             </p>
                         </div>
                     </div>
@@ -38,7 +38,7 @@
             @endforeach
 
             @foreach($pendingAssistance as $assistance)
-                <div class="bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 p-4 rounded-brand-lg flex items-center justify-between">
+                <div class="bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 p-4 rounded-brand-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                         <div>
@@ -69,7 +69,7 @@
             </div>
             <div class="mt-3">
                 <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ number_format($chargesTodayMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency }}</span>
+                    {{ number_format($chargesTodayMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
                 <p class="text-[11px] text-gray-500 mt-1">Paiements encaissés avec succès</p>
             </div>
@@ -85,9 +85,9 @@
             </div>
             <div class="mt-3">
                 <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ $activeOrdersCount }} <span class="text-xs font-semibold text-gray-500">/ {{ $totalOrdersTodayCount }} totales</span>
+                    {{ $activeOrdersCount }} <span class="text-xs font-semibold text-gray-500">en cours</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-1">En attente, préparation ou prêtes</p>
+                <p class="text-[11px] text-gray-500 mt-1">{{ $totalOrdersTodayCount }} {{ $totalOrdersTodayCount > 1 ? 'commandes reçues' : 'commande reçue' }} aujourd'hui</p>
             </div>
         </div>
 
@@ -119,9 +119,9 @@
             </div>
             <div class="mt-3">
                 <p class="text-2xl font-black text-brand-text dark:text-white">
-                    {{ number_format($avgBasketMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency }}</span>
+                    {{ number_format($avgBasketMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-1">Moyenne par commande aujourd'hui</p>
+                <p class="text-[11px] text-gray-500 mt-1">Moyenne par commande payée aujourd'hui</p>
             </div>
         </div>
     </div>
@@ -169,7 +169,7 @@
                 </a>
             </div>
 
-            <div class="divide-y divide-gray-100 dark:divide-brand-dark-border overflow-x-auto">
+            <div class="divide-y divide-gray-100 dark:divide-brand-dark-border">
                 @forelse($recentOrders as $order)
                     <div class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 transition-colors">
                         <div class="flex items-center gap-3 min-w-0">
@@ -186,12 +186,13 @@
                                     </span>
                                 </div>
                                 <p class="text-xs text-gray-500 truncate">
-                                    {{ $order->mode === 'dine_in' ? 'Table ' . ($order->restaurantTable?->label ?? 'N/A') : 'À emporter' }} • {{ isset($order->items) ? $order->items->count() : 1 }} article(s)
+                                    @php $itemsCount = isset($order->items) ? ($order->items->sum('quantity') ?: $order->items->count()) : 1; @endphp
+                                    {{ $order->mode === 'dine_in' ? ($order->restaurantTable?->label ?? 'Sur place') : 'À emporter' }} • {{ $itemsCount }} {{ $itemsCount > 1 ? 'articles' : 'article' }}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-3 shrink-0">
+                        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                             <!-- Statut de Préparation -->
                             @php
                                 $statusStyles = [
@@ -213,13 +214,13 @@
                                     'cancelled' => 'Annulée',
                                 ];
                             @endphp
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border {{ $statusStyles[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
+                            <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold border whitespace-nowrap {{ $statusStyles[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
                                 {{ $statusLabels[$order->preparation_status] ?? $order->preparation_status }}
                             </span>
 
                             <!-- Montant -->
-                            <span class="text-sm font-black text-brand-text dark:text-white w-20 text-right">
-                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency }}</span>
+                            <span class="text-sm font-black text-brand-text dark:text-white text-right whitespace-nowrap">
+                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                             </span>
                         </div>
                     </div>

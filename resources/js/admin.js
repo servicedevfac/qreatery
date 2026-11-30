@@ -5,6 +5,12 @@
  * Lot 6.3 : Annuaire des Restaurants (Recherche, Filtres, Pagination & Statuts)
  */
 
+// Libellé monétaire affiché : le code ISO XOF est présenté comme « FCFA ».
+function currencyLabel(currency) {
+    var code = String(currency || 'XOF').toUpperCase();
+    return code === 'XOF' ? 'FCFA' : code;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     // -------------------------------------------------------------------------
     // 1. Navigation & Tiroir Mobile (Lot 6.1)
@@ -497,7 +503,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<p class="text-[11px] text-gray-400 truncate">' + (r.phone ? escapeHtml(r.phone) : 'Sans téléphone') + '</p>' +
             '</td>' +
             '<td class="py-3 px-4">' +
-                '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">' + (r.currency || 'XOF') + '</span>' +
+                '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">' + currencyLabel(r.currency) + '</span>' +
                 '<p class="text-[11px] text-gray-400 mt-0.5 truncate">' + (r.timezone || 'Africa/Abidjan') + '</p>' +
             '</td>' +
             '<td class="py-3 px-4 text-center">' +
@@ -531,7 +537,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '</div>' +
             '<div class="grid grid-cols-2 gap-2 text-xs text-gray-600 dark:text-gray-300 pt-2 border-t border-gray-100 dark:border-brand-dark-border">' +
                 '<div><span class="text-gray-400 block text-[10px] uppercase">Contact</span>' + (r.phone ? escapeHtml(r.phone) : (r.email ? escapeHtml(r.email) : '—')) + '</div>' +
-                '<div><span class="text-gray-400 block text-[10px] uppercase">Devise / Fuseau</span>' + (r.currency || 'XOF') + ' (' + (r.timezone ? r.timezone.split('/')[1] || r.timezone : 'UTC') + ')</div>' +
+                '<div><span class="text-gray-400 block text-[10px] uppercase">Devise / Fuseau</span>' + currencyLabel(r.currency) + ' (' + (r.timezone ? r.timezone.split('/')[1] || r.timezone : 'UTC') + ')</div>' +
             '</div>' +
             '<div class="pt-2">' +
                 '<button type="button" class="btn-toggle-status w-full touch-target px-3 py-2 rounded-brand text-xs font-semibold text-center transition-colors focus-ring ' + actionBtnClass + '" data-id="' + r.id + '" data-name="' + escapeHtml(r.name) + '" data-slug="' + escapeHtml(r.slug) + '" data-status="' + r.status + '" data-target="' + targetStatus + '">' +
@@ -2221,7 +2227,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '</td>' +
             '<td class="py-3 px-4">' +
                 '<span class="font-bold text-brand-orange">' + escapeHtml(plan.name || 'Plan Inconnu') + '</span>' +
-                '<div class="text-[11px] text-gray-500 dark:text-gray-400">' + price + ' ' + (plan.currency || 'XOF').toUpperCase() + ' / ' + (plan.billing_period || 'mois') + '</div>' +
+                '<div class="text-[11px] text-gray-500 dark:text-gray-400">' + price + ' ' + currencyLabel(plan.currency) + ' / ' + (plan.billing_period || 'mois') + '</div>' +
             '</td>' +
             '<td class="py-3 px-4">' +
                 '<div class="text-xs text-brand-text dark:text-gray-200">Du ' + formatDate(sub.starts_at) + ' au ' + formatDate(sub.ends_at) + '</div>' +
@@ -2259,7 +2265,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return '<div class="flex items-start justify-between gap-3">' +
                 '<div>' +
                     '<h4 class="text-sm font-bold text-brand-text dark:text-white">' + escapeHtml(resto.name || 'Restaurant') + '</h4>' +
-                    '<p class="text-xs text-brand-orange font-semibold">' + escapeHtml(plan.name || 'Plan') + ' (' + price + ' ' + (plan.currency || 'XOF') + ')</p>' +
+                    '<p class="text-xs text-brand-orange font-semibold">' + escapeHtml(plan.name || 'Plan') + ' (' + price + ' ' + currencyLabel(plan.currency) + ')</p>' +
                 '</div>' +
                 '<div>' + getStatusBadge(sub.status) + '</div>' +
             '</div>' +
@@ -2490,7 +2496,7 @@ document.addEventListener('DOMContentLoaded', function () {
             paymentModalId.value = sub.id;
             paymentModalResto.textContent = (sub.restaurant ? sub.restaurant.name : 'Restaurant');
             var plan = sub.plan || {};
-            paymentModalPlan.textContent = (plan.name || 'Formule') + ' — ' + (plan.price_minor ? (plan.price_minor / 100).toLocaleString('fr-FR') : '0') + ' ' + (plan.currency || 'XOF');
+            paymentModalPlan.textContent = (plan.name || 'Formule') + ' — ' + (plan.price_minor ? (plan.price_minor / 100).toLocaleString('fr-FR') : '0') + ' ' + currencyLabel(plan.currency);
             paymentModalAmount.value = plan.price_minor ? (plan.price_minor / 100) : 35000;
             paymentModalCurrency.value = (plan.currency || 'XOF').toUpperCase();
             paymentModalRef.value = 'REG-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 89999 + 10000);
@@ -2591,7 +2597,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (detailsSubtitle) detailsSubtitle.textContent = (resto.name || 'Restaurant') + ' — ' + (plan.name || 'Formule');
             if (detailsStatus) detailsStatus.innerHTML = getStatusBadge(sub.status);
-            if (detailsPlan) detailsPlan.textContent = (plan.name || 'N/A') + ' (' + (plan.price_minor ? (plan.price_minor / 100).toLocaleString('fr-FR') : '0') + ' ' + (plan.currency || 'XOF') + ')';
+            if (detailsPlan) detailsPlan.textContent = (plan.name || 'N/A') + ' (' + (plan.price_minor ? (plan.price_minor / 100).toLocaleString('fr-FR') : '0') + ' ' + currencyLabel(plan.currency) + ')';
             if (detailsStarts) detailsStarts.textContent = formatDate(sub.starts_at);
             if (detailsEnds) detailsEnds.textContent = formatDate(sub.ends_at);
 
@@ -2631,7 +2637,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     payments.forEach(function (p) {
                         var div = document.createElement('div');
                         div.className = 'p-2.5 rounded-brand bg-gray-50 dark:bg-brand-dark/50 border border-gray-100 dark:border-brand-dark-border flex items-center justify-between text-xs';
-                        var amount = (p.amount_minor / 100).toLocaleString('fr-FR') + ' ' + (p.currency || 'XOF').toUpperCase();
+                        var amount = (p.amount_minor / 100).toLocaleString('fr-FR') + ' ' + currencyLabel(p.currency);
                         div.innerHTML = '<div>' +
                             '<span class="font-bold text-brand-text dark:text-white">' + amount + '</span>' +
                             '<span class="text-[11px] text-gray-400 block">' + (p.method || 'Moyen') + ' — Ref: ' + (p.transaction_reference || 'N/A') + '</span>' +

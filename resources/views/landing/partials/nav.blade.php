@@ -2,7 +2,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between gap-4">
             <!-- Logo Qreatery -->
-            <a href="/" class="flex items-center gap-3 group rounded-brand px-1 py-0.5" aria-label="Qreatery Accueil">
+            <a href="/" class="flex items-center gap-3 group rounded-brand px-1 py-0.5 shrink-0" aria-label="Qreatery Accueil">
                 <span class="w-10 h-10 rounded-brand bg-brand-orange text-white flex items-center justify-center font-black text-xl shadow-md group-hover:scale-105 transition-transform duration-200">
                     Q
                 </span>
@@ -11,13 +11,13 @@
                         QREATERY
                     </span>
                     <span class="text-[10px] tracking-wider uppercase text-gray-400 font-semibold -mt-1">
-                        SaaS Restauration
+                        Gestion de restaurant
                     </span>
                 </div>
             </a>
 
             <!-- Liens de navigation Desktop -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300" aria-label="Navigation principale">
+            <nav class="hidden lg:flex items-center gap-1 xl:gap-3 text-sm font-medium text-gray-300 whitespace-nowrap" aria-label="Navigation principale">
                 <a href="#features" class="hover:text-brand-orange transition-colors rounded px-2 py-1">
                     Fonctionnalités
                 </a>
@@ -39,7 +39,7 @@
             </nav>
 
             <!-- Actions Desktop -->
-            <div class="hidden sm:flex items-center gap-3.5">
+            <div class="hidden lg:flex items-center gap-2 whitespace-nowrap shrink-0">
                 <a
                     href="/login"
                     class="text-sm font-semibold text-gray-300 hover:text-white px-3.5 py-2 rounded-brand hover:bg-gray-800/60 transition-colors"
@@ -47,7 +47,7 @@
                     Se connecter
                 </a>
                 <a
-                    href="#features"
+                    href="#pricing"
                     class="text-sm font-bold text-white bg-brand-orange hover:bg-brand-orange-dark px-4 py-2.5 rounded-brand transition-all shadow-sm active:scale-95 flex items-center gap-1.5"
                 >
                     <span>Découvrir Qreatery</span>
@@ -58,7 +58,7 @@
             </div>
 
             <!-- Bouton Burger Mobile -->
-            <div class="flex items-center sm:hidden">
+            <div class="flex items-center lg:hidden">
                 <button
                     type="button"
                     id="landing-mobile-menu-btn"
@@ -75,13 +75,15 @@
         </div>
     </div>
 
+</header>
+
     <!-- Tiroir de Navigation Mobile -->
-    <div id="landing-mobile-menu" class="fixed inset-0 z-50 hidden sm:hidden" role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <div id="landing-mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menu mobile">
         <!-- Fond sombre avec flou -->
-        <div id="landing-mobile-menu-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        <div id="landing-mobile-menu-backdrop" class="fixed inset-0 bg-black/80 transition-opacity"></div>
 
         <!-- Panneau coulissant -->
-        <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-[#111827] border-l border-gray-800 p-6 flex flex-col justify-between shadow-2xl">
+        <div class="fixed inset-0 sm:inset-y-0 sm:left-auto sm:right-0 sm:max-w-xs w-full h-full bg-[#111827] sm:border-l border-gray-800 p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
             <div class="space-y-6">
                 <!-- En-tête panneau mobile -->
                 <div class="flex items-center justify-between border-b border-gray-800 pb-4">
@@ -135,7 +137,7 @@
                     Se connecter
                 </a>
                 <a
-                    href="#features"
+                    href="#pricing"
                     class="w-full text-center block px-4 py-3 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-sm shadow-md transition-colors"
                 >
                     Découvrir Qreatery
@@ -143,4 +145,3 @@
             </div>
         </div>
     </div>
-</header>

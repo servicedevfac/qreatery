@@ -40,8 +40,8 @@ class RestaurantInternalManagementTest extends TestCase
     {
         $response = $this->get('/?view=restaurant&section=tables');
         $response->assertOk()
-            ->assertSee('Plan de Salle &amp; QR Codes', false)
-            ->assertSee('QR Code « À Emporter » (Takeaway)', false)
+            ->assertSee('Tables &amp; QR codes', false)
+            ->assertSee('QR code « À emporter »', false)
             ->assertSee('Table 1');
     }
 
@@ -59,7 +59,7 @@ class RestaurantInternalManagementTest extends TestCase
         $response = $this->get('/?view=restaurant&section=reports');
         $response->assertOk()
             ->assertSee('Rapports &amp; Performances Financières', false)
-            ->assertSee('Chiffre d\'Affaires Net', false)
+            ->assertSee('Chiffre d\'affaires', false)
             ->assertSee('Télécharger PDF');
     }
 

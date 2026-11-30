@@ -9,6 +9,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var restaurantSlug = ctx.restaurantSlug || 'restaurant-repos';
     var csrfToken = ctx.csrfToken || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
+    function currencyLabel() {
+        var code = String(ctx.currency || 'XOF').toUpperCase();
+        return code === 'XOF' ? 'FCFA' : code;
+    }
+
     /* ==========================================================
      * 0. SYSTÈME DE MODALES ET NOTIFICATIONS TOAST
      * ========================================================== */
@@ -910,7 +915,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                         return '<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-brand-dark-border">' +
                             '<div><span class="font-bold">' + item.quantity + 'x</span> ' + item.product_name + optionsText + '</div>' +
-                            '<div class="font-bold">' + ((item.line_total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + (ctx.currency || 'XOF') + '</div>' +
+                            '<div class="font-bold">' + ((item.line_total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + currencyLabel() + '</div>' +
                             '</div>';
                     }).join('');
                 }
@@ -943,7 +948,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     '<div class="bg-gray-50 dark:bg-brand-dark p-3 rounded-brand">' +
                     '<div class="flex items-center justify-between mb-2 font-bold text-xs uppercase tracking-wider text-gray-500"><span>Articles commandés</span><span>Sous-total</span></div>' +
                     itemsHtml +
-                    '<div class="flex items-center justify-between pt-3 font-bold text-sm"><span>Total</span><span class="text-brand-orange text-base">' + ((order.total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + (ctx.currency || 'XOF') + '</span></div>' +
+                    '<div class="flex items-center justify-between pt-3 font-bold text-sm"><span>Total</span><span class="text-brand-orange text-base">' + ((order.total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + currencyLabel() + '</span></div>' +
                     '</div>' +
                     statusActionsHtml +
                     '</div>';
