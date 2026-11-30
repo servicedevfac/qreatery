@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\QrCode;
 use App\Models\Restaurant;
 use App\Notifications\NewOrderNotification;
+use App\PreparationStation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -55,12 +56,20 @@ class CreateOrderAction
                 $orderItem->options()->createMany($options);
             }
 
+            collect($preparedItems)
+                ->pluck('preparation_station')
+                ->unique()
+                ->each(fn (string $station) => $order->preparationStations()->create([
+                    'station' => $station,
+                    'status' => 'pending',
+                ]));
+
             $order->statusHistories()->create([
                 'from_status' => null,
                 'to_status' => 'pending',
             ]);
 
-            return $order->load(['restaurantTable', 'items.options', 'statusHistories']);
+            return $order->load(['restaurantTable', 'items.options', 'preparationStations', 'statusHistories']);
         });
 
         $this->recordAuditLog->handle(null, 'order.created', $order, $restaurant, [
@@ -147,7 +156,7 @@ class CreateOrderAction
     {
         $productIds = collect($items)->pluck('product_id')->unique()->values();
         $products = $restaurant->products()
-            ->with(['variants', 'optionGroups.options'])
+            ->with(['category', 'variants', 'optionGroups.options'])
             ->whereIn('id', $productIds)
             ->get()
             ->keyBy('id');
@@ -214,6 +223,7 @@ class CreateOrderAction
                 'product_variant_id' => $variant?->id,
                 'product_name' => $product->name,
                 'variant_name' => $variant?->name,
+                'preparation_station' => $product->category?->preparation_station?->value ?? PreparationStation::Kitchen->value,
                 'unit_price_minor' => $unitPriceMinor,
                 'quantity' => $item['quantity'],
                 'line_total_minor' => $unitPriceMinor * $item['quantity'],

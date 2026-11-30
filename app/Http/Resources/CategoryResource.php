@@ -19,6 +19,7 @@ class CategoryResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
+            'preparation_station' => $this->preparation_station?->value ?? 'kitchen',
             'position' => $this->position,
             'is_active' => $this->is_active,
             'archived_at' => $this->archived_at,
