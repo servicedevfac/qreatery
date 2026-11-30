@@ -21,9 +21,9 @@ class OrderSeeder extends Seeder
             return;
         }
 
-        $waiter = User::query()->where('email', 'waiter@qreatery.test')->first();
-        $cook = User::query()->where('email', 'cook@qreatery.test')->first();
-        $manager = User::query()->where('email', 'manager@qreatery.test')->first();
+        $waiter = User::query()->where('email', 'waiter@repos.test')->first();
+        $cook = User::query()->where('email', 'cook@repos.test')->first();
+        $manager = User::query()->where('email', 'manager@repos.test')->first();
 
         $table1 = RestaurantTable::query()->where('restaurant_id', $reposRestaurant->id)->where('label', 'Table 1')->first();
         $table2 = RestaurantTable::query()->where('restaurant_id', $reposRestaurant->id)->where('label', 'Table 2')->first();

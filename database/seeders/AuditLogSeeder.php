@@ -12,9 +12,9 @@ class AuditLogSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
-        $owner = User::query()->where('email', 'owner@qreatery.test')->first();
-        $manager = User::query()->where('email', 'manager@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
+        $owner = User::query()->where('email', 'owner@repos.test')->first();
+        $manager = User::query()->where('email', 'manager@repos.test')->first();
 
         $reposRestaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
         $pauseRestaurant = Restaurant::query()->where('slug', 'la-pause-fraicheur')->first();

@@ -27,11 +27,11 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_01_authentication_and_roles_are_properly_configured(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
         $this->assertNotNull($admin);
         $this->assertTrue($admin->is_platform_admin);
 
-        $owner = User::query()->where('email', 'owner@qreatery.test')->first();
+        $owner = User::query()->where('email', 'owner@repos.test')->first();
         $this->assertNotNull($owner);
         $this->assertFalse($owner->is_platform_admin);
 
@@ -48,7 +48,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_02_super_admin_dashboard_metrics(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
 
         $response = $this->actingAs($admin)->getJson('/api/v1/admin/dashboard');
 
@@ -70,7 +70,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_03_super_admin_restaurants_directory(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
 
         $response = $this->actingAs($admin)->getJson('/api/v1/admin/restaurants');
 
@@ -84,7 +84,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_04_super_admin_saas_plans(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
 
         $response = $this->actingAs($admin)->getJson('/api/v1/admin/plans');
 
@@ -103,7 +103,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_05_subscriptions_and_payments_consultation(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
         $reposRestaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
 
         $response = $this->actingAs($admin)->getJson("/api/v1/admin/restaurants/{$reposRestaurant->id}/subscriptions");
@@ -122,7 +122,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_06_super_admin_audit_logs(): void
     {
-        $admin = User::query()->where('email', 'admin@qreatery.test')->first();
+        $admin = User::query()->where('email', 'admin@repos.test')->first();
 
         $response = $this->actingAs($admin)->getJson('/api/v1/admin/audit-logs');
 
@@ -216,7 +216,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_10_kds_kitchen_orders_reception(): void
     {
-        $cook = User::query()->where('email', 'cook@qreatery.test')->first();
+        $cook = User::query()->where('email', 'cook@repos.test')->first();
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
 
         $response = $this->actingAs($cook)->getJson("/api/v1/restaurants/{$restaurant->id}/orders");
@@ -231,7 +231,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_11_kds_order_status_progression(): void
     {
-        $cook = User::query()->where('email', 'cook@qreatery.test')->first();
+        $cook = User::query()->where('email', 'cook@repos.test')->first();
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
         $order = Order::query()->where('number', 'ORD-2026-0001')->first();
 
@@ -253,7 +253,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_12_pos_orders_management(): void
     {
-        $cashier = User::query()->where('email', 'cashier@qreatery.test')->first();
+        $cashier = User::query()->where('email', 'cashier@repos.test')->first();
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
         $order = Order::query()->where('number', 'ORD-2026-0002')->first();
 
@@ -269,7 +269,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_13_pos_payment_and_partial_payments(): void
     {
-        $cashier = User::query()->where('email', 'cashier@qreatery.test')->first();
+        $cashier = User::query()->where('email', 'cashier@repos.test')->first();
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
         $order = Order::query()->where('number', 'ORD-2026-0002')->first(); // 11 500 FCFA
 
@@ -294,7 +294,7 @@ class EndToEndWorkflowSeedTest extends TestCase
      */
     public function test_scenario_14_sales_reports_overview(): void
     {
-        $owner = User::query()->where('email', 'owner@qreatery.test')->first();
+        $owner = User::query()->where('email', 'owner@repos.test')->first();
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
 
         $response = $this->actingAs($owner)->getJson("/api/v1/restaurants/{$restaurant->id}/reports/overview");
@@ -331,7 +331,7 @@ class EndToEndWorkflowSeedTest extends TestCase
         $reqId = $publicRes->json('data.id');
 
         // 2. Serveur prend en charge la demande
-        $waiter = User::query()->where('email', 'waiter@qreatery.test')->first();
+        $waiter = User::query()->where('email', 'waiter@repos.test')->first();
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->first();
 
         $patchRes = $this->actingAs($waiter)->patchJson("/api/v1/restaurants/{$restaurant->id}/assistance-requests/{$reqId}", [
@@ -357,7 +357,7 @@ class EndToEndWorkflowSeedTest extends TestCase
         $response->assertNotFound();
 
         // 2. Membre authentifié mais sans la permission requise (ex: serveur tente d'accéder aux rapports financiers)
-        $waiter = User::query()->where('email', 'waiter@qreatery.test')->first();
+        $waiter = User::query()->where('email', 'waiter@repos.test')->first();
         $forbiddenRes = $this->actingAs($waiter)->getJson("/api/v1/restaurants/{$restorepos->id}/reports/overview");
         $forbiddenRes->assertForbidden();
     }
@@ -372,7 +372,7 @@ class EndToEndWorkflowSeedTest extends TestCase
         $res401->assertUnauthorized();
 
         // 2. Authentifié mais non-admin sur endpoint Super-Admin -> 403 Forbidden
-        $owner = User::query()->where('email', 'owner@qreatery.test')->first();
+        $owner = User::query()->where('email', 'owner@repos.test')->first();
         $res403 = $this->actingAs($owner)->getJson('/api/v1/admin/dashboard');
         $res403->assertForbidden();
 

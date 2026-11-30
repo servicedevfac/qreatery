@@ -52,7 +52,9 @@ class ReportControllerTest extends TestCase
             ->assertJsonPath('data.orders.total', 2)
             ->assertJsonPath('data.orders.completed', 1)
             ->assertJsonPath('data.orders.cancelled', 1)
-            ->assertJsonPath('data.orders.average_basket_minor', 8000)
+            // Cancelled and rejected orders are excluded from sales: only the 10000 dine-in order counts.
+            ->assertJsonPath('data.orders.sales_minor', 10000)
+            ->assertJsonPath('data.orders.average_basket_minor', 10000)
             ->assertJsonPath('data.orders.by_mode.dine_in', 1)
             ->assertJsonPath('data.orders.by_mode.takeaway', 1)
             ->assertJsonPath('data.payments.charged_minor', 10000)

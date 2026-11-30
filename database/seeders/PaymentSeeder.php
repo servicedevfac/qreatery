@@ -17,7 +17,7 @@ class PaymentSeeder extends Seeder
             return;
         }
 
-        $cashier = User::query()->where('email', 'cashier@qreatery.test')->first();
+        $cashier = User::query()->where('email', 'cashier@repos.test')->first();
 
         // 1. Paiement intégral en espèces sur la Commande 3 (12 000 FCFA)
         $order3 = Order::query()->where('number', 'ORD-2026-0003')->first();
