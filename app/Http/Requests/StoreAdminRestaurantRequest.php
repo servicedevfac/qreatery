@@ -50,8 +50,8 @@ class StoreAdminRestaurantRequest extends FormRequest
         return [
             'name.required' => 'Le nom du restaurant est obligatoire.',
             'name.min' => 'Le nom du restaurant doit comporter au moins 2 caractères.',
-            'slug.unique' => 'Cet identifiant / slug est déjà utilisé par un autre restaurant.',
-            'slug.alpha_dash' => 'Le slug ne doit comporter que des lettres, chiffres, tirets et underscores.',
+            'slug.unique' => 'Cette adresse de menu est déjà utilisée par un autre restaurant.',
+            'slug.alpha_dash' => 'L’adresse du menu ne doit contenir que des lettres, des chiffres et des tirets.',
             'email.email' => 'L\'adresse email de contact n\'est pas valide.',
             'owner_email.email' => 'L\'adresse email du propriétaire n\'est pas valide.',
             'owner_password.min' => 'Le mot de passe du propriétaire doit comporter au moins 6 caractères.',

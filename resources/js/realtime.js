@@ -16,6 +16,7 @@ export function createRealtimeClient(options = {}) {
     const port = options.port || metaPort || '8080';
     const scheme = options.scheme || metaScheme || (window.location.protocol === 'https:' ? 'https' : 'http');
     const wsProtocol = (scheme === 'https' || window.location.protocol === 'https:') ? 'wss:' : 'ws:';
+    const appKey = options.key || metaKey || '';
     const authEndpoint = options.authEndpoint || '/broadcasting/auth';
 
     const onStateChange = typeof options.onStateChange === 'function' ? options.onStateChange : () => {};

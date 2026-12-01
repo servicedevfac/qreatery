@@ -46,12 +46,6 @@
                     Supervision, recherche et gestion de l’état d’activité des restaurants de la plateforme.
                 </p>
             </div>
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    Tenants Plateforme
-                </span>
-            </div>
         </div>
 
         <!-- Barre de recherche et filtres -->
@@ -65,9 +59,9 @@
                     <input
                         type="search"
                         id="restaurants-search-input"
-                        placeholder="Rechercher par nom ou slug (ex: Gourmet, abidjan)..."
+                        placeholder="Rechercher un restaurant (ex : Gourmet, Abidjan)..."
                         class="w-full pl-10 pr-9 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
-                        aria-label="Rechercher un établissement par nom ou slug"
+                        aria-label="Rechercher un établissement"
                     >
                     <button
                         type="button"
@@ -131,7 +125,7 @@
                     Erreur de chargement des restaurants
                 </h3>
                 <p id="restaurants-error-message" class="text-xs text-rose-700 dark:text-rose-300 max-w-md mx-auto">
-                    Une erreur est survenue lors de la communication avec l'API Super-Admin.
+                    La liste n'a pas pu être chargée. Réessayez dans un instant.
                 </p>
             </div>
             <div>
@@ -386,7 +380,7 @@
 
                         <div class="space-y-1 sm:col-span-1">
                             <label for="create-resto-slug" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                                Identifiant URL (Slug)
+                                Adresse du menu
                             </label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-xs text-gray-400 font-mono">/</span>
@@ -474,7 +468,7 @@
                 <div class="space-y-3 pt-2">
                     <div class="flex items-center gap-2 border-b border-gray-100 dark:border-brand-dark-border pb-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">Devise, Fuseau &amp; Statut</h4>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">Devise, fuseau horaire et statut</h4>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -487,9 +481,9 @@
                                 name="currency"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                             >
-                                <option value="XOF" selected>XOF (FCFA)</option>
-                                <option value="EUR">EUR (€)</option>
-                                <option value="USD">USD ($)</option>
+                                <option value="XOF" selected>FCFA</option>
+                                <option value="EUR">Euro (€)</option>
+                                <option value="USD">Dollar US ($)</option>
                             </select>
                         </div>
 
@@ -502,11 +496,11 @@
                                 name="timezone"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                             >
-                                <option value="Africa/Abidjan" selected>Africa/Abidjan (GMT+0)</option>
-                                <option value="Africa/Dakar">Africa/Dakar (GMT+0)</option>
-                                <option value="Africa/Lagos">Africa/Lagos (GMT+1)</option>
-                                <option value="Europe/Paris">Europe/Paris (CET/CEST)</option>
-                                <option value="UTC">UTC</option>
+                                <option value="Africa/Abidjan" selected>Abidjan (GMT+0)</option>
+                                <option value="Africa/Dakar">Dakar (GMT+0)</option>
+                                <option value="Africa/Lagos">Lagos (GMT+1)</option>
+                                <option value="Europe/Paris">Paris (GMT+1/+2)</option>
+                                <option value="UTC">Heure universelle (GMT)</option>
                             </select>
                         </div>
 
@@ -519,8 +513,8 @@
                                 name="status"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none font-semibold text-emerald-600 dark:text-emerald-400"
                             >
-                                <option value="active" selected>Actif (Opérationnel)</option>
-                                <option value="draft">Brouillon (Configuration)</option>
+                                <option value="active" selected>Actif</option>
+                                <option value="draft">Brouillon (en préparation)</option>
                             </select>
                         </div>
                     </div>
@@ -533,7 +527,7 @@
                             <span class="w-2 h-2 rounded-full bg-purple-500"></span>
                             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">Gérant / Propriétaire</h4>
                         </div>
-                        <span class="text-[10px] text-gray-400">Si non renseigné, le Super-Admin sera rattaché</span>
+                        <span class="text-[10px] text-gray-400">Si vide, le restaurant est rattaché à votre compte</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -558,7 +552,7 @@
                                 type="email"
                                 id="create-resto-owner-email"
                                 name="owner_email"
-                                placeholder="owner@resto.test"
+                                placeholder="gerant@monrestaurant.com"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             >
                             <p id="create-resto-error-owner_email" class="hidden text-[11px] text-rose-500 font-medium"></p>
@@ -592,7 +586,7 @@
 
                     <div class="space-y-1">
                         <label for="create-resto-plan-id" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                            Sélectionner un plan SaaS (optionnel)
+                            Choisir une formule (facultatif)
                         </label>
                         <select
                             id="create-resto-plan-id"

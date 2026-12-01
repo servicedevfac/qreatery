@@ -1,5 +1,5 @@
 <x-layouts.super-admin
-    title="Abonnements & Règlements SaaS"
+    title="Abonnements & Règlements"
     headerTitle="Abonnements & Règlements"
     active="subscriptions"
     :adminUser="$adminUser ?? auth()->user()"
@@ -46,16 +46,16 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-brand-dark-border pb-4">
             <div>
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
-                    Supervision des Abonnements & Facturations SaaS
+                    Abonnements et règlements
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Gestion des contrats, périodes de grâce (DEC-07 / DEC-08), encaissements et historiques de paiement.
+                    Suivi des abonnements des restaurants, des périodes de grâce, des encaissements et de l’historique des paiements.
                 </p>
             </div>
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    Règle DEC-07 Active (7j grâce)
+                    7 jours de grâce après échéance
                 </span>
             </div>
         </div>
@@ -77,7 +77,7 @@
 
             <div class="p-4 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Période de Grâce (DEC-07)</span>
+                    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Période de grâce</span>
                     <span class="w-8 h-8 rounded-brand bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xs">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </span>
@@ -97,7 +97,7 @@
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span id="kpi-suspended-count" class="text-2xl font-black text-rose-600 dark:text-rose-400">—</span>
-                    <span class="text-[11px] font-medium text-rose-600">accès bloqués (DEC-08)</span>
+                    <span class="text-[11px] font-medium text-rose-600">accès bloqués</span>
                 </div>
             </div>
 
@@ -204,7 +204,7 @@
                     Erreur de chargement des abonnements
                 </h3>
                 <p id="subscriptions-error-message" class="text-xs text-rose-700 dark:text-rose-300 max-w-md mx-auto">
-                    Une erreur est survenue lors de la communication avec l'API Super-Admin.
+                    La liste n'a pas pu être chargée. Réessayez dans un instant.
                 </p>
             </div>
             <button
@@ -255,11 +255,11 @@
             <!-- Vue Desktop : Tableau complet -->
             <div class="hidden md:block bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs text-gray-600 dark:text-gray-300" aria-label="Liste des abonnements SaaS">
+                    <table class="w-full text-left text-xs text-gray-600 dark:text-gray-300" aria-label="Liste des abonnements">
                         <thead class="bg-gray-50 dark:bg-brand-dark border-b border-gray-200 dark:border-brand-dark-border text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                             <tr>
                                 <th scope="col" class="py-3 px-4">Établissement</th>
-                                <th scope="col" class="py-3 px-4">Formule SaaS</th>
+                                <th scope="col" class="py-3 px-4">Formule</th>
                                 <th scope="col" class="py-3 px-4">Période &amp; Échéance</th>
                                 <th scope="col" class="py-3 px-4 text-center">Statut</th>
                                 <th scope="col" class="py-3 px-4">Règlements</th>
@@ -311,7 +311,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 1. Modale Création d'un Abonnement SaaS -->
+    <!-- 1. Modale Création d'un Abonnement -->
     <!-- ===================================================================== -->
     <div
         id="create-subscription-modal"
@@ -333,7 +333,7 @@
                             Activer un nouvel abonnement
                         </h3>
                         <p class="text-xs text-gray-500 dark:text-gray-400">
-                            Rattachez un restaurant à une formule SaaS avec calcul automatique de l'échéance.
+                            Associez un restaurant à une formule ; la date d'échéance est calculée automatiquement.
                         </p>
                     </div>
                 </div>
@@ -363,16 +363,16 @@
                     >
                         <option value="">-- Choisir un restaurant --</option>
                         @foreach($restaurantsList as $r)
-                            <option value="{{ $r->id }}">{{ $r->name }} (/{{ $r->slug }})</option>
+                            <option value="{{ $r->id }}">{{ $r->name }}</option>
                         @endforeach
                     </select>
                     <p id="create-sub-error-restaurant_id" class="hidden text-[11px] text-rose-500 font-medium"></p>
                 </div>
 
-                <!-- Sélection Plan SaaS -->
+                <!-- Sélection Plan -->
                 <div class="space-y-1">
                     <label for="create-sub-plan-id" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                        Formule SaaS <span class="text-rose-500">*</span>
+                        Formule <span class="text-rose-500">*</span>
                     </label>
                     <select
                         id="create-sub-plan-id"
@@ -408,7 +408,7 @@
 
                     <div class="space-y-1">
                         <label for="create-sub-grace-days" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                            Jours de grâce post-expiration (DEC-07)
+                            Jours de grâce après échéance
                         </label>
                         <input
                             type="number"
@@ -419,7 +419,7 @@
                             max="90"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none font-semibold"
                         >
-                        <span class="text-[10px] text-gray-400">7 jours par défaut selon l'arbitrage officiel DEC-07</span>
+                        <span class="text-[10px] text-gray-400">7 jours par défaut</span>
                         <p id="create-sub-error-grace_days" class="hidden text-[11px] text-rose-500 font-medium"></p>
                     </div>
                 </div>
@@ -434,8 +434,8 @@
                         name="status"
                         class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                     >
-                        <option value="active" selected>Actif (Opérationnel)</option>
-                        <option value="trialing">Période d'essai (Trial)</option>
+                        <option value="active" selected>Actif</option>
+                        <option value="trialing">Période d'essai</option>
                     </select>
                 </div>
 
@@ -528,8 +528,8 @@
                         class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                     >
                         <option value="active">Actif (Rétablir les accès complets)</option>
-                        <option value="grace_period">Période de grâce (Alerte persistante - DEC-07)</option>
-                        <option value="suspended">Suspendu (Blocage des commandes - DEC-08)</option>
+                        <option value="grace_period">Période de grâce (le restaurant reçoit une alerte)</option>
+                        <option value="suspended">Suspendu (les commandes sont bloquées)</option>
                         <option value="cancelled">Résilié (Clôture définitive du contrat)</option>
                     </select>
                 </div>
@@ -636,7 +636,7 @@
                             id="sub-payment-modal-currency"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none font-semibold"
                         >
-                            <option value="XOF" selected>XOF</option>
+                            <option value="XOF" selected>FCFA</option>
                             <option value="EUR">EUR</option>
                             <option value="USD">USD</option>
                         </select>
@@ -687,6 +687,20 @@
                         <option value="pending">En attente de validation</option>
                         <option value="failed">Échoué</option>
                     </select>
+                </div>
+
+                <!-- Motif de l'échec (affiché seulement si le règlement a échoué) -->
+                <div id="sub-payment-modal-failure-wrapper" class="hidden space-y-1">
+                    <label for="sub-payment-modal-failure-reason" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                        Motif de l'échec <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="sub-payment-modal-failure-reason"
+                        maxlength="1000"
+                        placeholder="Ex : solde insuffisant, virement rejeté..."
+                        class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
+                    >
                 </div>
 
                 <p id="sub-payment-modal-error" class="hidden text-[11px] text-rose-500 font-medium"></p>

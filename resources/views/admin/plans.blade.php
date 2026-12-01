@@ -1,6 +1,6 @@
 <x-layouts.super-admin
-    title="Plans SaaS"
-    headerTitle="Plans SaaS"
+    title="Formules d'abonnement"
+    headerTitle="Formules d'abonnement"
     active="plans"
     :adminUser="$adminUser ?? auth()->user()"
 >
@@ -26,7 +26,7 @@
                 type="button"
                 id="btn-create-plan"
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-brand text-xs font-semibold bg-brand-orange hover:bg-brand-orange-dark text-white shadow-sm transition-colors focus-ring touch-target"
-                aria-label="Créer un nouveau plan SaaS"
+                aria-label="Créer une nouvelle formule"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -41,17 +41,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-brand-dark-border pb-4">
             <div>
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
-                    Gestion des Offres & Grilles Tarifaires SaaS
+                    Formules et tarifs
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                     Définition des formules d'abonnements, tarifications, périodicités et fonctionnalités pour les restaurants.
                 </p>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
-                    <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
-                    Contrat API v1
-                </span>
             </div>
         </div>
 
@@ -61,8 +55,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div class="leading-relaxed">
-                <span class="font-bold">Politique de suppression et intégrité :</span>
-                Conformément aux règles comptables et à l'architecture API (`apiResource()->only(['index', 'store', 'show', 'update'])`), la suppression physique des plans est désactivée afin de préserver l'historique des abonnements existants. Vous pouvez désactiver un plan pour empêcher toute nouvelle souscription tout en protégeant les contrats en cours.
+                <span class="font-bold">Bon à savoir :</span>
+                une formule ne peut pas être supprimée, pour conserver l'historique des abonnements. Désactivez-la pour qu'aucun nouveau restaurant ne puisse la choisir ; les abonnements en cours restent valables.
             </div>
         </div>
 
@@ -77,9 +71,9 @@
                     <input
                         type="search"
                         id="plans-search-input"
-                        placeholder="Rechercher par nom ou code slug (ex: Pro, formule, essentiel)..."
+                        placeholder="Rechercher une formule (ex : Pro, Essentiel)..."
                         class="w-full pl-10 pr-9 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
-                        aria-label="Rechercher un plan par nom ou slug"
+                        aria-label="Rechercher une formule"
                     >
                     <button
                         type="button"
@@ -117,7 +111,7 @@
         </div>
 
         <!-- ÉTAT 1 : Chargement (Skeleton Loader Grid) -->
-        <div id="plans-loading-state" class="space-y-4 animate-pulse" aria-busy="true" aria-label="Chargement des plans SaaS">
+        <div id="plans-loading-state" class="space-y-4 animate-pulse" aria-busy="true" aria-label="Chargement des formules">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @for($i = 0; $i < 3; $i++)
                     <div class="bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border p-6 space-y-4">
@@ -173,7 +167,7 @@
             </div>
             <div class="space-y-1">
                 <h3 class="text-base font-bold text-brand-text dark:text-white">
-                    Aucun plan SaaS trouvé
+                    Aucune formule trouvée
                 </h3>
                 <p id="plans-empty-subtitle" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
                     Aucune formule ne correspond à vos critères de recherche actuels.
@@ -227,7 +221,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                     </span>
                     <h3 id="plan-modal-title" class="text-base font-bold text-brand-text dark:text-white">
-                        Nouveau Plan SaaS
+                        Nouvelle formule
                     </h3>
                 </div>
                 <button
@@ -269,7 +263,7 @@
                     <!-- Slug (identifiant technique) -->
                     <div class="space-y-1 sm:col-span-1">
                         <label for="plan-slug" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                            Identifiant technique (slug) <span class="text-gray-400 font-normal">(auto-généré si vide)</span>
+                            Code de la formule <span class="text-gray-400 font-normal">(créé automatiquement si vide)</span>
                         </label>
                         <input
                             type="text"
@@ -313,9 +307,9 @@
                             id="plan-currency"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-white dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                         >
-                            <option value="XOF" selected>XOF (FCFA)</option>
-                            <option value="EUR">EUR (€)</option>
-                            <option value="USD">USD ($)</option>
+                            <option value="XOF" selected>FCFA</option>
+                            <option value="EUR">Euro (€)</option>
+                            <option value="USD">Dollar US ($)</option>
                         </select>
                         <p id="plan-error-currency" class="hidden text-[11px] text-rose-500 font-medium"></p>
                     </div>

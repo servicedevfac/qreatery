@@ -298,7 +298,7 @@ import { createRealtimeClient } from './realtime.js';
                 if (errorBanner) {
                     errorBanner.classList.remove('hidden');
                     document.getElementById('kds-error-message').textContent =
-                        `Erreur ${response.status} lors de la récupération des commandes.`;
+                        'Les commandes n’ont pas pu être chargées. Nouvelle tentative automatique…';
                 }
                 if (connLabel) connLabel.textContent = 'Hors ligne';
                 if (connBadge) {
@@ -1082,7 +1082,7 @@ import { createRealtimeClient } from './realtime.js';
     function updateLastSyncUi() {
         const syncEl = document.getElementById('kds-last-sync-time');
         if (syncEl && state.lastSyncTime) {
-            syncEl.textContent = `Dernière synchro : ${state.lastSyncTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+            syncEl.textContent = `Mis à jour à ${state.lastSyncTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
         }
     }
 

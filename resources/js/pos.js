@@ -1703,7 +1703,7 @@ import { productVisualHtml } from './product-visual.js';
         const order = state.ordersHistory.find(o => o.id === data.id);
         if (order) {
             order.preparation_status = data.to_status;
-            renderOrdersHistory();
+            renderOrdersTable();
         }
     }
 

@@ -272,7 +272,7 @@
             </div>
 
             <div class="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-brand-dark border border-gray-100 dark:border-brand-dark-border text-[11px]">
-                <span class="font-bold text-gray-600 dark:text-gray-400">Jeton actif (Token) :</span>
+                <span class="font-bold text-gray-600 dark:text-gray-400">Code du QR code :</span>
                 <span id="modal-qr-token-display" class="font-mono text-gray-500 truncate max-w-[200px]">...</span>
             </div>
         </div>
