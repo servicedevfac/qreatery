@@ -613,7 +613,7 @@ import { productVisualHtml } from './product-visual.js';
             btn.type = 'button';
             btn.className = `pos-category-pill ${state.activeCategory === String(cat.id) ? 'active bg-brand-orange text-white shadow-xs font-bold' : 'bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'} shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all focus-ring`;
             btn.setAttribute('data-category-id', cat.id);
-            btn.innerHTML = `${escapeHtml(cat.name)} <span class="opacity-75 text-[10px]">(${count})</span>`;
+            btn.innerHTML = `${escapeHtml(cat.name)} <span class="opacity-75 text-[12px]">(${count})</span>`;
             btn.addEventListener('click', () => {
                 state.activeCategory = String(cat.id);
                 renderCategoryBar();
@@ -682,7 +682,7 @@ import { productVisualHtml } from './product-visual.js';
         card.innerHTML = `
             <div class="h-28 sm:h-32 rounded-brand-lg overflow-hidden bg-gray-100 dark:bg-[#0B0F19] mb-2.5 relative group">
                 ${imageHtml}
-                ${hasOptions ? '<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-brand-orange text-white text-[10px] font-black uppercase tracking-wider shadow-xs">Options</span>' : ''}
+                ${hasOptions ? '<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-brand-orange text-white text-[12px] font-black uppercase tracking-wider shadow-xs">Options</span>' : ''}
                 ${!isAvail ? '<span class="absolute inset-0 bg-black/75 backdrop-blur-xs text-white text-xs font-black flex items-center justify-center uppercase tracking-wider">Épuisé</span>' : ''}
             </div>
             <div>
@@ -789,7 +789,7 @@ import { productVisualHtml } from './product-visual.js';
                 groupEl.innerHTML = `
                     <div class="flex items-center justify-between text-xs">
                         <span class="font-bold text-brand-text dark:text-gray-300 uppercase">${escapeHtml(group.name)}</span>
-                        <span class="text-[10px] font-semibold ${min > 0 ? 'text-brand-orange' : 'text-gray-400'}">${badgeText}</span>
+                        <span class="text-[12px] font-semibold ${min > 0 ? 'text-brand-orange' : 'text-gray-400'}">${badgeText}</span>
                     </div>
                     <div class="space-y-1 text-xs" data-pos-options-list></div>
                 `;
@@ -1024,9 +1024,9 @@ import { productVisualHtml } from './product-visual.js';
                         <span class="font-bold text-gray-900 dark:text-white text-[13px] leading-tight block">
                             ${escapeHtml(item.productName)}
                         </span>
-                        ${item.variantName ? `<span class="text-[11px] font-semibold text-brand-orange block mt-0.5">• ${escapeHtml(item.variantName)}</span>` : ''}
-                        ${optsText ? `<span class="text-[11px] text-gray-500 dark:text-gray-400 block leading-tight mt-0.5">+ ${optsText}</span>` : ''}
-                        ${item.instructions ? `<div class="text-[11px] text-amber-600 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800/60 font-medium italic mt-1">Note: ${escapeHtml(item.instructions)}</div>` : ''}
+                        ${item.variantName ? `<span class="text-[13px] font-semibold text-brand-orange block mt-0.5">• ${escapeHtml(item.variantName)}</span>` : ''}
+                        ${optsText ? `<span class="text-[13px] text-gray-500 dark:text-gray-400 block leading-tight mt-0.5">+ ${optsText}</span>` : ''}
+                        ${item.instructions ? `<div class="text-[13px] text-amber-600 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800/60 font-medium italic mt-1">Note: ${escapeHtml(item.instructions)}</div>` : ''}
                     </div>
                     <span class="font-black text-gray-900 dark:text-white font-mono shrink-0 text-xs">
                         ${formatMoney(item.lineTotalMinor)}
@@ -1046,7 +1046,7 @@ import { productVisualHtml } from './product-visual.js';
                         </button>
                     </div>
 
-                    <button type="button" class="btn-pos-line-remove text-[11px] text-rose-500 hover:text-rose-600 font-bold px-2 py-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+                    <button type="button" class="btn-pos-line-remove text-[13px] text-rose-500 hover:text-rose-600 font-bold px-2 py-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
                         Supprimer
                     </button>
                 </div>
@@ -1552,11 +1552,11 @@ import { productVisualHtml } from './product-visual.js';
 
             const createdTime = order.created_at ? new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--';
 
-            let payBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-300">Impayé</span>';
+            let payBadge = '<span class="px-2 py-0.5 rounded text-[12px] font-bold bg-rose-50 text-rose-700 border border-rose-300">Impayé</span>';
             if (order.payment_status === 'paid') {
-                payBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300">Payé</span>';
+                payBadge = '<span class="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300">Payé</span>';
             } else if (order.payment_status === 'partially_paid') {
-                payBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300">Partiel</span>';
+                payBadge = '<span class="px-2 py-0.5 rounded text-[12px] font-bold bg-amber-50 text-amber-800 border border-amber-300">Partiel</span>';
             }
 
             const isUnpaid = order.payment_status !== 'paid';
@@ -1574,7 +1574,7 @@ import { productVisualHtml } from './product-visual.js';
                 </td>
                 <td class="p-3">${payBadge}</td>
                 <td class="p-3">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 dark:bg-brand-dark text-gray-700 dark:text-gray-300">
+                    <span class="px-2 py-0.5 rounded text-[12px] font-semibold bg-gray-100 dark:bg-brand-dark text-gray-700 dark:text-gray-300">
                         ${escapeHtml(order.preparation_status)}
                     </span>
                 </td>

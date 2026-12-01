@@ -335,7 +335,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
             btn.type = 'button';
             btn.className = `category-pill ${state.activeCategory === String(cat.id) ? 'active bg-brand-orange text-white shadow-2xs' : 'bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-300 hover:bg-gray-50'} shrink-0 snap-start whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all focus-ring`;
             btn.setAttribute('data-category-id', cat.id);
-            btn.innerHTML = `${escapeHtml(cat.name)} <span class="opacity-75 text-[10px]">(${count})</span>`;
+            btn.innerHTML = `${escapeHtml(cat.name)} <span class="opacity-75 text-[12px]">(${count})</span>`;
             btn.addEventListener('click', () => {
                 state.activeCategory = String(cat.id);
                 renderCategoriesBar();
@@ -433,7 +433,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         card.innerHTML = `
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-brand overflow-hidden shrink-0 bg-gray-100 dark:bg-brand-dark relative">
                 ${imageHtml}
-                ${!product.is_available ? '<span class="absolute inset-0 bg-black/60 text-white text-[10px] font-bold flex items-center justify-center text-center p-1 uppercase">Épuisé</span>' : ''}
+                ${!product.is_available ? '<span class="absolute inset-0 bg-black/60 text-white text-[12px] font-bold flex items-center justify-center text-center p-1 uppercase">Épuisé</span>' : ''}
             </div>
             <div class="flex-1 min-w-0 flex flex-col justify-between">
                 <div>
@@ -448,7 +448,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 <div class="flex items-center justify-between gap-2 pt-2 mt-1">
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-black text-brand-orange">${formattedPrice}</span>
-                        ${product.preparation_minutes ? `<span class="text-[10px] text-gray-400 font-medium hidden sm:inline-flex items-center gap-0.5"><svg class="w-3 h-3 inline text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${product.preparation_minutes} min</span>` : ''}
+                        ${product.preparation_minutes ? `<span class="text-[12px] text-gray-400 font-medium hidden sm:inline-flex items-center gap-0.5"><svg class="w-3 h-3 inline text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${product.preparation_minutes} min</span>` : ''}
                     </div>
 
                     ${product.is_available ? `
@@ -461,7 +461,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                             <span>${hasOptionsOrVariants ? 'Choisir' : '+'}</span>
                         </button>
                     ` : `
-                        <span class="text-[11px] font-semibold text-gray-400 bg-gray-100 dark:bg-brand-dark px-2 py-1 rounded-brand">
+                        <span class="text-[13px] font-semibold text-gray-400 bg-gray-100 dark:bg-brand-dark px-2 py-1 rounded-brand">
                             Indisponible
                         </span>
                     `}
@@ -571,7 +571,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                         <label class="text-xs font-bold text-brand-text dark:text-white uppercase tracking-wider">
                             ${escapeHtml(group.name)}
                         </label>
-                        <span class="text-[11px] font-semibold ${min > 0 ? 'text-brand-orange' : 'text-gray-400'}">${badgeRule}</span>
+                        <span class="text-[13px] font-semibold ${min > 0 ? 'text-brand-orange' : 'text-gray-400'}">${badgeRule}</span>
                     </div>
                     <div class="space-y-1.5" data-options-list></div>
                 `;
@@ -816,9 +816,9 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                         <h4 class="text-xs font-bold text-brand-text dark:text-white leading-tight">
                             ${escapeHtml(item.productName)}
                         </h4>
-                        ${item.variantName ? `<span class="text-[11px] font-semibold text-brand-orange block">${escapeHtml(item.variantName)}</span>` : ''}
-                        ${optionsText ? `<span class="text-[11px] text-gray-500 block leading-tight">+ ${optionsText}</span>` : ''}
-                        ${item.instructions ? `<span class="text-[10px] text-amber-600 dark:text-amber-400 italic block mt-0.5">Note: ${escapeHtml(item.instructions)}</span>` : ''}
+                        ${item.variantName ? `<span class="text-[13px] font-semibold text-brand-orange block">${escapeHtml(item.variantName)}</span>` : ''}
+                        ${optionsText ? `<span class="text-[13px] text-gray-500 block leading-tight">+ ${optionsText}</span>` : ''}
+                        ${item.instructions ? `<span class="text-[12px] text-amber-600 dark:text-amber-400 italic block mt-0.5">Note: ${escapeHtml(item.instructions)}</span>` : ''}
                     </div>
                     <span class="text-xs font-black text-brand-text dark:text-white shrink-0">
                         ${formatMoney(item.lineTotalMinor)}
@@ -836,7 +836,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                         </button>
                     </div>
 
-                    <button type="button" class="btn-cart-remove text-[11px] text-rose-600 dark:text-rose-400 font-semibold hover:underline">
+                    <button type="button" class="btn-cart-remove text-[13px] text-rose-600 dark:text-rose-400 font-semibold hover:underline">
                         Supprimer
                     </button>
                 </div>
@@ -928,8 +928,8 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 errorBox.innerHTML = `
                     <div class="space-y-1">
                         <p class="font-bold">QR Code de table requis pour la commande sur place</p>
-                        <p class="text-[11px]">Pour que la cuisine sache à quelle table livrer, vous devez scanner le QR Code de votre table.</p>
-                        <p class="text-[11px]">Pour commander en direct sans être à table, sélectionnez le mode <strong>« À emporter »</strong> ci-dessus puis cliquez à nouveau sur <strong>« Valider ma commande »</strong>.</p>
+                        <p class="text-[13px]">Pour que la cuisine sache à quelle table livrer, vous devez scanner le QR Code de votre table.</p>
+                        <p class="text-[13px]">Pour commander en direct sans être à table, sélectionnez le mode <strong>« À emporter »</strong> ci-dessus puis cliquez à nouveau sur <strong>« Valider ma commande »</strong>.</p>
                     </div>
                 `;
                 errorBox.classList.remove('hidden');
@@ -1104,8 +1104,8 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                     <div class="flex items-center justify-between py-1 border-b border-gray-100 dark:border-brand-dark-border/40">
                         <div class="min-w-0 pr-2">
                             <span class="font-bold text-brand-text dark:text-white">${item.quantity}x ${escapeHtml(item.product_name)}</span>
-                            ${item.variant_name ? `<span class="text-[10px] text-brand-orange block">${escapeHtml(item.variant_name)}</span>` : ''}
-                            ${optionsText ? `<span class="text-[10px] text-gray-500 block leading-tight">+ ${optionsText}</span>` : ''}
+                            ${item.variant_name ? `<span class="text-[12px] text-brand-orange block">${escapeHtml(item.variant_name)}</span>` : ''}
+                            ${optionsText ? `<span class="text-[12px] text-gray-500 block leading-tight">+ ${optionsText}</span>` : ''}
                         </div>
                         <span class="font-semibold text-gray-700 dark:text-gray-300 shrink-0">${formatMoney(item.line_total_minor, order.currency)}</span>
                     </div>

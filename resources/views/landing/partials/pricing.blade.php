@@ -91,7 +91,7 @@
                 <div class="relative bg-[#111827] border {{ $isPro ? 'border-brand-orange shadow-2xl glow-orange' : 'border-gray-800' }} rounded-brand-xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-brand-orange/70">
                     
                     @if($isPro)
-                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 bg-brand-orange text-white text-[11px] font-black uppercase tracking-wider rounded-full shadow-md">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 bg-brand-orange text-white text-[13px] font-black uppercase tracking-wider rounded-full shadow-md">
                             Formule Recommandée
                         </div>
                     @endif
@@ -109,7 +109,7 @@
                                 <span class="text-3xl lg:text-4xl font-extrabold text-white font-mono tracking-tight whitespace-nowrap">{{ $priceStr }}</span>
                                 <span class="text-sm font-bold text-gray-300 whitespace-nowrap">FCFA <span class="text-xs text-gray-400 font-medium">/ mois</span></span>
                             </div>
-                            <div class="text-[11px] text-brand-orange font-semibold mt-1">
+                            <div class="text-[13px] text-brand-orange font-semibold mt-1">
                                 {{ $limitsStr }}
                             </div>
                         </div>
@@ -144,7 +144,7 @@
                         >
                             Choisir cette formule
                         </a>
-                        <p class="mt-2 text-center text-[11px] text-gray-500">Notre équipe vous recontacte pour activer votre compte.</p>
+                        <p class="mt-2 text-center text-[13px] text-gray-500">Notre équipe vous recontacte pour activer votre compte.</p>
                     </div>
 
                 </div>

@@ -35,7 +35,7 @@
 <x-layouts.admin :title="$pageTitle" :headerTitle="$headerTitle" :headerSubtitle="$displayRestoName" :gracePeriodAlert="$graceAlert">
     <x-slot name="sidebarTop">
         <!-- Sélecteur d'établissement actif -->
-        <label for="restaurant-switcher" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Établissement</label>
+        <label for="restaurant-switcher" class="block text-[13px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Établissement</label>
         <select id="restaurant-switcher" class="w-full text-xs font-semibold bg-gray-50 dark:bg-brand-dark border border-gray-200 dark:border-brand-dark-border text-brand-text dark:text-white rounded-brand px-2.5 py-2 focus:ring-1 focus:ring-brand-orange focus:border-brand-orange cursor-pointer">
             @foreach($allRestaurants as $resto)
                 @php $restoStatus = $resto->status->value ?? 'active'; @endphp
@@ -86,7 +86,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-bold text-brand-text dark:text-white">Session invité (Mode Démonstration) :</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-200 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">Données factices</span>
+                        <span class="px-2 py-0.5 rounded text-[12px] font-bold bg-amber-200 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">Données factices</span>
                     </div>
                     <span class="text-gray-600 dark:text-gray-400">Toutes les données affichées ci-dessous sont 100% fictives pour préserver la confidentialité du restaurant. Connectez-vous pour ajouter des plats, créer des tables ou accéder à vos vraies données.</span>
                 </div>

@@ -911,7 +911,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     itemsHtml = order.items.map(function (item) {
                         var optionsText = '';
                         if (item.options && item.options.length) {
-                            optionsText = '<div class="text-[11px] text-gray-400 mt-0.5">' + item.options.map(function (o) { return o.name; }).join(', ') + '</div>';
+                            optionsText = '<div class="text-[13px] text-gray-400 mt-0.5">' + item.options.map(function (o) { return o.name; }).join(', ') + '</div>';
                         }
                         return '<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-brand-dark-border">' +
                             '<div><span class="font-bold">' + item.quantity + 'x</span> ' + item.product_name + optionsText + '</div>' +

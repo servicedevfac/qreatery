@@ -39,7 +39,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white whitespace-nowrap">
                     {{ number_format($salesMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <div class="space-y-1 text-[11px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
+                <div class="space-y-1 text-[13px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
                     <div class="flex items-center justify-between gap-2">
                         <span>Encaissé</span>
                         <span class="whitespace-nowrap font-semibold text-gray-600 dark:text-gray-300">{{ number_format($report['payments']['charged_minor'] / 100, 0, ',', ' ') }} {{ $restaurant->currency_label }}</span>
@@ -59,7 +59,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ $report['orders']['total'] }} <span class="text-xs font-semibold text-gray-500">{{ $report['orders']['total'] > 1 ? 'commandes' : 'commande' }}</span>
                 </p>
-                <div class="flex items-center justify-between text-[11px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
+                <div class="flex items-center justify-between text-[13px] text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
                     <span class="text-emerald-600 font-semibold">Terminées : {{ $report['orders']['completed'] }}</span>
                     <span class="text-red-500">Annulées : {{ $report['orders']['cancelled'] }}</span>
                 </div>
@@ -73,7 +73,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ number_format($report['orders']['average_basket_minor'] / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
+                <p class="text-[13px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
                     Montant moyen par commande (hors annulations)
                 </p>
             </div>
@@ -94,7 +94,7 @@
                         — <span class="text-xs font-semibold text-gray-500">pas encore de donnée</span>
                     @endif
                 </p>
-                <p class="text-[11px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
+                <p class="text-[13px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
                     Entre acceptation et plat prêt
                 </p>
             </div>
@@ -128,7 +128,7 @@
                         </div>
 
                         <span class="font-black text-sm text-brand-text dark:text-white whitespace-nowrap">
-                            {{ number_format($prod['revenue_minor'] / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
+                            {{ number_format($prod['revenue_minor'] / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                         </span>
                     </div>
                 @empty
@@ -187,7 +187,7 @@
             </div>
 
             <!-- Note d'immuabilité -->
-            <div class="mt-6 pt-4 border-t border-gray-100 dark:border-brand-dark-border text-[11px] text-gray-400 flex items-center gap-1.5">
+            <div class="mt-6 pt-4 border-t border-gray-100 dark:border-brand-dark-border text-[13px] text-gray-400 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                 <span>Les montants sont calculés avec les prix en vigueur au moment de chaque commande.</span>
             </div>

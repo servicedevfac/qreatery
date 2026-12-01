@@ -105,7 +105,7 @@
                         <label for="portal-password" class="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                             Mot de passe
                         </label>
-                        <button type="button" id="btn-toggle-password" class="text-[11px] text-brand-orange hover:underline">
+                        <button type="button" id="btn-toggle-password" class="text-[13px] text-brand-orange hover:underline">
                             Afficher
                         </button>
                     </div>

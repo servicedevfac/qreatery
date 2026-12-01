@@ -119,7 +119,7 @@
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     <span>Caisse (POS)</span>
                 </div>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
+                <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>
 
             <!-- Écran Cuisine KDS -->
@@ -128,7 +128,7 @@
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <span>Écran Cuisine (KDS)</span>
                 </div>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
+                <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>
 
             <!-- Menu Public Client -->
@@ -137,7 +137,7 @@
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                     <span>Menu Client (Web)</span>
                 </div>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
+                <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>
         </nav>
 
@@ -146,7 +146,7 @@
             <div class="px-3 py-1.5 flex items-center justify-between">
                 <div class="min-w-0">
                     <p class="text-xs font-bold text-brand-text dark:text-white truncate" id="sidebar-user-name">{{ $user->name ?? 'Propriétaire Démo' }}</p>
-                    <p class="text-[11px] text-gray-500 truncate" id="sidebar-user-role">{{ $userRoleLabel }}</p>
+                    <p class="text-[13px] text-gray-500 truncate" id="sidebar-user-role">{{ $userRoleLabel }}</p>
                 </div>
                 <button type="button" id="admin-theme-toggle" class="p-1.5 text-gray-500 hover:text-brand-orange dark:text-gray-400 rounded-brand hover:bg-gray-100 dark:hover:bg-brand-dark" title="Basculer le thème">
                     <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -154,11 +154,11 @@
                 </button>
             </div>
             <div class="flex items-center gap-1.5 pt-1 border-t border-gray-100 dark:border-brand-dark-border">
-                <a href="/login" class="flex items-center justify-center gap-1 flex-1 py-1 text-[11px] font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange hover:bg-gray-50 dark:hover:bg-brand-dark rounded transition-colors" title="Changer de rôle / Portail central">
+                <a href="/login" class="flex items-center justify-center gap-1 flex-1 py-1 text-[13px] font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange hover:bg-gray-50 dark:hover:bg-brand-dark rounded transition-colors" title="Changer de rôle / Portail central">
                     <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
                     <span>Portail Rôles</span>
                 </a>
-                <a href="/logout" class="flex items-center justify-center py-1 px-2 text-[11px] font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-colors" title="Se déconnecter">
+                <a href="/logout" class="flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-colors" title="Se déconnecter">
                     <span>Déconnexion</span>
                 </a>
             </div>
@@ -189,7 +189,7 @@
                 </button>
                 <div class="min-w-0">
                     @if(isset($headerSubtitle))
-                        <p class="text-[11px] font-semibold text-gray-500 truncate">{{ $headerSubtitle }}</p>
+                        <p class="text-[13px] font-semibold text-gray-500 truncate">{{ $headerSubtitle }}</p>
                     @endif
                     <h2 class="text-base font-bold text-brand-text dark:text-white truncate">
                         {{ $headerTitle ?? 'Administration' }}

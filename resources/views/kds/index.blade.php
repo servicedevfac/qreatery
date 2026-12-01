@@ -10,17 +10,17 @@
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-[#111827] border border-gray-800 text-gray-300 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.6)]"></span>
-                <span class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">Attente</span>
+                <span class="text-[13px] font-semibold text-gray-400 whitespace-nowrap">Attente</span>
                 <span id="kds-metric-pending" class="font-bold text-white font-mono">0</span>
             </div>
             <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-[#111827] border border-gray-800 text-gray-300 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_6px_rgba(249,115,22,0.6)]"></span>
-                <span class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">Préparation</span>
+                <span class="text-[13px] font-semibold text-gray-400 whitespace-nowrap">Préparation</span>
                 <span id="kds-metric-preparing" class="font-bold text-white font-mono">0</span>
             </div>
             <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-[#111827] border border-gray-800 text-gray-300 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.6)]"></span>
-                <span class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">Prêtes</span>
+                <span class="text-[13px] font-semibold text-gray-400 whitespace-nowrap">Prêtes</span>
                 <span id="kds-metric-ready" class="font-bold text-white font-mono">0</span>
             </div>
         </div>
@@ -55,7 +55,7 @@
 
             <!-- Actions droite : Rafraîchir manuellement et indicateur de mise à jour -->
             <div class="flex items-center gap-3">
-                <span id="kds-last-sync-time" class="text-[11px] text-gray-400 font-mono hidden sm:inline">
+                <span id="kds-last-sync-time" class="text-[13px] text-gray-400 font-mono hidden sm:inline">
                     Mis à jour à --:--
                 </span>
                 <button

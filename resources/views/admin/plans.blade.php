@@ -19,7 +19,7 @@
                 <svg id="plans-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span>Actualiser</span>
+                <span class="hidden sm:inline">Actualiser</span>
             </button>
 
             <button
@@ -31,7 +31,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
-                <span>Nouveau plan</span>
+                <span class="hidden sm:inline">Nouvelle formule</span>
             </button>
         </div>
     </x-slot>
@@ -257,7 +257,7 @@
                             placeholder="Ex : Formule Pro, Essentiel..."
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all"
                         >
-                        <p id="plan-error-name" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <p id="plan-error-name" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
 
                     <!-- Slug (identifiant technique) -->
@@ -272,7 +272,7 @@
                             placeholder="ex : formule-pro"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all font-mono"
                         >
-                        <p id="plan-error-slug" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <p id="plan-error-slug" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
                 </div>
 
@@ -294,8 +294,8 @@
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-white dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none font-semibold"
                             >
                         </div>
-                        <span class="text-[10px] text-gray-400">Stocké en centimes (minor units)</span>
-                        <p id="plan-error-price_minor" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <span class="text-[12px] text-gray-400">Stocké en centimes (minor units)</span>
+                        <p id="plan-error-price_minor" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
 
                     <!-- Devise -->
@@ -311,7 +311,7 @@
                             <option value="EUR">Euro (€)</option>
                             <option value="USD">Dollar US ($)</option>
                         </select>
-                        <p id="plan-error-currency" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <p id="plan-error-currency" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
 
                     <!-- Période de facturation -->
@@ -329,7 +329,7 @@
                             <option value="week">Hebdomadaire (semaine)</option>
                             <option value="day">Journalier (jour)</option>
                         </select>
-                        <p id="plan-error-billing_period" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <p id="plan-error-billing_period" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
 
                     <!-- Intervalle de récurrence -->
@@ -338,7 +338,7 @@
                             <label for="plan-billing-interval" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
                                 Intervalle de facturation (tous les X périodes)
                             </label>
-                            <span class="text-[10px] text-gray-400">Défaut: 1 (ex: 1 = tous les mois)</span>
+                            <span class="text-[12px] text-gray-400">Défaut: 1 (ex: 1 = tous les mois)</span>
                         </div>
                         <input
                             type="number"
@@ -348,7 +348,7 @@
                             value="1"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-white dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                         >
-                        <p id="plan-error-billing_interval" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <p id="plan-error-billing_interval" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
                 </div>
 
@@ -364,7 +364,7 @@
                         placeholder="Brève description de la valeur du plan pour le restaurateur..."
                         class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all"
                     ></textarea>
-                    <p id="plan-error-description" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                    <p id="plan-error-description" class="hidden text-[13px] text-rose-500 font-medium"></p>
                 </div>
 
                 <!-- Fonctionnalités incluses -->
@@ -373,7 +373,7 @@
                         <label for="plan-features" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
                             Fonctionnalités incluses (une par ligne ou séparées par des virgules)
                         </label>
-                        <span class="text-[10px] text-gray-400">Array de chaînes (ex: Commandes QR, KDS cuisine...)</span>
+                        <span class="text-[12px] text-gray-400">Array de chaînes (ex: Commandes QR, KDS cuisine...)</span>
                     </div>
                     <textarea
                         id="plan-features"
@@ -381,7 +381,7 @@
                         placeholder="Prise de commande QR table&#10;Écran cuisine KDS temps réel&#10;Gestion de caisse tactile POS&#10;Rapports financiers et export"
                         class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none font-sans"
                     ></textarea>
-                    <p id="plan-error-features" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                    <p id="plan-error-features" class="hidden text-[13px] text-rose-500 font-medium"></p>
                 </div>
 
                 <!-- Limites du plan -->
@@ -391,7 +391,7 @@
                     </span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label for="plan-limit-employees" class="block text-[11px] text-gray-500 dark:text-gray-400">
+                            <label for="plan-limit-employees" class="block text-[13px] text-gray-500 dark:text-gray-400">
                                 Max Employés autorisés
                             </label>
                             <input
@@ -403,7 +403,7 @@
                             >
                         </div>
                         <div class="space-y-1">
-                            <label for="plan-limit-tables" class="block text-[11px] text-gray-500 dark:text-gray-400">
+                            <label for="plan-limit-tables" class="block text-[13px] text-gray-500 dark:text-gray-400">
                                 Max Tables / Zones
                             </label>
                             <input

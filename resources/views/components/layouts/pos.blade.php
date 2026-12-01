@@ -24,10 +24,10 @@
             <div class="min-w-0">
                 <h1 class="text-sm font-black tracking-tight leading-none flex items-center gap-2 min-w-0">
                     <span class="truncate">{{ $restaurantName ?? 'Qreatery' }}</span>
-                    <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/40">Caisse</span>
+                    <span class="shrink-0 text-[12px] font-bold px-1.5 py-0.5 rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/40">Caisse</span>
                 </h1>
                 <p class="text-xs text-gray-400 mt-1 flex items-center gap-2 whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-700/60 text-[11px] font-semibold text-emerald-400">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-700/60 text-[13px] font-semibold text-emerald-400">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)] animate-pulse"></span>
                         <span>En ligne</span>
                     </span>

@@ -10,7 +10,7 @@
                     <span class="font-extrabold text-xl tracking-tight text-white group-hover:text-brand-orange transition-colors">
                         QREATERY
                     </span>
-                    <span class="text-[10px] tracking-wider uppercase text-gray-400 font-semibold -mt-1">
+                    <span class="text-[12px] tracking-wider uppercase text-gray-400 font-semibold -mt-1">
                         Gestion de restaurant
                     </span>
                 </div>

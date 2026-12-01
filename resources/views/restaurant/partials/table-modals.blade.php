@@ -54,7 +54,7 @@
                 </label>
             </div>
 
-            <p class="text-[11px] text-gray-400 flex items-center gap-1.5">
+            <p class="text-[13px] text-gray-400 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-amber-500 inline shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>Un QR Code sécurisé unique sera automatiquement généré pour cette table.</span>
             </p>
@@ -88,7 +88,7 @@
                     <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span>Configuration des QR Codes de Table</span>
                 </h3>
-                <p class="text-[11px] text-gray-500 mt-0.5">Personnalisez le comportement et l'apparence des QR codes pour vos clients</p>
+                <p class="text-[13px] text-gray-500 mt-0.5">Personnalisez le comportement et l'apparence des QR codes pour vos clients</p>
             </div>
             <button type="button" class="btn-close-modal text-gray-400 hover:text-gray-600 dark:hover:text-white p-1" data-modal="modal-qr-config">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -114,7 +114,7 @@
                         />
                         <div>
                             <span class="font-bold text-gray-700 dark:text-gray-300">Commande &amp; Règlement en ligne directs</span>
-                            <p class="text-[11px] text-gray-500">Le client compose son panier, valide sa commande à table et effectue le paiement depuis son téléphone.</p>
+                            <p class="text-[13px] text-gray-500">Le client compose son panier, valide sa commande à table et effectue le paiement depuis son téléphone.</p>
                         </div>
                     </label>
 
@@ -128,7 +128,7 @@
                         />
                         <div>
                             <span class="font-bold text-gray-700 dark:text-gray-300">Menu digital uniquement (Consultation sans commande directe)</span>
-                            <p class="text-[11px] text-gray-500">Le client consulte les plats et prix sur son mobile, la commande est prise par un serveur ou au comptoir.</p>
+                            <p class="text-[13px] text-gray-500">Le client consulte les plats et prix sur son mobile, la commande est prise par un serveur ou au comptoir.</p>
                         </div>
                     </label>
                 </div>
@@ -140,7 +140,7 @@
                     <label for="cfg-allow-waiter-call" class="font-bold text-gray-800 dark:text-gray-200 block cursor-pointer">
                         Bouton « Appeler le serveur » / Demander l'addition
                     </label>
-                    <p class="text-[11px] text-gray-500">Affiche une sonnette d'appel flottante sur le smartphone du client assis à table.</p>
+                    <p class="text-[13px] text-gray-500">Affiche une sonnette d'appel flottante sur le smartphone du client assis à table.</p>
                 </div>
                 <input
                     type="checkbox"
@@ -177,7 +177,7 @@
                                 class="text-brand-orange focus:ring-brand-orange"
                             />
                             <span class="w-4 h-4 rounded-full border border-gray-300" style="background-color: {{ $hex }}"></span>
-                            <span class="text-[11px] font-medium text-gray-600 dark:text-gray-400">{{ $name }}</span>
+                            <span class="text-[13px] font-medium text-gray-600 dark:text-gray-400">{{ $name }}</span>
                         </label>
                     @endforeach
                 </div>
@@ -188,7 +188,7 @@
                 <div class="flex items-center justify-between p-3 rounded-brand border border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/20">
                     <div class="pr-3">
                         <span class="font-bold text-amber-800 dark:text-amber-300 block text-xs">Sécurité : Renouvellement massif</span>
-                        <span class="text-[10px] text-amber-700/80 dark:text-amber-400 block mt-0.5">Régénère les jetons de toutes les tables (les anciens QR imprimés ne fonctionneront plus).</span>
+                        <span class="text-[12px] text-amber-700/80 dark:text-amber-400 block mt-0.5">Régénère les jetons de toutes les tables (les anciens QR imprimés ne fonctionneront plus).</span>
                     </div>
                     <button
                         type="button"
@@ -226,7 +226,7 @@
     <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-brand-dark-border">
             <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">Configuration Table</span>
+                <span class="text-[12px] font-bold uppercase tracking-wider text-brand-orange">Configuration Table</span>
                 <h3 id="modal-table-qr-title" class="text-base font-bold text-brand-text dark:text-white">
                     Table #...
                 </h3>
@@ -241,7 +241,7 @@
             <div id="modal-qr-preview-container" class="w-48 h-48 bg-white p-3 rounded-brand shadow-sm flex items-center justify-center border border-gray-200">
                 <img id="modal-qr-preview-img" src="" alt="QR Code Table" class="w-full h-full object-contain" />
             </div>
-            <span class="text-[11px] text-gray-500 font-medium text-center">
+            <span class="text-[13px] text-gray-500 font-medium text-center">
                 Scannez avec un appareil photo pour tester
             </span>
         </div>
@@ -257,7 +257,7 @@
                         type="text"
                         id="modal-qr-url-input"
                         readonly
-                        class="w-full p-2 bg-gray-100 dark:bg-brand-dark rounded-brand border border-gray-200 dark:border-brand-dark-border font-mono text-[11px] text-gray-700 dark:text-gray-300"
+                        class="w-full p-2 bg-gray-100 dark:bg-brand-dark rounded-brand border border-gray-200 dark:border-brand-dark-border font-mono text-[13px] text-gray-700 dark:text-gray-300"
                     />
                     <button
                         type="button"
@@ -271,7 +271,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-brand-dark border border-gray-100 dark:border-brand-dark-border text-[11px]">
+            <div class="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-brand-dark border border-gray-100 dark:border-brand-dark-border text-[13px]">
                 <span class="font-bold text-gray-600 dark:text-gray-400">Code du QR code :</span>
                 <span id="modal-qr-token-display" class="font-mono text-gray-500 truncate max-w-[200px]">...</span>
             </div>

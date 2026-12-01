@@ -52,7 +52,7 @@
             </span>
             <div class="flex flex-col leading-tight">
                 <span class="tracking-tight text-sm font-bold">QREATE<span class="text-brand-orange">RY</span></span>
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-brand-orange">Administration</span>
+                <span class="text-[12px] font-semibold uppercase tracking-wider text-brand-orange">Administration</span>
             </div>
         </a>
 
@@ -88,7 +88,7 @@
                 <span class="{{ $isActive ? 'text-white' : 'text-gray-400 group-hover:text-brand-orange' }}">
                     {!! $item['icon'] !!}
                 </span>
-                <span class="truncate">{{ $item['label'] }}</span>
+                <span class="leading-tight">{{ $item['label'] }}</span>
             </a>
         @endforeach
     </nav>
@@ -104,7 +104,7 @@
                     <p class="text-xs font-semibold text-brand-text dark:text-white truncate">
                         {{ $adminUser?->name ?? 'Super-Administrateur' }}
                     </p>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate">
+                    <p class="text-[13px] text-gray-500 dark:text-gray-400 truncate">
                         {{ $adminUser?->email ?? 'admin@qreatery.com' }}
                     </p>
                 </div>

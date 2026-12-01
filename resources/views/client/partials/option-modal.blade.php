@@ -51,7 +51,7 @@
                     <label class="text-xs font-bold text-brand-text dark:text-white uppercase tracking-wider">
                         Format / Taille
                     </label>
-                    <span class="text-[11px] font-semibold text-brand-orange">1 choix obligatoire</span>
+                    <span class="text-[13px] font-semibold text-brand-orange">1 choix obligatoire</span>
                 </div>
                 <div id="options-variants-list" class="space-y-2">
                     <!-- Injecté en JS: Radio buttons -->
@@ -92,7 +92,7 @@
         <!-- Pied de page avec bouton d'ajout et total dynamique -->
         <div class="px-5 py-3.5 bg-gray-50 dark:bg-brand-dark/70 border-t border-gray-200 dark:border-brand-dark-border flex items-center justify-between gap-3 shrink-0">
             <div>
-                <span class="text-[11px] text-gray-500 dark:text-gray-400 block leading-none">Total estimé</span>
+                <span class="text-[13px] text-gray-500 dark:text-gray-400 block leading-none">Total estimé</span>
                 <span id="options-modal-total-display" class="text-base font-black text-brand-text dark:text-white">
                     0 FCFA
                 </span>

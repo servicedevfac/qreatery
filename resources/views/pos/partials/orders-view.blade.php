@@ -29,7 +29,7 @@
     <!-- Tableau / Liste défilante des commandes -->
     <div class="flex-1 overflow-y-auto bg-white dark:bg-[#0B0F19] rounded-brand-xl border border-gray-200 dark:border-gray-800/80 shadow-md">
         <table class="w-full text-left border-collapse text-xs">
-            <thead class="sticky top-0 bg-gray-50/95 dark:bg-[#111827]/95 backdrop-blur-xs border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 uppercase tracking-wider font-black text-[11px] z-10">
+            <thead class="sticky top-0 bg-gray-50/95 dark:bg-[#111827]/95 backdrop-blur-xs border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 uppercase tracking-wider font-black text-[13px] z-10">
                 <tr>
                     <th class="p-3.5">Numéro</th>
                     <th class="p-3.5">Heure</th>

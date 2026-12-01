@@ -84,7 +84,7 @@
                         À emporter
                     </button>
                 </div>
-                <p id="cart-mode-note" class="text-[11px] text-gray-500 mt-1.5">
+                <p id="cart-mode-note" class="text-[13px] text-gray-500 mt-1.5">
                     <!-- Rempli en JS: ex. Table 3 assignée -->
                 </p>
             </div>
@@ -98,7 +98,7 @@
                     <button
                         type="button"
                         id="btn-clear-cart"
-                        class="text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold"
+                        class="text-[13px] text-rose-600 dark:text-rose-400 hover:underline font-semibold"
                     >
                         Vider le panier
                     </button>

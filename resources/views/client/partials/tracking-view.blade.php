@@ -3,7 +3,7 @@
     <div class="p-5 rounded-brand-lg bg-white dark:bg-brand-dark-card border border-brand-orange/20 dark:border-brand-dark-border shadow-md">
         <div class="flex items-center justify-between gap-3 mb-3">
             <div>
-                <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
+                <span class="text-[13px] font-semibold text-gray-500 uppercase tracking-wider block">
                     Numéro de commande
                 </span>
                 <h2 id="track-order-number" class="text-xl font-black text-brand-text dark:text-white font-mono">
@@ -30,7 +30,7 @@
             <h3 class="text-xs font-bold text-brand-text dark:text-white uppercase tracking-wider">
                 État de préparation
             </h3>
-            <span id="track-live-polling-dot" class="inline-flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span id="track-live-polling-dot" class="inline-flex items-center gap-1.5 text-[13px] text-emerald-600 dark:text-emerald-400 font-semibold">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>En direct</span>
             </span>
@@ -45,7 +45,7 @@
                 </div>
                 <div class="min-w-0 pt-0.5">
                     <h4 class="text-xs font-bold text-brand-text dark:text-white">Commande reçue</h4>
-                    <p class="text-[11px] text-gray-500">En attente de validation par l'équipe du restaurant.</p>
+                    <p class="text-[13px] text-gray-500">En attente de validation par l'équipe du restaurant.</p>
                 </div>
             </div>
 
@@ -56,7 +56,7 @@
                 </div>
                 <div class="min-w-0 pt-0.5">
                     <h4 class="text-xs font-bold text-brand-text dark:text-white">Commande acceptée</h4>
-                    <p class="text-[11px] text-gray-500">La commande a été transmise en cuisine.</p>
+                    <p class="text-[13px] text-gray-500">La commande a été transmise en cuisine.</p>
                 </div>
             </div>
 
@@ -67,7 +67,7 @@
                 </div>
                 <div class="min-w-0 pt-0.5">
                     <h4 class="text-xs font-bold text-brand-text dark:text-white">En préparation</h4>
-                    <p class="text-[11px] text-gray-500">Le chef prépare soigneusement vos plats.</p>
+                    <p class="text-[13px] text-gray-500">Le chef prépare soigneusement vos plats.</p>
                 </div>
             </div>
 
@@ -78,7 +78,7 @@
                 </div>
                 <div class="min-w-0 pt-0.5">
                     <h4 class="text-xs font-bold text-brand-text dark:text-white">Commande prête !</h4>
-                    <p class="text-[11px] text-gray-500">Vos plats sont prêts à être servis à table ou retirés.</p>
+                    <p class="text-[13px] text-gray-500">Vos plats sont prêts à être servis à table ou retirés.</p>
                 </div>
             </div>
         </div>

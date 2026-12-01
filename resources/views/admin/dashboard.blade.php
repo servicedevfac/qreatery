@@ -18,7 +18,7 @@
                 <svg id="dashboard-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span>Actualiser</span>
+                <span class="hidden sm:inline">Actualiser</span>
             </button>
         </div>
     </x-slot>
@@ -213,7 +213,7 @@
                         <div class="p-3 bg-gray-50 dark:bg-brand-dark/50 rounded-brand border border-gray-100 dark:border-brand-dark-border">
                             <span class="text-xs text-gray-500 dark:text-gray-400 block">En période de grâce</span>
                             <span id="kpi-subscriptions-grace" class="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1 block">0</span>
-                            <span class="text-[10px] text-gray-400 block mt-0.5">Délai 7 jours actif</span>
+                            <span class="text-[12px] text-gray-400 block mt-0.5">Délai 7 jours actif</span>
                         </div>
 
                         <!-- Expirés -->
@@ -226,7 +226,7 @@
                         <div class="p-3 bg-gray-50 dark:bg-brand-dark/50 rounded-brand border border-gray-100 dark:border-brand-dark-border">
                             <span class="text-xs text-gray-500 dark:text-gray-400 block">Échéance &le; 7 jours</span>
                             <span id="kpi-subscriptions-expiring" class="text-xl font-bold text-brand-orange mt-1 block">0</span>
-                            <span class="text-[10px] text-gray-400 block mt-0.5">À renouveler</span>
+                            <span class="text-[12px] text-gray-400 block mt-0.5">À renouveler</span>
                         </div>
                     </div>
                 </div>
@@ -238,7 +238,7 @@
                             <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             Revenus des abonnements
                         </h3>
-                        <span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full">
+                        <span class="text-[13px] font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full">
                             Formules
                         </span>
                     </div>
@@ -268,7 +268,7 @@
                             <span class="text-xs text-gray-400">Paiements réussis</span>
                         </div>
 
-                        <p class="text-[11px] text-gray-400 dark:text-gray-500">
+                        <p class="text-[13px] text-gray-400 dark:text-gray-500">
                             * Montants issus des règlements enregistrés des abonnements restaurants.
                         </p>
                     </div>
@@ -280,7 +280,7 @@
                 <div class="space-y-1">
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold text-gray-700 dark:text-gray-300">Volume d'affaires global (GMV)</span>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">
+                        <span class="text-[12px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">
                             Bientôt disponible
                         </span>
                     </div>

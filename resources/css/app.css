@@ -35,6 +35,14 @@
     --radius-brand: 0.75rem;
     --radius-brand-lg: 1rem;
     --radius-brand-xl: 1.5rem;
+
+    /* Tailles de texte légèrement agrandies pour une lecture confortable */
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.25rem;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.375rem;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.625rem;
 }
 
 :root {

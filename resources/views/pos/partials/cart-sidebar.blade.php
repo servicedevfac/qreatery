@@ -6,7 +6,7 @@
                 <span class="text-sm font-black text-brand-text dark:text-white whitespace-nowrap">
                     Ticket en cours
                 </span>
-                <span id="pos-ticket-count-badge" class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange text-[11px] font-black font-mono border border-brand-orange/30 shadow-2xs">
+                <span id="pos-ticket-count-badge" class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange text-[13px] font-black font-mono border border-brand-orange/30 shadow-2xs">
                     0 article
                 </span>
             </div>
@@ -51,7 +51,7 @@
                     <!-- Rempli en JS -->
                 </select>
             </div>
-            <div id="pos-table-warning" class="hidden text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-2 rounded border border-amber-200 dark:border-amber-800 leading-snug">
+            <div id="pos-table-warning" class="hidden text-[13px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-2 rounded border border-amber-200 dark:border-amber-800 leading-snug">
                 <!-- Message dynamique en JS si aucune table active -->
             </div>
         </div>
@@ -63,7 +63,7 @@
         <div id="pos-ticket-empty" class="h-full flex flex-col items-center justify-center text-center p-6 text-gray-400">
             <svg class="w-10 h-10 mb-2 opacity-40 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <p class="text-xs font-bold text-gray-600 dark:text-gray-300">Ticket vierge</p>
-            <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-1">Touchez un produit dans le catalogue pour l'ajouter à la vente.</p>
+            <p class="text-[13px] text-gray-400 dark:text-gray-500 mt-1">Touchez un produit dans le catalogue pour l'ajouter à la vente.</p>
         </div>
         <!-- Lignes injectées en JS -->
     </div>

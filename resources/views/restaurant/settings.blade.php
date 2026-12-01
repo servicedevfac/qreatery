@@ -133,19 +133,19 @@
                             <span class="font-mono text-gray-600 dark:text-gray-300">
                                 {{ substr($dayHour->opens_at, 0, 5) }} — {{ substr($dayHour->closes_at, 0, 5) }}
                             </span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
+                            <span class="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
                                 Ouvert
                             </span>
                         @elseif($dayHour && $dayHour->is_closed)
                             <span class="font-mono text-gray-400">—</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                            <span class="px-2 py-0.5 rounded text-[12px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
                                 Fermé
                             </span>
                         @else
                             <span class="font-mono text-gray-600 dark:text-gray-300">
                                 11:30 — 23:00
                             </span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
+                            <span class="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
                                 Ouvert
                             </span>
                         @endif
@@ -162,7 +162,7 @@
                     <h4 class="text-sm font-bold text-brand-text dark:text-white">
                         Paramètres de Facturation &amp; Service
                     </h4>
-                    <span class="text-[10px] font-bold text-brand-orange whitespace-nowrap">Appliqué immédiatement</span>
+                    <span class="text-[12px] font-bold text-brand-orange whitespace-nowrap">Appliqué immédiatement</span>
                 </div>
 
                 <div id="settings-save-alert" class="hidden p-2.5 rounded text-xs"></div>
