@@ -22,9 +22,17 @@
 
         <!-- Bouton Création selon onglet -->
         <div class="flex items-center gap-2">
-            <button type="button" id="btn-open-create-product" class="shrink-0 whitespace-nowrap px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-2">
+            <button type="button" id="btn-open-create-product" data-for-tab="tab-products" class="menu-header-create inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm items-center gap-2">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                 <span>Nouveau Plat</span>
+            </button>
+            <button type="button" data-for-tab="tab-categories" class="menu-header-create js-header-create-category hidden shrink-0 whitespace-nowrap px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
+                <span>Nouvelle catégorie</span>
+            </button>
+            <button type="button" data-for-tab="tab-options" class="menu-header-create btn-open-create-option-group hidden shrink-0 whitespace-nowrap px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
+                <span>Nouveau groupe d'options</span>
             </button>
         </div>
     </div>
@@ -220,38 +228,91 @@
     <!-- ONGLET 3 : GROUPES D'OPTIONS & SUPPLÉMENTS -->
     <!-- ========================================== -->
     <div id="tab-options" class="menu-tab-content space-y-4 hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h3 class="text-sm font-bold text-brand-text dark:text-white">Options &amp; suppléments</h3>
+                <p class="text-xs text-gray-500">Cuisson, sauces, suppléments… proposés au client quand il ajoute un plat.</p>
+            </div>
+            <button type="button" class="btn-open-create-option-group self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
+                <span>Nouveau groupe d'options</span>
+            </button>
+        </div>
+
+        @if($optionGroups->isEmpty())
+            <div class="bg-white dark:bg-brand-dark-card border border-dashed border-gray-300 dark:border-brand-dark-border rounded-brand-lg p-8 text-center space-y-3">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-light dark:bg-brand-orange/15 text-brand-orange flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+                </div>
+                <p class="text-sm font-bold text-brand-text dark:text-white">Aucun groupe d'options pour le moment</p>
+                <p class="text-xs text-gray-500 max-w-md mx-auto">Créez par exemple « Suppléments » avec « Fromage +500 FCFA », ou « Cuisson » avec « Saignant, À point, Bien cuit », puis choisissez les plats concernés.</p>
+                <button type="button" class="btn-open-create-option-group inline-flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand shadow-sm transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
+                    <span>Créer un groupe d'options</span>
+                </button>
+            </div>
+        @endif
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             @foreach($optionGroups as $grp)
-                <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg p-4 shadow-sm flex flex-col justify-between">
+                @php
+                    $groupProductIds = $products->filter(fn ($p) => $p->optionGroups->contains('id', $grp->id))->pluck('id')->values();
+                    $groupPayload = [
+                        'id' => $grp->id,
+                        'name' => $grp->name,
+                        'minimum_selections' => $grp->minimum_selections,
+                        'maximum_selections' => $grp->maximum_selections,
+                        'is_active' => (bool) $grp->is_active,
+                        'options' => $grp->options->map(fn ($o) => ['name' => $o->name, 'price' => intdiv((int) $o->price_delta_minor, 100)])->values(),
+                        'product_ids' => $groupProductIds,
+                    ];
+                @endphp
+                <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg p-4 shadow-sm flex flex-col justify-between {{ $grp->is_active ? '' : 'opacity-70' }}">
                     <div>
-                        <div class="flex items-start justify-between">
-                            <h4 class="font-bold text-sm text-brand-text dark:text-white">{{ $grp->name }}</h4>
-                            <span class="text-[12px] px-2 py-0.5 rounded font-bold uppercase {{ $grp->minimum_selections > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-gray-100 text-gray-600' }}">
-                                {{ $grp->minimum_selections > 0 ? 'Requis (Min ' . $grp->minimum_selections . ')' : 'Facultatif' }}
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <h4 class="font-bold text-base text-brand-text dark:text-white break-words">{{ $grp->name }}</h4>
+                            <span class="whitespace-nowrap text-[12px] px-2 py-0.5 rounded font-bold {{ $grp->minimum_selections > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-gray-100 text-gray-600 dark:bg-brand-dark dark:text-gray-300' }}">
+                                {{ $grp->minimum_selections > 0 ? 'Obligatoire' : 'Facultatif' }}
                             </span>
                         </div>
-                        <p class="text-xs text-gray-400 mt-1">
-                            Sélection : de {{ $grp->minimum_selections }} à {{ $grp->maximum_selections }} choix max
+                        <p class="text-xs text-gray-500 mt-1">
+                            {{ $grp->maximum_selections > 1 ? 'Choix multiple (jusqu\'à ' . $grp->maximum_selections . ')' : 'Un seul choix' }}
+                            @unless($grp->is_active) · <span class="font-semibold">Masqué</span> @endunless
                         </p>
 
-                        <!-- Liste des Options -->
                         <div class="mt-3 space-y-1.5 border-t border-gray-100 dark:border-brand-dark-border pt-3">
-                            @foreach($grp->options as $opt)
-                                <div class="flex items-center justify-between text-xs py-1">
-                                    <span class="text-gray-700 dark:text-gray-300">{{ $opt->name }}</span>
-                                    <span class="font-semibold text-brand-orange">
-                                        @if($opt->price_delta_minor > 0)
-                                            +{{ number_format($opt->price_delta_minor / 100, 0, ',', ' ') }} {{ $restaurant->currency_label }}
-                                        @else
-                                            Inclus (0 F)
-                                        @endif
+                            @forelse($grp->options as $opt)
+                                <div class="flex items-center justify-between gap-2 text-xs py-1">
+                                    <span class="text-gray-700 dark:text-gray-300 break-words">{{ $opt->name }}</span>
+                                    <span class="whitespace-nowrap font-semibold text-brand-orange">
+                                        {{ $opt->price_delta_minor > 0 ? '+' . number_format($opt->price_delta_minor / 100, 0, ',', ' ') . ' ' . $restaurant->currency_label : 'Inclus' }}
                                     </span>
                                 </div>
-                            @endforeach
+                            @empty
+                                <p class="text-xs text-gray-400">Aucune option dans ce groupe.</p>
+                            @endforelse
                         </div>
+
+                        <p class="mt-3 text-xs text-gray-500">
+                            {{ $groupProductIds->count() > 0 ? 'Proposé sur ' . $groupProductIds->count() . ' plat(s)' : 'Proposé sur aucun plat' }}
+                        </p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-gray-100 dark:border-brand-dark-border grid grid-cols-2 gap-2">
+                        <button type="button" class="btn-edit-option-group h-10 rounded-brand border border-gray-200 dark:border-brand-dark-border text-xs font-bold text-gray-700 dark:text-gray-200 hover:text-brand-orange hover:border-brand-orange inline-flex items-center justify-center gap-1.5 transition-colors" data-group="{{ json_encode($groupPayload) }}">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            <span>Modifier</span>
+                        </button>
+                        <button type="button" class="btn-delete-option-group h-10 rounded-brand border border-gray-200 dark:border-brand-dark-border text-xs font-bold text-gray-700 dark:text-gray-200 hover:text-red-600 hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 inline-flex items-center justify-center gap-1.5 transition-colors" data-id="{{ $grp->id }}" data-name="{{ $grp->name }}">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <span>Supprimer</span>
+                        </button>
                     </div>
                 </div>
             @endforeach
         </div>
+
+        <!-- Plats et groupes déjà associés, pour la fenêtre de création / modification -->
+        <script type="application/json" id="option-group-products-data">{!! json_encode($products->map(fn ($p) => ['id' => $p->id, 'name' => $p->name, 'option_group_ids' => $p->optionGroups->pluck('id')->values()])->values(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
     </div>
 </div>

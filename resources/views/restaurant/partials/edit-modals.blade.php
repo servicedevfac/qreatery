@@ -133,3 +133,70 @@
         </form>
     </div>
 </div>
+
+<!-- Créer ou modifier un groupe d'options (cuisson, suppléments…) -->
+<div id="modal-option-group" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-lg w-full shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-brand-dark-border">
+            <h3 id="option-group-title" class="text-base font-bold text-brand-text dark:text-white">Nouveau groupe d'options</h3>
+            <button type="button" class="btn-close-modal inline-flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-white p-1" data-modal="modal-option-group" aria-label="Fermer">{!! $closeIcon !!}</button>
+        </div>
+        <div id="option-group-error" class="{{ $editError }}"></div>
+        <form id="form-option-group" class="space-y-4 text-xs" novalidate>
+            <input type="hidden" id="option-group-id">
+            <div>
+                <label for="option-group-name" class="font-bold text-gray-700 dark:text-gray-300 block mb-1">Nom du groupe <span class="text-red-500">*</span></label>
+                <input type="text" id="option-group-name" maxlength="120" placeholder="Ex : Suppléments, Cuisson, Sauces…" class="{{ $editInput }}">
+            </div>
+
+            <fieldset class="space-y-2">
+                <legend class="font-bold text-gray-700 dark:text-gray-300 mb-1">Le client peut choisir</legend>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center gap-2 p-2.5 rounded-brand border border-gray-200 dark:border-brand-dark-border cursor-pointer has-[:checked]:border-brand-orange has-[:checked]:bg-brand-light dark:has-[:checked]:bg-brand-orange/15">
+                        <input type="radio" name="option_group_mode" value="single" class="text-brand-orange focus:ring-brand-orange" checked>
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">Un seul choix</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2.5 rounded-brand border border-gray-200 dark:border-brand-dark-border cursor-pointer has-[:checked]:border-brand-orange has-[:checked]:bg-brand-light dark:has-[:checked]:bg-brand-orange/15">
+                        <input type="radio" name="option_group_mode" value="multiple" class="text-brand-orange focus:ring-brand-orange">
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">Plusieurs choix</span>
+                    </label>
+                </div>
+                <div id="option-group-max-wrapper" class="hidden">
+                    <label for="option-group-max" class="text-gray-600 dark:text-gray-300 block mb-1">Nombre de choix maximum</label>
+                    <input type="number" id="option-group-max" min="1" max="50" value="3" class="{{ $editInput }}">
+                </div>
+                <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                    <input type="checkbox" id="option-group-required" class="rounded text-brand-orange focus:ring-brand-orange h-4 w-4">
+                    <span class="font-semibold text-gray-700 dark:text-gray-300">Choix obligatoire (le client doit choisir au moins une option)</span>
+                </label>
+            </fieldset>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-gray-700 dark:text-gray-300">Options <span class="text-red-500">*</span></span>
+                    <span class="text-gray-500">Supplément en FCFA (0 si inclus)</span>
+                </div>
+                <div id="option-group-rows" class="space-y-2"></div>
+                <button type="button" id="btn-add-option-row" class="w-full h-10 rounded-brand border border-dashed border-gray-300 dark:border-brand-dark-border text-xs font-bold text-brand-orange hover:bg-brand-light dark:hover:bg-brand-orange/15 inline-flex items-center justify-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
+                    <span>Ajouter une option</span>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <span class="font-bold text-gray-700 dark:text-gray-300 block">Proposer sur ces plats</span>
+                <div id="option-group-products" class="max-h-44 overflow-y-auto rounded-brand border border-gray-200 dark:border-brand-dark-border divide-y divide-gray-100 dark:divide-brand-dark-border"></div>
+            </div>
+
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="option-group-active" class="rounded text-brand-orange focus:ring-brand-orange h-4 w-4" checked>
+                <span class="font-semibold text-gray-700 dark:text-gray-300">Groupe visible pour les clients</span>
+            </label>
+
+            <div class="pt-4 border-t border-gray-200 dark:border-brand-dark-border flex items-center justify-end gap-2">
+                <button type="button" class="{{ $editCancel }}" data-modal="modal-option-group">Annuler</button>
+                <button type="submit" id="btn-submit-option-group" class="{{ $editSubmit }}">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
