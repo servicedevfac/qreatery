@@ -17,7 +17,7 @@
             </a>
 
             <!-- Liens de navigation Desktop -->
-            <nav class="hidden lg:flex items-center gap-1 xl:gap-3 text-sm font-medium text-gray-300 whitespace-nowrap" aria-label="Navigation principale">
+            <nav class="hidden xl:flex items-center gap-1 2xl:gap-3 text-sm font-medium text-gray-300 whitespace-nowrap" aria-label="Navigation principale">
                 <a href="#features" class="hover:text-brand-orange transition-colors rounded px-2 py-1">
                     Fonctionnalités
                 </a>
@@ -39,7 +39,7 @@
             </nav>
 
             <!-- Actions Desktop -->
-            <div class="hidden lg:flex items-center gap-2 whitespace-nowrap shrink-0">
+            <div class="hidden xl:flex items-center gap-2 whitespace-nowrap shrink-0">
                 <a
                     href="/login"
                     class="text-sm font-semibold text-gray-300 hover:text-white px-3.5 py-2 rounded-brand hover:bg-gray-800/60 transition-colors"
@@ -58,7 +58,7 @@
             </div>
 
             <!-- Bouton Burger Mobile -->
-            <div class="flex items-center lg:hidden">
+            <div class="flex items-center xl:hidden">
                 <button
                     type="button"
                     id="landing-mobile-menu-btn"
@@ -78,7 +78,7 @@
 </header>
 
     <!-- Tiroir de Navigation Mobile -->
-    <div id="landing-mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <div id="landing-mobile-menu" class="fixed inset-0 z-50 hidden xl:hidden" role="dialog" aria-modal="true" aria-label="Menu mobile">
         <!-- Fond sombre avec flou -->
         <div id="landing-mobile-menu-backdrop" class="fixed inset-0 bg-black/80 transition-opacity"></div>
 
