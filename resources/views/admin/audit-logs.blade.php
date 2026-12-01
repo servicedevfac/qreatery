@@ -42,7 +42,7 @@
     @endphp
 
     <x-slot name="headerActions">
-        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
+        <span class="hidden lg:inline-flex whitespace-nowrap items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
             {{ $auditLogs->total() }} {{ $auditLogs->total() > 1 ? 'événements' : 'événement' }}
         </span>
     </x-slot>

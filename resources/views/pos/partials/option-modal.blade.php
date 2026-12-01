@@ -50,15 +50,15 @@
         <div class="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-brand-dark-border">
             <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-gray-500">Quantité :</span>
-                <div class="flex items-center gap-1">
-                    <button type="button" id="btn-pos-opt-qty-minus" class="w-8 h-8 rounded-brand bg-gray-100 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border font-bold text-sm text-brand-text dark:text-white flex items-center justify-center hover:bg-gray-200">
-                        -
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="btn-pos-opt-qty-minus" class="w-11 h-11 rounded-brand bg-gray-100 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border text-brand-text dark:text-white inline-flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-800 active:scale-95 transition-all" aria-label="Diminuer la quantité">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M5 12h14"/></svg>
                     </button>
-                    <span id="pos-opt-qty-display" class="w-8 text-center font-bold text-sm text-brand-text dark:text-white">
+                    <span id="pos-opt-qty-display" class="min-w-[2.25rem] text-center font-black text-base text-brand-text dark:text-white">
                         1
                     </span>
-                    <button type="button" id="btn-pos-opt-qty-plus" class="w-8 h-8 rounded-brand bg-gray-100 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border font-bold text-sm text-brand-text dark:text-white flex items-center justify-center hover:bg-gray-200">
-                        +
+                    <button type="button" id="btn-pos-opt-qty-plus" class="w-11 h-11 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white inline-flex items-center justify-center active:scale-95 transition-all shadow-xs" aria-label="Augmenter la quantité">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                     </button>
                 </div>
             </div>

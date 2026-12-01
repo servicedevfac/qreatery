@@ -15,12 +15,12 @@
         </div>
 
         <!-- Boutons d'export direct PDF / Excel -->
-        <div class="flex items-center gap-2">
-            <a href="/api/v1/restaurants/{{ $restaurant->id }}/reports/overview/export/pdf" target="_blank" class="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="/api/v1/restaurants/{{ $restaurant->id }}/reports/overview/export/pdf" target="_blank" class="shrink-0 whitespace-nowrap px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                 <span>Télécharger PDF</span>
             </a>
-            <a href="/api/v1/restaurants/{{ $restaurant->id }}/reports/overview/export/xlsx" target="_blank" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1.5">
+            <a href="/api/v1/restaurants/{{ $restaurant->id }}/reports/overview/export/xlsx" target="_blank" class="shrink-0 whitespace-nowrap px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 <span>Exporter Excel</span>
             </a>

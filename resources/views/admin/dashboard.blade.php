@@ -6,7 +6,7 @@
 >
     <x-slot name="headerActions">
         <div class="flex items-center gap-3">
-            <span id="dashboard-last-updated" class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">
+            <span id="dashboard-last-updated" class="text-xs text-gray-500 dark:text-gray-400 hidden xl:inline whitespace-nowrap">
                 Initialisation...
             </span>
             <button
@@ -18,7 +18,7 @@
                 <svg id="dashboard-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span class="hidden sm:inline">Actualiser</span>
+                <span class="hidden lg:inline whitespace-nowrap">Actualiser</span>
             </button>
         </div>
     </x-slot>
@@ -125,7 +125,7 @@
                 </div>
                 <a
                     href="{{ url('/?view=admin&section=subscriptions') }}"
-                    class="text-xs font-semibold px-3 py-1.5 rounded-brand border transition-colors touch-target self-start sm:self-center"
+                    class="shrink-0 whitespace-nowrap text-xs font-semibold px-3 py-1.5 rounded-brand border transition-colors touch-target self-start sm:self-center"
                     id="banner-expiring-link"
                 >
                     Voir les abonnements &rarr;
@@ -196,7 +196,7 @@
                         </h3>
                         <a
                             href="{{ url('/?view=admin&section=subscriptions') }}"
-                            class="text-xs text-brand-orange hover:underline font-medium"
+                            class="shrink-0 whitespace-nowrap text-xs text-brand-orange hover:underline font-medium"
                         >
                             Détails &rarr;
                         </a>
@@ -278,9 +278,9 @@
             <!-- SECTION D : EXCLUSION EXPLICITE DU GMV & CLARIFICATION PÉRIMÈTRE -->
             <div class="p-4 bg-gray-50 dark:bg-brand-dark/40 rounded-brand-lg border border-dashed border-gray-300 dark:border-brand-dark-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="text-xs font-bold text-gray-700 dark:text-gray-300">Volume d'affaires global (GMV)</span>
-                        <span class="text-[12px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">
+                        <span class="whitespace-nowrap text-[12px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">
                             Bientôt disponible
                         </span>
                     </div>

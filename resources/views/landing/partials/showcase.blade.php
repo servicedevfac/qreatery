@@ -152,7 +152,7 @@
                                     <div class="text-[12px] text-gray-400 line-clamp-1">Poulet mariné grillé aux épices locales</div>
                                     <div class="text-xs font-bold text-brand-orange mt-1 font-mono">4 500 FCFA</div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-brand bg-brand-orange text-white text-[13px] font-bold shrink-0">+</span>
+                                <span class="w-8 h-8 rounded-brand bg-brand-orange text-white inline-flex items-center justify-center shrink-0" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg></span>
                             </div>
 
                             <!-- Carte produit 2 -->
@@ -165,7 +165,7 @@
                                     <div class="text-[12px] text-gray-400 line-clamp-1">Fleur d'hibiscus fraîche et menthe</div>
                                     <div class="text-xs font-bold text-brand-orange mt-1 font-mono">1 500 FCFA</div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-brand bg-brand-orange text-white text-[13px] font-bold shrink-0">+</span>
+                                <span class="w-8 h-8 rounded-brand bg-brand-orange text-white inline-flex items-center justify-center shrink-0" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg></span>
                             </div>
 
                             <!-- Barre panier dynamique -->

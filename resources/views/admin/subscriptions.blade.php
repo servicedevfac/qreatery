@@ -11,7 +11,7 @@
 
     <x-slot name="headerActions">
         <div class="flex items-center gap-3">
-            <span id="subscriptions-total-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
+            <span id="subscriptions-total-badge" class="hidden lg:inline-flex whitespace-nowrap items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
                 0 contrat
             </span>
 
@@ -24,7 +24,7 @@
                 <svg id="subscriptions-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span class="hidden sm:inline">Actualiser</span>
+                <span class="hidden lg:inline whitespace-nowrap">Actualiser</span>
             </button>
 
             <button
@@ -36,7 +36,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
-                <span class="hidden sm:inline">Nouvel abonnement</span>
+                <span class="hidden lg:inline whitespace-nowrap">Nouvel abonnement</span>
             </button>
         </div>
     </x-slot>
@@ -53,7 +53,7 @@
                 </p>
             </div>
             <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
+                <span class="inline-flex whitespace-nowrap items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     7 jours de grâce après échéance
                 </span>
@@ -255,7 +255,7 @@
             <!-- Vue Desktop : Tableau complet -->
             <div class="hidden md:block bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs text-gray-600 dark:text-gray-300" aria-label="Liste des abonnements">
+                    <table class="w-full text-left text-xs text-gray-600 dark:text-gray-300 whitespace-nowrap" aria-label="Liste des abonnements">
                         <thead class="bg-gray-50 dark:bg-brand-dark border-b border-gray-200 dark:border-brand-dark-border text-[13px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                             <tr>
                                 <th scope="col" class="py-3 px-4">Établissement</th>
@@ -287,7 +287,7 @@
                     <button
                         type="button"
                         id="btn-sub-pagination-prev"
-                        class="px-3 py-1.5 rounded-brand border border-gray-200 dark:border-brand-dark-border bg-white dark:bg-brand-dark text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus-ring touch-target"
+                        class="whitespace-nowrap px-3 py-1.5 rounded-brand border border-gray-200 dark:border-brand-dark-border bg-white dark:bg-brand-dark text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus-ring touch-target"
                         disabled
                         aria-label="Page précédente"
                     >
@@ -299,7 +299,7 @@
                     <button
                         type="button"
                         id="btn-sub-pagination-next"
-                        class="px-3 py-1.5 rounded-brand border border-gray-200 dark:border-brand-dark-border bg-white dark:bg-brand-dark text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus-ring touch-target"
+                        class="whitespace-nowrap px-3 py-1.5 rounded-brand border border-gray-200 dark:border-brand-dark-border bg-white dark:bg-brand-dark text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus-ring touch-target"
                         disabled
                         aria-label="Page suivante"
                     >

@@ -15,7 +15,7 @@
         <div>
             <h3 class="text-sm font-bold text-brand-text dark:text-white flex items-center gap-2">
                 <span>Plan de Salle &amp; QR Codes</span>
-                <span class="px-2 py-0.5 rounded-full text-[13px] font-bold bg-brand-orange/10 text-brand-orange">
+                <span class="whitespace-nowrap px-2 py-0.5 rounded-full text-[13px] font-bold bg-brand-orange/10 text-brand-orange">
                     {{ $tables->count() }} tables
                 </span>
             </h3>
@@ -37,7 +37,7 @@
 
             <!-- Bouton Création Table -->
             <button type="button" id="btn-open-create-table" class="px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1.5">
-                <span>+</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                 <span>Nouvelle Table</span>
             </button>
         </div>
@@ -46,21 +46,21 @@
     <!-- Bandeau Récapitulatif de la Configuration Active des QR Codes -->
     <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg p-4 flex flex-wrap items-center justify-between gap-4 text-xs shadow-xs">
         <div class="flex flex-wrap items-center gap-6">
-            <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                <div>
+            <div class="flex items-start gap-2">
+                <svg class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                <div class="flex flex-wrap items-baseline gap-x-1">
                     <span class="font-bold text-gray-700 dark:text-gray-300">Commande à table :</span>
-                    <span class="ml-1 font-semibold {{ ($qrConfig['allow_table_ordering'] ?? true) ? 'text-emerald-600' : 'text-amber-600' }}">
+                    <span class="font-semibold {{ ($qrConfig['allow_table_ordering'] ?? true) ? 'text-emerald-600' : 'text-amber-600' }}">
                         {{ ($qrConfig['allow_table_ordering'] ?? true) ? 'Activée (Commande directe)' : 'Menu digital seul (Consultation)' }}
                     </span>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                <div>
+            <div class="flex items-start gap-2">
+                <svg class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <div class="flex flex-wrap items-baseline gap-x-1">
                     <span class="font-bold text-gray-700 dark:text-gray-300">Appel serveur / Addition :</span>
-                    <span class="ml-1 font-semibold {{ ($qrConfig['allow_waiter_call'] ?? true) ? 'text-emerald-600' : 'text-gray-400' }}">
+                    <span class="font-semibold {{ ($qrConfig['allow_waiter_call'] ?? true) ? 'text-emerald-600' : 'text-gray-400' }}">
                         {{ ($qrConfig['allow_waiter_call'] ?? true) ? 'Activé' : 'Désactivé' }}
                     </span>
                 </div>
@@ -90,7 +90,7 @@
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Accès Comptoir / Devanture</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-orange whitespace-nowrap">Accès comptoir</span>
                     <span class="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Actif</span>
                 </div>
                 <h4 class="font-bold text-base text-brand-text dark:text-white mt-1">QR code « À emporter »</h4>
@@ -168,89 +168,91 @@
 
                         <!-- Bloc QR Code & Token -->
                         @if($qr)
-                            <div class="mt-4 p-3 bg-gray-50 dark:bg-brand-dark rounded-brand border border-gray-100 dark:border-brand-dark-border flex items-center justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5 text-[13px]">
-                                        <span class="font-bold text-gray-700 dark:text-gray-300">QR Code Table</span>
-                                        <span class="text-emerald-600 font-semibold font-mono text-[12px]">● Actif</span>
-                                    </div>
-                                    <p class="text-[12px] font-mono text-gray-400 truncate mt-0.5" title="{{ $qr->token }}">
-                                        {{ substr($qr->token, 0, 12) }}...{{ substr($qr->token, -6) }}
-                                    </p>
+                            <div class="mt-4 p-3 bg-gray-50 dark:bg-brand-dark rounded-brand border border-gray-100 dark:border-brand-dark-border space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-sm font-bold text-gray-700 dark:text-gray-200 whitespace-nowrap">QR code</span>
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 whitespace-nowrap">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+                                        Actif
+                                    </span>
                                 </div>
                                 <button
                                     type="button"
-                                    class="btn-config-table-qr px-2.5 py-1.5 rounded bg-brand-light dark:bg-brand-orange/15 hover:bg-brand-orange hover:text-white text-brand-orange text-xs font-bold transition-colors shrink-0 flex items-center gap-1"
+                                    class="btn-config-table-qr w-full h-10 rounded-brand bg-brand-light dark:bg-brand-orange/15 hover:bg-brand-orange hover:text-white text-brand-orange text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
                                     data-table-id="{{ $table->id }}"
                                     data-table-label="{{ $table->label }}"
                                     data-table-capacity="{{ $table->capacity }}"
                                     data-table-active="{{ $table->is_active ? '1' : '0' }}"
                                     data-qr-id="{{ $qr->id }}"
                                     data-qr-token="{{ $qr->token }}"
-                                    title="Configurer et afficher le QR Code de cette table"
+                                    title="Afficher et configurer le QR code de cette table"
                                 >
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                    <span>Gérer QR</span>
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span>Gérer le QR code</span>
                                 </button>
                             </div>
                         @else
-                            <div class="mt-4 p-3 bg-amber-50 dark:bg-amber-950/30 rounded-brand text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
-                                <span>Aucun QR actif.</span>
-                                <button type="button" class="btn-create-table-qr text-xs font-bold text-brand-orange hover:underline" data-table-id="{{ $table->id }}">
-                                    Générer +
+                            <div class="mt-4 p-3 bg-amber-50 dark:bg-amber-950/30 rounded-brand text-xs text-amber-700 dark:text-amber-300 space-y-2.5">
+                                <p class="font-semibold">Aucun QR code actif pour cette table.</p>
+                                <button type="button" class="btn-create-table-qr w-full h-10 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5" data-table-id="{{ $table->id }}">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
+                                    <span>Générer le QR code</span>
                                 </button>
                             </div>
                         @endif
                     </div>
 
                     <!-- Actions Table -->
-                    <div class="mt-5 pt-3 border-t border-gray-100 dark:border-brand-dark-border flex items-center justify-between gap-1.5 flex-wrap">
-                        @if($qr)
-                            <!-- Test du QR Code client -->
-                            <a href="/?qr={{ $qr->token }}" target="_blank" class="px-2.5 py-1.5 bg-gray-50 dark:bg-brand-dark hover:bg-brand-orange hover:text-white text-gray-700 dark:text-gray-300 text-xs font-bold rounded border border-gray-200 dark:border-brand-dark-border transition-colors whitespace-nowrap" title="Tester le menu client sur cette table">
-                                Tester ↗
-                            </a>
-
-                            <!-- Téléchargement rapide Chevalet PDF -->
-                            <a href="/api/v1/restaurants/{{ $restaurant->id }}/qr-codes/{{ $qr->id }}/download?format=pdf" target="_blank" class="px-2 py-1.5 bg-gray-50 dark:bg-brand-dark hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium rounded border border-gray-200 dark:border-brand-dark-border transition-colors whitespace-nowrap flex items-center gap-1" title="Télécharger le chevalet A5 PDF">
-                                <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                <span>PDF</span>
-                            </a>
-                        @endif
-
+                    @php
+                        $tableAction = 'h-10 px-2 rounded-brand border text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+                    @endphp
+                    <div class="mt-5 pt-3 border-t border-gray-100 dark:border-brand-dark-border space-y-2">
                         @if($isOccupied)
                             <button
                                 type="button"
-                                class="btn-close-table px-2.5 py-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 rounded transition-colors whitespace-nowrap"
+                                class="btn-close-table w-full {{ $tableAction }} border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100"
                                 data-id="{{ $table->id }}"
                                 data-label="{{ $table->label }}"
                                 title="Clôturer les commandes et libérer la table"
                             >
-                                Libérer
+                                Libérer la table
                             </button>
                         @endif
 
-                        <button
-                            type="button"
-                            class="btn-edit-table inline-flex items-center justify-center p-1.5 text-gray-400 hover:text-brand-orange rounded hover:bg-brand-light dark:hover:bg-brand-orange/15 transition-colors ml-auto"
-                            data-id="{{ $table->id }}"
-                            data-label="{{ $table->label }}"
-                            data-capacity="{{ $table->capacity }}"
-                            data-active="{{ $table->is_active ? '1' : '0' }}"
-                            title="Modifier la table"
-                            aria-label="Modifier la table {{ $table->label }}"
-                        >
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                        </button>
-                        <button
-                            type="button"
-                            class="btn-delete-table inline-flex items-center justify-center p-1.5 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
-                            data-id="{{ $table->id }}"
-                            data-label="{{ $table->label }}"
-                            title="Supprimer la table"
-                        >
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            @if($qr)
+                                <a href="/?qr={{ $qr->token }}" target="_blank" class="{{ $tableAction }} border-gray-200 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-gray-700 dark:text-gray-200 hover:bg-brand-orange hover:text-white hover:border-brand-orange" title="Ouvrir le menu client de cette table">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                    <span>Tester</span>
+                                </a>
+                                <a href="/api/v1/restaurants/{{ $restaurant->id }}/qr-codes/{{ $qr->id }}/download?format=pdf" target="_blank" class="{{ $tableAction }} border-gray-200 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800" title="Télécharger le chevalet A5 en PDF">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    <span>PDF</span>
+                                </a>
+                            @endif
+                            <button
+                                type="button"
+                                class="btn-edit-table {{ $tableAction }} border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-200 hover:text-brand-orange hover:border-brand-orange hover:bg-brand-light dark:hover:bg-brand-orange/15"
+                                data-id="{{ $table->id }}"
+                                data-label="{{ $table->label }}"
+                                data-capacity="{{ $table->capacity }}"
+                                data-active="{{ $table->is_active ? '1' : '0' }}"
+                                title="Modifier la table"
+                            >
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                <span>Modifier</span>
+                            </button>
+                            <button
+                                type="button"
+                                class="btn-delete-table {{ $tableAction }} border-gray-200 dark:border-brand-dark-border text-gray-700 dark:text-gray-200 hover:text-red-600 hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-950/40"
+                                data-id="{{ $table->id }}"
+                                data-label="{{ $table->label }}"
+                                title="Supprimer la table"
+                            >
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                <span>Supprimer</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             @empty

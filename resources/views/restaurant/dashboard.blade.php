@@ -31,7 +31,7 @@
                             </p>
                         </div>
                     </div>
-                    <a href="?view=kds&restaurant={{ $restaurant->slug }}" target="_blank" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm">
+                    <a href="?view=kds&restaurant={{ $restaurant->slug }}" target="_blank" class="shrink-0 whitespace-nowrap text-center px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm">
                         Voir en Cuisine
                     </a>
                 </div>
@@ -49,7 +49,7 @@
                             </p>
                         </div>
                     </div>
-                    <button type="button" class="btn-acknowledge-assistance px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm" data-id="{{ $assistance->id }}">
+                    <button type="button" class="btn-acknowledge-assistance shrink-0 whitespace-nowrap px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-brand transition-colors shadow-sm" data-id="{{ $assistance->id }}">
                         Acquitter l'appel
                     </button>
                 </div>
@@ -272,7 +272,7 @@
                 <div class="p-3 bg-brand-light dark:bg-brand-orange/10 rounded-brand flex items-center justify-between">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-brand-orange">QR Code À Emporter</p>
-                        <p class="text-[13px] text-gray-500 truncate">Menu digital pour commandes directes</p>
+                        <p class="text-[13px] text-gray-500">Menu digital pour commandes directes</p>
                     </div>
                     <a href="/?restaurant={{ $restaurant->slug }}" target="_blank" class="px-2.5 py-1 bg-brand-orange text-white text-[13px] font-bold rounded hover:bg-brand-orange-dark transition-colors shrink-0">
                         Ouvrir

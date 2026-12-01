@@ -454,11 +454,13 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                     ${product.is_available ? `
                         <button
                             type="button"
-                            class="btn-add-product touch-target px-3 py-1.5 rounded-brand bg-brand-orange hover:bg-brand-orange-dark active:bg-brand-orange-dark text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 focus-ring"
+                            class="btn-add-product touch-target shrink-0 ${hasOptionsOrVariants ? 'h-12 px-4 text-sm' : 'w-12 h-12'} rounded-brand bg-brand-orange hover:bg-brand-orange-dark active:scale-95 text-white font-bold transition-all shadow-sm inline-flex items-center justify-center gap-1.5 focus-ring"
                             data-product-id="${product.id}"
-                            aria-label="Ajouter ${escapeHtml(product.name)}"
+                            aria-label="${hasOptionsOrVariants ? 'Choisir les options de' : 'Ajouter'} ${escapeHtml(product.name)}"
                         >
-                            <span>${hasOptionsOrVariants ? 'Choisir' : '+'}</span>
+                            ${hasOptionsOrVariants
+                                ? `<span>Choisir</span>`
+                                : `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>`}
                         </button>
                     ` : `
                         <span class="text-[13px] font-semibold text-gray-400 bg-gray-100 dark:bg-brand-dark px-2 py-1 rounded-brand">
@@ -827,12 +829,12 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
 
                 <div class="flex items-center justify-between pt-1 border-t border-gray-100 dark:border-brand-dark-border/50">
                     <div class="flex items-center gap-2">
-                        <button type="button" class="btn-qty-minus touch-target w-7 h-7 rounded-brand bg-white dark:bg-brand-dark-card border border-gray-300 dark:border-brand-dark-border text-brand-text dark:text-white flex items-center justify-center font-bold text-xs hover:bg-gray-100 focus-ring">
-                            -
+                        <button type="button" class="btn-qty-minus touch-target w-11 h-11 rounded-brand bg-white dark:bg-brand-dark-card border border-gray-300 dark:border-brand-dark-border text-brand-text dark:text-white inline-flex items-center justify-center hover:bg-gray-100 dark:hover:bg-brand-dark active:scale-95 transition-all focus-ring" aria-label="Retirer un ${escapeHtml(item.name || 'article')}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M5 12h14"/></svg>
                         </button>
-                        <span class="text-xs font-bold text-brand-text dark:text-white w-5 text-center">${item.quantity}</span>
-                        <button type="button" class="btn-qty-plus touch-target w-7 h-7 rounded-brand bg-white dark:bg-brand-dark-card border border-gray-300 dark:border-brand-dark-border text-brand-text dark:text-white flex items-center justify-center font-bold text-xs hover:bg-gray-100 focus-ring">
-                            +
+                        <span class="text-base font-black text-brand-text dark:text-white min-w-[2rem] text-center">${item.quantity}</span>
+                        <button type="button" class="btn-qty-plus touch-target w-11 h-11 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white inline-flex items-center justify-center active:scale-95 transition-all shadow-xs focus-ring" aria-label="Ajouter un ${escapeHtml(item.name || 'article')}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                         </button>
                     </div>
 
