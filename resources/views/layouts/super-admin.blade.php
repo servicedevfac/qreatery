@@ -66,7 +66,7 @@
                 @endif
 
                 <!-- Indicateur statut backend -->
-                <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-gray-100 dark:bg-brand-dark text-xs text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
+                <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-gray-100 dark:bg-brand-dark text-xs text-gray-600 whitespace-nowrap dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
                     <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                     <span class="font-medium">Plateforme en ligne</span>
                 </div>

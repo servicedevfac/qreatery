@@ -109,7 +109,7 @@
             <a href="/?view=pos&restaurant={{ $currentRestaurantSlug }}" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-brand text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark transition-colors group">
                 <div class="flex items-center gap-3">
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                    <span>Caisse (POS)</span>
+                    <span class="whitespace-nowrap">Caisse</span>
                 </div>
                 <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>
@@ -118,7 +118,7 @@
             <a href="/?view=kds&restaurant={{ $currentRestaurantSlug }}" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-brand text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark transition-colors group">
                 <div class="flex items-center gap-3">
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>Écran Cuisine (KDS)</span>
+                    <span class="whitespace-nowrap">Écran cuisine</span>
                 </div>
                 <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>

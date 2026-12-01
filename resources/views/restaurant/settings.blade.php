@@ -44,7 +44,7 @@
                 <p class="text-xs text-gray-500">Comptes utilisateurs et rôles opérationnels affectés à cet établissement</p>
             </div>
             <button type="button" id="btn-open-create-member" class="self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
-                <span>+</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                 <span>Ajouter un membre</span>
             </button>
         </div>

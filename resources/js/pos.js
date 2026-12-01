@@ -693,8 +693,8 @@ import { productVisualHtml } from './product-visual.js';
                     <span class="text-sm font-black text-brand-orange font-mono">
                         ${formatMoney(product.price_minor)}
                     </span>
-                    <span class="w-8 h-8 rounded-full bg-brand-orange/15 hover:bg-brand-orange hover:text-white text-brand-orange font-black text-sm flex items-center justify-center transition-colors shadow-2xs">
-                        +
+                    <span class="w-11 h-11 shrink-0 rounded-full bg-brand-orange text-white inline-flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm" aria-hidden="true">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                     </span>
                 </div>
             </div>
@@ -1035,14 +1035,14 @@ import { productVisualHtml } from './product-visual.js';
 
                 <div class="flex items-center justify-between pt-1.5">
                     <div class="flex items-center gap-1">
-                        <button type="button" class="btn-pos-line-minus w-8 h-8 rounded-brand bg-gray-100 hover:bg-gray-200 dark:bg-[#111827] dark:hover:bg-gray-800 active:scale-90 border border-gray-300 dark:border-gray-700 text-brand-text dark:text-white font-black text-sm flex items-center justify-center transition-all shadow-2xs touch-target" aria-label="Diminuer la quantité">
-                            -
+                        <button type="button" class="btn-pos-line-minus w-11 h-11 rounded-brand bg-gray-100 hover:bg-gray-200 dark:bg-[#111827] dark:hover:bg-gray-800 active:scale-90 border border-gray-300 dark:border-gray-700 text-brand-text dark:text-white inline-flex items-center justify-center transition-all shadow-2xs touch-target" aria-label="Diminuer la quantité">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M5 12h14"/></svg>
                         </button>
-                        <span class="w-8 text-center font-black text-brand-text dark:text-white font-mono text-sm">
+                        <span class="min-w-[2.25rem] text-center font-black text-brand-text dark:text-white font-mono text-base">
                             ${item.quantity}
                         </span>
-                        <button type="button" class="btn-pos-line-plus w-8 h-8 rounded-brand bg-gray-100 hover:bg-gray-200 dark:bg-[#111827] dark:hover:bg-gray-800 active:scale-90 border border-gray-300 dark:border-gray-700 text-brand-text dark:text-white font-black text-sm flex items-center justify-center transition-all shadow-2xs touch-target" aria-label="Augmenter la quantité">
-                            +
+                        <button type="button" class="btn-pos-line-plus w-11 h-11 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white active:scale-90 inline-flex items-center justify-center transition-all shadow-xs touch-target" aria-label="Augmenter la quantité">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                         </button>
                     </div>
 

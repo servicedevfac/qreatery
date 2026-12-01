@@ -502,7 +502,7 @@ import { createRealtimeClient } from './realtime.js';
             </ul>
 
             <!-- Barre d'actions tactiles KDS -->
-            <div class="pt-2.5 border-t border-gray-800/80 flex items-center gap-2">
+            <div class="pt-2.5 border-t border-gray-800/80 flex flex-wrap items-center gap-2">
                 ${actionsHtml}
             </div>
         `;
@@ -536,7 +536,7 @@ import { createRealtimeClient } from './realtime.js';
             return `
                 <button
                     type="button"
-                    class="flex-1 touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-brand-orange hover:bg-brand-orange-dark active:scale-95 text-white font-black text-xs uppercase tracking-wider transition-all shadow-md focus-ring"
+                    class="flex-1 min-w-[8.5rem] touch-target min-h-[44px] py-2.5 px-2 inline-flex items-center justify-center text-center leading-tight whitespace-nowrap rounded-brand bg-brand-orange hover:bg-brand-orange-dark active:scale-95 text-white font-black text-xs uppercase tracking-wide transition-all shadow-md focus-ring"
                     data-transition-status="accepted"
                 >
                     Accepter
@@ -556,7 +556,7 @@ import { createRealtimeClient } from './realtime.js';
             return `
                 <button
                     type="button"
-                    class="flex-1 touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-black text-xs uppercase tracking-wider transition-all shadow-md focus-ring"
+                    class="flex-1 min-w-[8.5rem] touch-target min-h-[44px] py-2.5 px-2 inline-flex items-center justify-center text-center leading-tight whitespace-nowrap rounded-brand bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-black text-xs uppercase tracking-wide transition-all shadow-md focus-ring"
                     data-transition-status="preparing"
                 >
                     Démarrer Prépa
@@ -576,7 +576,7 @@ import { createRealtimeClient } from './realtime.js';
             return `
                 <button
                     type="button"
-                    class="flex-1 touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs uppercase tracking-wider transition-all shadow-md focus-ring"
+                    class="flex-1 min-w-[8.5rem] touch-target min-h-[44px] py-2.5 px-2 inline-flex items-center justify-center text-center leading-tight whitespace-nowrap rounded-brand bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs uppercase tracking-wide transition-all shadow-md focus-ring"
                     data-transition-status="ready"
                 >
                     Prête au passe
@@ -596,7 +596,7 @@ import { createRealtimeClient } from './realtime.js';
             return `
                 <button
                     type="button"
-                    class="flex-1 touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-[#111827] hover:bg-emerald-950 active:scale-95 border-2 border-emerald-500 text-emerald-300 font-black text-xs uppercase tracking-wider transition-all shadow-md focus-ring"
+                    class="flex-1 min-w-[8.5rem] touch-target min-h-[44px] py-2.5 px-2 inline-flex items-center justify-center text-center leading-tight whitespace-nowrap rounded-brand bg-[#111827] hover:bg-emerald-950 active:scale-95 border-2 border-emerald-500 text-emerald-300 font-black text-xs uppercase tracking-wide transition-all shadow-md focus-ring"
                     data-transition-status="served"
                 >
                     Remise / Servie

@@ -6,24 +6,24 @@
 
 <div class="space-y-6">
     <!-- Barre Supérieure : Navigation par Onglets & Actions -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-brand-dark-border">
+    <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-brand-dark-border">
         <!-- Onglets Menu -->
-        <div class="flex items-center gap-1 bg-gray-100 dark:bg-brand-dark p-1 rounded-brand-lg border border-gray-200 dark:border-brand-dark-border">
-            <button type="button" class="menu-tab-btn px-4 py-2 rounded-brand text-xs font-bold transition-all bg-white dark:bg-brand-dark-card text-brand-orange shadow-sm" data-tab="tab-products">
+        <div class="flex items-center gap-1 bg-gray-100 dark:bg-brand-dark p-1 rounded-brand-lg border border-gray-200 dark:border-brand-dark-border overflow-x-auto max-w-full">
+            <button type="button" class="menu-tab-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-brand text-xs font-bold transition-all bg-white dark:bg-brand-dark-card text-brand-orange shadow-sm" data-tab="tab-products">
                 Plats &amp; Boissons ({{ $products->count() }})
             </button>
-            <button type="button" class="menu-tab-btn px-4 py-2 rounded-brand text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange transition-all" data-tab="tab-categories">
+            <button type="button" class="menu-tab-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-brand text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange transition-all" data-tab="tab-categories">
                 Catégories ({{ $categories->count() }})
             </button>
-            <button type="button" class="menu-tab-btn px-4 py-2 rounded-brand text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange transition-all" data-tab="tab-options">
+            <button type="button" class="menu-tab-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-brand text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange transition-all" data-tab="tab-options">
                 Options &amp; Suppléments ({{ $optionGroups->count() }})
             </button>
         </div>
 
         <!-- Bouton Création selon onglet -->
         <div class="flex items-center gap-2">
-            <button type="button" id="btn-open-create-product" class="px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-2">
-                <span>+</span>
+            <button type="button" id="btn-open-create-product" class="shrink-0 whitespace-nowrap px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                 <span>Nouveau Plat</span>
             </button>
         </div>
@@ -57,7 +57,7 @@
         </div>
 
         <!-- Grille / Tableau des Produits -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="products-grid">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4" id="products-grid">
             @forelse($products as $prod)
                 <div class="product-card bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg p-4 shadow-sm hover:border-brand-orange/40 transition-all flex flex-col justify-between"
                      data-id="{{ $prod->id }}"
@@ -65,19 +65,17 @@
                      data-category-id="{{ $prod->category_id }}"
                      data-available="{{ $prod->is_available ? '1' : '0' }}">
                     <div>
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <span class="text-[12px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-orange-100 dark:bg-brand-orange/15 text-brand-orange inline-block mb-1">
-                                    {{ $prod->category?->name ?? 'Sans catégorie' }}
-                                </span>
-                                <h4 class="font-bold text-sm text-brand-text dark:text-white leading-snug break-words" title="{{ $prod->name }}">
-                                    {{ $prod->name }}
-                                </h4>
-                            </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[12px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-orange-100 dark:bg-brand-orange/15 text-brand-orange">
+                                {{ $prod->category?->name ?? 'Sans catégorie' }}
+                            </span>
                             <span class="font-black text-sm text-brand-text dark:text-white shrink-0 whitespace-nowrap">
                                 {{ number_format($prod->price_minor / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                             </span>
                         </div>
+                        <h4 class="mt-2 font-bold text-base text-brand-text dark:text-white leading-snug break-words" title="{{ $prod->name }}">
+                            {{ $prod->name }}
+                        </h4>
 
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 line-clamp-2">
                             {{ $prod->description ?: 'Aucune description rédigée.' }}
@@ -161,7 +159,7 @@
                     <p class="text-xs text-gray-500">Ordre d'affichage sur la carte et le menu QR Code</p>
                 </div>
                 <button type="button" id="btn-open-create-category" class="self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
-                    <span>+</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                     <span>Nouvelle Catégorie</span>
                 </button>
             </div>

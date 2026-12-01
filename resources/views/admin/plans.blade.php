@@ -6,7 +6,7 @@
 >
     <x-slot name="headerActions">
         <div class="flex items-center gap-3">
-            <span id="plans-total-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
+            <span id="plans-total-badge" class="hidden lg:inline-flex whitespace-nowrap items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
                 0 plan
             </span>
 
@@ -19,7 +19,7 @@
                 <svg id="plans-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span class="hidden sm:inline">Actualiser</span>
+                <span class="hidden lg:inline whitespace-nowrap">Actualiser</span>
             </button>
 
             <button
@@ -31,7 +31,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
-                <span class="hidden sm:inline">Nouvelle formule</span>
+                <span class="hidden lg:inline whitespace-nowrap">Nouvelle formule</span>
             </button>
         </div>
     </x-slot>
@@ -112,7 +112,7 @@
 
         <!-- ÉTAT 1 : Chargement (Skeleton Loader Grid) -->
         <div id="plans-loading-state" class="space-y-4 animate-pulse" aria-busy="true" aria-label="Chargement des formules">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                 @for($i = 0; $i < 3; $i++)
                     <div class="bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border p-6 space-y-4">
                         <div class="flex justify-between items-start">
@@ -193,7 +193,7 @@
 
         <!-- ÉTAT 4 : Conteneur principal des cartes (Grille de plans) -->
         <div id="plans-content" class="hidden space-y-6">
-            <div id="plans-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="plans-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                 <!-- Rempli dynamiquement par admin.js (renderPlans) -->
             </div>
         </div>

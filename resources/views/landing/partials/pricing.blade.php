@@ -69,7 +69,7 @@
         </div>
 
         <!-- Grille des plans tarifaires -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-xl lg:max-w-none mx-auto">
 
             @foreach($displayPlans as $plan)
                 @php
@@ -91,7 +91,7 @@
                 <div class="relative bg-[#111827] border {{ $isPro ? 'border-brand-orange shadow-2xl glow-orange' : 'border-gray-800' }} rounded-brand-xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-brand-orange/70">
                     
                     @if($isPro)
-                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 bg-brand-orange text-white text-[13px] font-black uppercase tracking-wider rounded-full shadow-md">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 bg-brand-orange text-white text-[13px] font-black uppercase tracking-wider rounded-full shadow-md whitespace-nowrap">
                             Formule Recommandée
                         </div>
                     @endif

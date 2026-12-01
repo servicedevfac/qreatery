@@ -1382,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // En-tête : Nom, slug & badge statut
                 var headerDiv = document.createElement('div');
-                headerDiv.className = 'flex items-start justify-between gap-3';
+                headerDiv.className = 'flex flex-wrap items-start justify-between gap-2';
 
                 var titleDiv = document.createElement('div');
                 titleDiv.className = 'min-w-0 flex-1';
@@ -1406,14 +1406,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Prix & Récurrence
                 var priceDiv = document.createElement('div');
-                priceDiv.className = 'mt-4 pt-3 border-t border-gray-100 dark:border-brand-dark-border/80 flex items-baseline gap-2';
+                priceDiv.className = 'mt-4 pt-3 border-t border-gray-100 dark:border-brand-dark-border/80 flex flex-wrap items-baseline gap-x-2 gap-y-1';
 
                 var priceAmount = document.createElement('span');
-                priceAmount.className = 'text-2xl font-black text-brand-text dark:text-white tracking-tight';
+                priceAmount.className = 'whitespace-nowrap text-2xl font-black text-brand-text dark:text-white tracking-tight';
                 priceAmount.textContent = formatCurrency(plan.price_minor, plan.currency);
 
                 var billingPeriod = document.createElement('span');
-                billingPeriod.className = 'text-xs text-gray-500 dark:text-gray-400 font-medium';
+                billingPeriod.className = 'whitespace-nowrap text-xs text-gray-500 dark:text-gray-400 font-medium';
                 billingPeriod.textContent = formatBilling(plan.billing_period, plan.billing_interval);
 
                 priceDiv.appendChild(priceAmount);
@@ -1457,8 +1457,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (feats.length > 0) {
                     feats.forEach(function (f) {
                         var li = document.createElement('li');
-                        li.className = 'flex items-center gap-2 text-xs text-gray-700 dark:text-gray-200';
-                        li.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="truncate">' + escapeHtml(f) + '</span>';
+                        li.className = 'flex items-start gap-2 text-xs text-gray-700 dark:text-gray-200';
+                        li.innerHTML = '<svg class="w-3.5 h-3.5 mt-0.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="break-words">' + escapeHtml(f) + '</span>';
                         featuresList.appendChild(li);
                     });
                 } else {

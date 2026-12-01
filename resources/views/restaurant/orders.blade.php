@@ -31,15 +31,15 @@
             </div>
 
             <!-- Filtre Mode -->
-            <div class="flex items-center gap-1.5 w-full sm:w-auto">
-                <span class="text-xs text-gray-500 font-medium">Mode :</span>
-                <button type="button" class="filter-mode-btn px-3 py-1 rounded-brand text-xs font-bold bg-brand-orange text-white" data-mode="">
+            <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                <span class="text-xs text-gray-500 font-medium shrink-0">Mode :</span>
+                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-bold bg-brand-orange text-white" data-mode="">
                     Toutes
                 </button>
-                <button type="button" class="filter-mode-btn px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="dine_in">
+                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="dine_in">
                     Sur place
                 </button>
-                <button type="button" class="filter-mode-btn px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="takeaway">
+                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="takeaway">
                     À emporter
                 </button>
             </div>
@@ -78,15 +78,15 @@
             <table class="w-full text-left text-xs" id="orders-table">
                 <thead class="bg-gray-50 dark:bg-brand-dark text-gray-500 uppercase font-semibold border-b border-gray-200 dark:border-brand-dark-border">
                     <tr>
-                        <th class="p-3.5">N° Commande</th>
-                        <th class="p-3.5">Heure</th>
-                        <th class="p-3.5">Mode &amp; Table</th>
-                        <th class="p-3.5">Client</th>
-                        <th class="p-3.5">Articles</th>
-                        <th class="p-3.5 text-right">Montant</th>
-                        <th class="p-3.5 text-center">Préparation</th>
-                        <th class="p-3.5 text-center">Paiement</th>
-                        <th class="p-3.5 text-right">Actions</th>
+                        <th class="p-3.5 whitespace-nowrap">N° Commande</th>
+                        <th class="p-3.5 whitespace-nowrap">Heure</th>
+                        <th class="p-3.5 whitespace-nowrap">Mode &amp; Table</th>
+                        <th class="p-3.5 whitespace-nowrap">Client</th>
+                        <th class="p-3.5 whitespace-nowrap">Articles</th>
+                        <th class="p-3.5 text-right whitespace-nowrap">Montant</th>
+                        <th class="p-3.5 text-center whitespace-nowrap">Préparation</th>
+                        <th class="p-3.5 text-center whitespace-nowrap">Paiement</th>
+                        <th class="p-3.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-brand-dark-border" id="orders-table-body">
@@ -135,9 +135,9 @@
 
                             <!-- Client -->
                             <td class="p-3.5">
-                                <div class="font-semibold text-brand-text dark:text-white">{{ $order->customer_name ?: 'Client sans nom' }}</div>
+                                <div class="font-semibold text-brand-text dark:text-white whitespace-nowrap">{{ $order->customer_name ?: 'Client sans nom' }}</div>
                                 @if($order->customer_phone)
-                                    <div class="text-[12px] text-gray-400 font-mono">{{ $order->customer_phone }}</div>
+                                    <div class="text-[12px] text-gray-400 font-mono whitespace-nowrap">{{ $order->customer_phone }}</div>
                                 @endif
                             </td>
 
@@ -173,7 +173,7 @@
                                         'cancelled' => 'Annulée',
                                     ];
                                 @endphp
-                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[12px] font-bold border {{ $statusBadges[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
+                                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[12px] font-bold border {{ $statusBadges[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
                                     {{ $statusTexts[$order->preparation_status] ?? $order->preparation_status }}
                                 </span>
                             </td>
@@ -181,15 +181,15 @@
                             <!-- Statut Paiement -->
                             <td class="p-3.5 text-center">
                                 @if($order->payment_status === 'paid')
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                                         Payée
                                     </span>
                                 @elseif($order->payment_status === 'partially_paid')
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                    <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                                         Partiel
                                     </span>
                                 @else
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[12px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                                    <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full text-[12px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
                                         Non payée
                                     </span>
                                 @endif
