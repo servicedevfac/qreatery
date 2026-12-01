@@ -11,6 +11,7 @@ use App\Http\Requests\UpdateRestaurantMemberRequest;
 use App\Http\Resources\RestaurantMembershipResource;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
+use App\RestaurantRole;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
@@ -75,7 +76,12 @@ class RestaurantMemberController extends Controller
     ): RestaurantMembershipResource {
         $this->ensureBelongsToRestaurant($restaurant, $membership);
         $before = $membership->only(['role', 'permissions', 'is_active']);
-        $membership->update($request->validated());
+        $attributes = $request->validated();
+        // Un changement de rôle sans droits précisés applique les droits du nouveau rôle.
+        if (isset($attributes['role']) && ! $request->has('permissions')) {
+            $attributes['permissions'] = RestaurantRole::from($attributes['role'])->defaultPermissions();
+        }
+        $membership->update($attributes);
         $recordAuditLog->handle($request->user(), 'membership.updated', $membership, $restaurant, [
             'before' => $before,
             'after' => $membership->fresh()->only(['role', 'permissions', 'is_active']),

@@ -168,8 +168,8 @@
 
             <div class="divide-y divide-gray-100 dark:divide-brand-dark-border">
                 @foreach($categories as $index => $cat)
-                    <div class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 transition-colors" data-category-row="{{ $cat->id }}">
-                        <div class="flex items-center gap-3">
+                    <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 transition-colors" data-category-row="{{ $cat->id }}">
+                        <div class="flex items-center gap-3 min-w-0">
                             <span class="w-8 h-8 rounded-brand bg-brand-light dark:bg-brand-orange/15 text-brand-orange font-bold text-xs flex items-center justify-center">
                                 {{ $loop->iteration }}
                             </span>
@@ -178,7 +178,7 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-4 pl-11 sm:pl-0">
                             @php $isBar = ($cat->preparation_station?->value ?? 'kitchen') === 'bar'; @endphp
                             <span class="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap {{ $isBar ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300' : 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300' }}">
                                 {{ $isBar ? 'Bar' : 'Cuisine' }}
@@ -191,7 +191,20 @@
                             </span>
                             <button
                                 type="button"
-                                class="btn-delete-category p-1 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                                class="btn-edit-category inline-flex items-center justify-center p-1 text-gray-400 hover:text-brand-orange rounded hover:bg-brand-light dark:hover:bg-brand-orange/15 transition-colors sm:ml-0 ml-auto"
+                                data-id="{{ $cat->id }}"
+                                data-name="{{ $cat->name }}"
+                                data-description="{{ $cat->description }}"
+                                data-station="{{ $isBar ? 'bar' : 'kitchen' }}"
+                                data-active="{{ $cat->is_active ? '1' : '0' }}"
+                                title="Modifier la catégorie"
+                                aria-label="Modifier la catégorie {{ $cat->name }}"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                            <button
+                                type="button"
+                                class="btn-delete-category inline-flex items-center justify-center p-1 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                                 data-id="{{ $cat->id }}"
                                 data-name="{{ $cat->name }}"
                                 title="Supprimer la catégorie"

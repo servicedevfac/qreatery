@@ -7,6 +7,7 @@
     $openingHours = $settingsData['openingHours'];
     $subscription = $settingsData['subscription'];
     
+    // Jours stockés de 0 (dimanche) à 6 (samedi), affichés du lundi au dimanche.
     $days = [
         1 => 'Lundi',
         2 => 'Mardi',
@@ -14,8 +15,18 @@
         4 => 'Jeudi',
         5 => 'Vendredi',
         6 => 'Samedi',
-        7 => 'Dimanche',
+        0 => 'Dimanche',
     ];
+    $hoursForEditor = collect($days)->keys()->map(function ($day) use ($openingHours) {
+        $hour = $openingHours->firstWhere('day_of_week', $day);
+
+        return [
+            'day_of_week' => $day,
+            'is_closed' => (bool) ($hour?->is_closed ?? false),
+            'opens_at' => $hour?->opens_at ? substr($hour->opens_at, 0, 5) : '',
+            'closes_at' => $hour?->closes_at ? substr($hour->closes_at, 0, 5) : '',
+        ];
+    })->values();
 @endphp
 
 <div class="space-y-6">
@@ -84,7 +95,18 @@
                         @if($roleVal !== 'owner')
                             <button
                                 type="button"
-                                class="btn-delete-member p-1 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                                class="btn-edit-member inline-flex items-center justify-center p-1 text-gray-400 hover:text-brand-orange rounded hover:bg-brand-light dark:hover:bg-brand-orange/15 transition-colors"
+                                data-id="{{ $membership->id }}"
+                                data-name="{{ $memberName }}"
+                                data-role="{{ $roleVal === 'staff' ? 'waiter' : $roleVal }}"
+                                title="Modifier le rôle"
+                                aria-label="Modifier le rôle de {{ $memberName }}"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                            <button
+                                type="button"
+                                class="btn-delete-member inline-flex items-center justify-center p-1 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                                 data-id="{{ $membership->id }}"
                                 data-name="{{ $membership->user?->name }}"
                                 title="Révoquer l'accès"
@@ -106,17 +128,28 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Horaires d'Ouverture Hebdomadaires -->
         <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-5">
-            <h4 class="text-sm font-bold text-brand-text dark:text-white pb-3 border-b border-gray-100 dark:border-brand-dark-border">
-                Horaires de Service Hebdomadaires
-            </h4>
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-gray-100 dark:border-brand-dark-border">
+                <h4 class="text-sm font-bold text-brand-text dark:text-white">
+                    Horaires de Service Hebdomadaires
+                </h4>
+                <button
+                    type="button"
+                    id="btn-open-edit-hours"
+                    class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-brand-orange bg-brand-light dark:bg-brand-orange/15 hover:bg-brand-orange hover:text-white rounded-brand transition-colors"
+                    data-hours="{{ $hoursForEditor->toJson() }}"
+                >
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Modifier</span>
+                </button>
+            </div>
 
             <div class="divide-y divide-gray-100 dark:divide-brand-dark-border mt-3 text-xs">
-                @for($d = 1; $d <= 7; $d++)
+                @foreach($days as $d => $dayLabel)
                     @php
                         $dayHour = $openingHours->firstWhere('day_of_week', $d);
                     @endphp
-                    <div class="py-2.5 flex items-center justify-between">
-                        <span class="font-bold text-brand-text dark:text-white w-28">{{ $days[$d] }}</span>
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <span class="font-bold text-brand-text dark:text-white w-28">{{ $dayLabel }}</span>
                         @if($dayHour && !$dayHour->is_closed)
                             <span class="font-mono text-gray-600 dark:text-gray-300">
                                 {{ substr($dayHour->opens_at, 0, 5) }} — {{ substr($dayHour->closes_at, 0, 5) }}
@@ -130,15 +163,13 @@
                                 Fermé
                             </span>
                         @else
-                            <span class="font-mono text-gray-600 dark:text-gray-300">
-                                11:30 — 23:00
-                            </span>
-                            <span class="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
-                                Ouvert
+                            <span class="font-mono text-gray-400">—</span>
+                            <span class="px-2 py-0.5 rounded text-[12px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 whitespace-nowrap">
+                                À renseigner
                             </span>
                         @endif
                     </div>
-                @endfor
+                @endforeach
             </div>
         </div>
 
