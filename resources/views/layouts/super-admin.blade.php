@@ -13,7 +13,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#F97316">
 
-    <title>{{ $title ? $title . ' — Super-Admin Qreatery' : 'Super-Administration SaaS — ' . config('app.name', 'Qreatery') }}</title>
+    <title>{{ $title ? $title . ' — Administration Qreatery' : 'Administration — ' . config('app.name', 'Qreatery') }}</title>
 
     @fonts
 
@@ -51,7 +51,7 @@
 
                 <div class="min-w-0 flex items-center gap-2.5">
                     <h1 class="text-base sm:text-lg font-bold text-brand-text dark:text-white truncate">
-                        {{ $headerTitle ?? $title ?? 'Super-Administration SaaS' }}
+                        {{ $headerTitle ?? $title ?? 'Administration' }}
                     </h1>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
                         Plateforme
@@ -68,7 +68,7 @@
                 <!-- Indicateur statut backend -->
                 <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-brand bg-gray-100 dark:bg-brand-dark text-xs text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">
                     <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                    <span class="font-medium">SaaS Opérationnel</span>
+                    <span class="font-medium">Plateforme en ligne</span>
                 </div>
             </div>
         </header>

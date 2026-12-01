@@ -11,6 +11,70 @@ function currencyLabel(currency) {
     return code === 'XOF' ? 'FCFA' : code;
 }
 
+/**
+ * Libellés en français des statuts et moyens de paiement renvoyés par le serveur.
+ */
+var SUBSCRIPTION_STATUS_LABELS = {
+    trialing: 'Période d\'essai',
+    active: 'Actif',
+    grace_period: 'Période de grâce',
+    suspended: 'Suspendu',
+    expired: 'Expiré',
+    cancelled: 'Résilié'
+};
+
+var PAYMENT_STATUS_LABELS = {
+    pending: 'En attente',
+    succeeded: 'Validé',
+    failed: 'Échoué',
+    refunded: 'Remboursé'
+};
+
+var PAYMENT_METHOD_LABELS = {
+    cash: 'Espèces',
+    bank_transfer: 'Virement bancaire',
+    mobile_money: 'Mobile Money',
+    card: 'Carte bancaire',
+    other: 'Autre moyen'
+};
+
+/**
+ * Échappe le texte avant de l'insérer dans du HTML (partagé par toutes les sections).
+ */
+function escapeHtml(str) {
+    if (str === null || str === undefined || str === '') return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function frenchLabel(map, value, fallback) {
+    if (!value) return fallback || '—';
+    return map[value] || fallback || value;
+}
+
+/**
+ * Message lisible pour une réponse serveur en échec, sans code technique.
+ */
+function friendlyServerError(status, action) {
+    if (status === 401 || status === 419) {
+        return 'Votre session a expiré. Rechargez la page et reconnectez-vous.';
+    }
+    if (status === 403) {
+        return 'Votre compte n\'a pas les droits nécessaires pour ' + action + '.';
+    }
+    if (status === 404) {
+        return 'Élément introuvable : il a peut-être été supprimé. Actualisez la page.';
+    }
+    if (status === 429) {
+        return 'Trop de tentatives en peu de temps. Patientez quelques secondes puis réessayez.';
+    }
+    return 'Un problème est survenu pour ' + action + '. Réessayez dans un instant.';
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     // -------------------------------------------------------------------------
     // 1. Navigation & Tiroir Mobile (Lot 6.1)
@@ -183,13 +247,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 if (response.status === 403) {
-                    setDashboardState('error', 'Accès refusé (403) : Ce compte ne dispose pas des privilèges de Super-Administrateur plateforme.');
+                    setDashboardState('error', friendlyServerError(403, 'consulter le tableau de bord'));
                     isFetching = false;
                     return;
                 }
 
                 if (!response.ok) {
-                    setDashboardState('error', 'Erreur serveur (' + response.status + ') lors du chargement des indicateurs.');
+                    setDashboardState('error', friendlyServerError(response.status, 'charger les indicateurs'));
                     isFetching = false;
                     return;
                 }
@@ -386,19 +450,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 if (response.status === 401) {
-                    setDirectoryState('error', 'Session expirée ou non authentifiée. Veuillez vous connecter en tant que Super-Administrateur.');
+                    setDirectoryState('error', friendlyServerError(401));
                     state.isLoading = false;
                     return;
                 }
 
                 if (response.status === 403) {
-                    setDirectoryState('error', 'Accès refusé (403) : Ce compte ne dispose pas des privilèges de Super-Administrateur.');
+                    setDirectoryState('error', friendlyServerError(403, 'voir les restaurants'));
                     state.isLoading = false;
                     return;
                 }
 
                 if (!response.ok) {
-                    setDirectoryState('error', 'Erreur serveur (' + response.status + ') lors du chargement des restaurants.');
+                    setDirectoryState('error', friendlyServerError(response.status, 'charger les restaurants'));
                     state.isLoading = false;
                     return;
                 }
@@ -504,7 +568,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '</td>' +
             '<td class="py-3 px-4">' +
                 '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">' + currencyLabel(r.currency) + '</span>' +
-                '<p class="text-[11px] text-gray-400 mt-0.5 truncate">' + (r.timezone || 'Africa/Abidjan') + '</p>' +
+                '<p class="text-[11px] text-gray-400 mt-0.5 truncate">' + (r.timezone ? (r.timezone.split('/')[1] || r.timezone).replace(/_/g, ' ') : 'Abidjan') + '</p>' +
             '</td>' +
             '<td class="py-3 px-4 text-center">' +
                 getStatusBadgeHtml(r.status) +
@@ -537,7 +601,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '</div>' +
             '<div class="grid grid-cols-2 gap-2 text-xs text-gray-600 dark:text-gray-300 pt-2 border-t border-gray-100 dark:border-brand-dark-border">' +
                 '<div><span class="text-gray-400 block text-[10px] uppercase">Contact</span>' + (r.phone ? escapeHtml(r.phone) : (r.email ? escapeHtml(r.email) : '—')) + '</div>' +
-                '<div><span class="text-gray-400 block text-[10px] uppercase">Devise / Fuseau</span>' + currencyLabel(r.currency) + ' (' + (r.timezone ? r.timezone.split('/')[1] || r.timezone : 'UTC') + ')</div>' +
+                '<div><span class="text-gray-400 block text-[10px] uppercase">Devise</span>' + currencyLabel(r.currency) + '</div>' +
             '</div>' +
             '<div class="pt-2">' +
                 '<button type="button" class="btn-toggle-status w-full touch-target px-3 py-2 rounded-brand text-xs font-semibold text-center transition-colors focus-ring ' + actionBtnClass + '" data-id="' + r.id + '" data-name="' + escapeHtml(r.name) + '" data-slug="' + escapeHtml(r.slug) + '" data-status="' + r.status + '" data-target="' + targetStatus + '">' +
@@ -698,13 +762,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     });
 
                     if (response.status === 401) {
-                        alert('Session expirée. Veuillez vous reconnecter en tant que Super-Administrateur.');
+                        alert(friendlyServerError(401));
                         closeStatusModal();
                         return;
                     }
 
                     if (response.status === 403) {
-                        alert('Accès refusé (403) : Privilèges Super-Administrateur requis.');
+                        alert(friendlyServerError(403, 'effectuer cette action'));
                         closeStatusModal();
                         return;
                     }
@@ -720,7 +784,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (!response.ok) {
-                        alert('Erreur serveur lors de la mise à jour (' + response.status + ').');
+                        alert(friendlyServerError(response.status, 'mettre à jour le statut'));
                         return;
                     }
 
@@ -961,13 +1025,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     });
 
                     if (response.status === 401) {
-                        alert('Session expirée. Veuillez vous reconnecter en tant que Super-Administrateur.');
+                        alert(friendlyServerError(401));
                         closeCreateModal();
                         return;
                     }
 
                     if (response.status === 403) {
-                        alert('Accès refusé (403) : Privilèges Super-Administrateur requis.');
+                        alert(friendlyServerError(403, 'effectuer cette action'));
                         closeCreateModal();
                         return;
                     }
@@ -993,7 +1057,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     if (!response.ok) {
                         if (createGeneralError) {
-                            createGeneralError.textContent = 'Erreur serveur lors de la création (' + response.status + ').';
+                            createGeneralError.textContent = friendlyServerError(response.status, 'créer le restaurant');
                             createGeneralError.classList.remove('hidden');
                         }
                         return;
@@ -1253,19 +1317,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (requestId !== state.currentRequestId) return;
 
                 if (response.status === 401) {
-                    setPlansState('error', 'Session expirée ou non authentifiée. Veuillez vous connecter en tant que Super-Administrateur.');
+                    setPlansState('error', friendlyServerError(401));
                     state.isLoading = false;
                     return;
                 }
 
                 if (response.status === 403) {
-                    setPlansState('error', 'Accès refusé (403) : Ce compte ne dispose pas des privilèges de Super-Administrateur.');
+                    setPlansState('error', friendlyServerError(403, 'voir les formules'));
                     state.isLoading = false;
                     return;
                 }
 
                 if (!response.ok) {
-                    setPlansState('error', 'Erreur serveur (' + response.status + ') lors de la récupération des plans.');
+                    setPlansState('error', friendlyServerError(response.status, 'charger les formules'));
                     state.isLoading = false;
                     return;
                 }
@@ -1284,7 +1348,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (state.search || state.active !== '') {
                             emptySubtitle.textContent = 'Aucun plan ne correspond aux filtres appliqués.';
                         } else {
-                            emptySubtitle.textContent = 'Aucun plan SaaS n’est actuellement configuré sur la plateforme.';
+                            emptySubtitle.textContent = 'Aucune formule n’est encore configurée.';
                         }
                     }
                     state.isLoading = false;
@@ -1327,12 +1391,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 nameEl.className = 'text-lg font-black text-brand-text dark:text-white truncate';
                 nameEl.textContent = plan.name;
 
-                var slugEl = document.createElement('span');
-                slugEl.className = 'inline-block mt-0.5 text-[11px] font-mono text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-brand-dark px-2 py-0.5 rounded';
-                slugEl.textContent = plan.slug;
-
                 titleDiv.appendChild(nameEl);
-                titleDiv.appendChild(slugEl);
 
                 var badgeDiv = document.createElement('div');
                 badgeDiv.className = 'shrink-0';
@@ -1482,7 +1541,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (planForm) planForm.reset();
             if (planIdInput) planIdInput.value = '';
             if (planModeInput) planModeInput.value = 'create';
-            if (planModalTitle) planModalTitle.textContent = 'Nouveau Plan SaaS';
+            if (planModalTitle) planModalTitle.textContent = 'Nouvelle formule';
             if (planSubmitText) planSubmitText.textContent = 'Enregistrer le plan';
             if (planIsActiveInput) planIsActiveInput.checked = true;
             if (planBillingPeriodInput) planBillingPeriodInput.value = 'month';
@@ -1697,7 +1756,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (!response.ok) {
-                        var errText = 'Erreur (' + response.status + ') lors de l’enregistrement du plan.';
+                        var errText = friendlyServerError(response.status, 'enregistrer la formule');
                         if (planFormGeneralError) {
                             planFormGeneralError.textContent = errText;
                             planFormGeneralError.classList.remove('hidden');
@@ -1709,7 +1768,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     closePlanModal();
                     showToast(
                         'Opération réussie',
-                        mode === 'create' ? 'Le nouveau plan SaaS a été créé avec succès.' : 'Le plan a été mis à jour avec succès.',
+                        mode === 'create' ? 'La nouvelle formule a été créée.' : 'La formule a été mise à jour.',
                         'success'
                     );
                     fetchPlans();
@@ -1740,11 +1799,11 @@ document.addEventListener('DOMContentLoaded', function () {
             var willBeActive = !plan.is_active;
 
             if (toggleModalPlanName) {
-                toggleModalPlanName.textContent = plan.name + ' (' + plan.slug + ')';
+                toggleModalPlanName.textContent = plan.name;
             }
 
             if (willBeActive) {
-                if (toggleModalTitle) toggleModalTitle.textContent = 'Réactiver le plan SaaS';
+                if (toggleModalTitle) toggleModalTitle.textContent = 'Réactiver la formule';
                 if (toggleModalExplanation) {
                     toggleModalExplanation.textContent = 'En réactivant ce plan, il redeviendra immédiatement accessible et souscriptible par les nouveaux restaurants lors de leur abonnement.';
                 }
@@ -1757,7 +1816,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 if (toggleSubmitText) toggleSubmitText.textContent = 'Confirmer la réactivation';
             } else {
-                if (toggleModalTitle) toggleModalTitle.textContent = 'Désactiver le plan SaaS';
+                if (toggleModalTitle) toggleModalTitle.textContent = 'Désactiver la formule';
                 if (toggleModalExplanation) {
                     toggleModalExplanation.textContent = 'En désactivant ce plan, aucun nouveau restaurant ne pourra y souscrire. Les abonnements actuellement en cours sur ce plan restent inchangés et continueront de fonctionner conformément aux engagements.';
                 }
@@ -1822,7 +1881,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     if (!response.ok) {
                         var errJson = await response.json().catch(function () { return null; });
-                        var errMsg = (errJson && errJson.message) ? errJson.message : 'Échec de la mise à jour du statut (' + response.status + ').';
+                        var errMsg = (errJson && errJson.message) ? errJson.message : friendlyServerError(response.status, 'modifier la formule');
                         if (toggleModalError) {
                             toggleModalError.textContent = errMsg;
                             toggleModalError.classList.remove('hidden');
@@ -1995,6 +2054,15 @@ document.addEventListener('DOMContentLoaded', function () {
         var paymentModalRef = document.getElementById('sub-payment-modal-reference');
         var paymentModalStatus = document.getElementById('sub-payment-modal-status');
         var paymentModalError = document.getElementById('sub-payment-modal-error');
+        var paymentFailureWrapper = document.getElementById('sub-payment-modal-failure-wrapper');
+        var paymentFailureReason = document.getElementById('sub-payment-modal-failure-reason');
+
+        function togglePaymentFailureField() {
+            if (!paymentFailureWrapper || !paymentModalStatus) return;
+            paymentFailureWrapper.classList.toggle('hidden', paymentModalStatus.value !== 'failed');
+        }
+
+        if (paymentModalStatus) paymentModalStatus.addEventListener('change', togglePaymentFailureField);
         var btnSubmitPaymentModal = document.getElementById('btn-submit-sub-payment-modal');
         var paymentSubmitSpinner = document.getElementById('sub-payment-submit-spinner');
 
@@ -2087,7 +2155,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (requestId !== state.currentRequestId) return;
 
                 if (!response.ok) {
-                    setSubscriptionsState('error', 'Impossible de récupérer la liste des abonnements (' + response.status + ').');
+                    setSubscriptionsState('error', friendlyServerError(response.status, 'charger les abonnements'));
                     state.isLoading = false;
                     return;
                 }
@@ -2159,7 +2227,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 case 'cancelled':
                     return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>Résilié</span>';
                 default:
-                    return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>' + (status || 'Inconnu') + '</span>';
+                    return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>' + frenchLabel(SUBSCRIPTION_STATUS_LABELS, status, 'Inconnu') + '</span>';
             }
         }
 
@@ -2343,7 +2411,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 var notes = document.getElementById('create-sub-notes').value;
 
                 if (!restoId || !planId) {
-                    alert('Veuillez sélectionner un établissement et une formule SaaS.');
+                    alert('Veuillez sélectionner un établissement et une formule.');
                     return;
                 }
 
@@ -2381,7 +2449,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (!response.ok) {
-                        alert('Erreur lors de la création de l\'abonnement (' + response.status + ').');
+                        alert(friendlyServerError(response.status, 'créer l\'abonnement'));
                         return;
                     }
 
@@ -2409,7 +2477,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!statusModal) return;
             statusModalId.value = sub.id;
             statusModalResto.textContent = (sub.restaurant ? sub.restaurant.name : 'Restaurant');
-            statusModalPlan.textContent = 'Formule : ' + (sub.plan ? sub.plan.name : 'N/A') + ' (Statut actuel : ' + sub.status + ')';
+            statusModalPlan.textContent = 'Formule : ' + (sub.plan ? sub.plan.name : '—') + ' (statut actuel : ' + frenchLabel(SUBSCRIPTION_STATUS_LABELS, sub.status) + ')';
             statusModalTarget.value = sub.status;
             statusModalReason.value = '';
             if (statusModalError) statusModalError.classList.add('hidden');
@@ -2468,7 +2536,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (!response.ok) {
-                        alert('Erreur lors de la mise à jour (' + response.status + ').');
+                        alert(friendlyServerError(response.status, 'mettre à jour l\'abonnement'));
                         return;
                     }
 
@@ -2501,6 +2569,9 @@ document.addEventListener('DOMContentLoaded', function () {
             paymentModalCurrency.value = (plan.currency || 'XOF').toUpperCase();
             paymentModalRef.value = 'REG-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 89999 + 10000);
             if (paymentModalError) paymentModalError.classList.add('hidden');
+            if (paymentModalStatus) paymentModalStatus.value = 'succeeded';
+            if (paymentFailureReason) paymentFailureReason.value = '';
+            togglePaymentFailureField();
 
             paymentModal.classList.remove('hidden');
             document.body.classList.add('overflow-hidden');
@@ -2541,8 +2612,21 @@ document.addEventListener('DOMContentLoaded', function () {
                     transaction_reference: ref || null,
                     idempotency_key: 'PAY-SUB-' + subId + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                     status: status,
-                    paid_at: new Date().toISOString()
+                    paid_at: status === 'succeeded' ? new Date().toISOString() : null
                 };
+
+                if (status === 'failed') {
+                    var failureReason = paymentFailureReason ? paymentFailureReason.value.trim() : '';
+                    if (!failureReason) {
+                        if (paymentModalError) {
+                            paymentModalError.textContent = 'Indiquez pourquoi le règlement a échoué.';
+                            paymentModalError.classList.remove('hidden');
+                        }
+                        if (paymentFailureReason) paymentFailureReason.focus();
+                        return;
+                    }
+                    payload.failure_reason = failureReason;
+                }
 
                 if (btnSubmitPaymentModal) btnSubmitPaymentModal.disabled = true;
                 if (paymentSubmitSpinner) paymentSubmitSpinner.classList.remove('hidden');
@@ -2566,7 +2650,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (!response.ok) {
-                        alert('Erreur serveur lors de l\'enregistrement du règlement (' + response.status + ').');
+                        alert(friendlyServerError(response.status, 'enregistrer le règlement'));
                         return;
                     }
 
@@ -2597,7 +2681,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (detailsSubtitle) detailsSubtitle.textContent = (resto.name || 'Restaurant') + ' — ' + (plan.name || 'Formule');
             if (detailsStatus) detailsStatus.innerHTML = getStatusBadge(sub.status);
-            if (detailsPlan) detailsPlan.textContent = (plan.name || 'N/A') + ' (' + (plan.price_minor ? (plan.price_minor / 100).toLocaleString('fr-FR') : '0') + ' ' + currencyLabel(plan.currency) + ')';
+            if (detailsPlan) detailsPlan.textContent = (plan.name || '—') + ' (' + (plan.price_minor ? (plan.price_minor / 100).toLocaleString('fr-FR') : '0') + ' ' + currencyLabel(plan.currency) + ')';
             if (detailsStarts) detailsStarts.textContent = formatDate(sub.starts_at);
             if (detailsEnds) detailsEnds.textContent = formatDate(sub.ends_at);
 
@@ -2640,10 +2724,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         var amount = (p.amount_minor / 100).toLocaleString('fr-FR') + ' ' + currencyLabel(p.currency);
                         div.innerHTML = '<div>' +
                             '<span class="font-bold text-brand-text dark:text-white">' + amount + '</span>' +
-                            '<span class="text-[11px] text-gray-400 block">' + (p.method || 'Moyen') + ' — Ref: ' + (p.transaction_reference || 'N/A') + '</span>' +
+                            '<span class="text-[11px] text-gray-400 block">' + frenchLabel(PAYMENT_METHOD_LABELS, p.method, 'Moyen non précisé') + (p.transaction_reference ? ' — Réf. ' + escapeHtml(p.transaction_reference) : '') + '</span>' +
                         '</div>' +
                         '<div class="text-right">' +
-                            '<span class="px-2 py-0.5 rounded text-[10px] font-bold ' + (p.status === 'succeeded' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-gray-100 text-gray-700') + '">' + p.status + '</span>' +
+                            '<span class="px-2 py-0.5 rounded text-[10px] font-bold ' + (p.status === 'succeeded' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-gray-100 text-gray-700') + '">' + frenchLabel(PAYMENT_STATUS_LABELS, p.status) + '</span>' +
                             '<span class="text-[10px] text-gray-400 block mt-0.5">' + formatDate(p.created_at) + '</span>' +
                         '</div>';
                         detailsPaymentsList.appendChild(div);
@@ -2661,7 +2745,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         div.className = 'p-2.5 rounded-brand bg-gray-50 dark:bg-brand-dark/50 border border-gray-100 dark:border-brand-dark-border text-xs space-y-1';
                         var actorName = h.actor ? h.actor.name : 'Système';
                         div.innerHTML = '<div class="flex items-center justify-between">' +
-                            '<span class="font-bold text-brand-text dark:text-white">' + (h.from_status || 'Création') + ' &rarr; <span class="text-brand-orange">' + h.to_status + '</span></span>' +
+                            '<span class="font-bold text-brand-text dark:text-white">' + (h.from_status ? frenchLabel(SUBSCRIPTION_STATUS_LABELS, h.from_status) : 'Création') + ' &rarr; <span class="text-brand-orange">' + frenchLabel(SUBSCRIPTION_STATUS_LABELS, h.to_status) + '</span></span>' +
                             '<span class="text-[10px] text-gray-400">' + formatDate(h.created_at) + ' par ' + escapeHtml(actorName) + '</span>' +
                         '</div>' +
                         (h.reason ? '<p class="text-[11px] text-gray-500 italic">« ' + escapeHtml(h.reason) + ' »</p>' : '');

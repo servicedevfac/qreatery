@@ -1,6 +1,6 @@
 <x-layouts.super-admin
-    title="Tableau de bord SaaS"
-    headerTitle="Tableau de bord SaaS"
+    title="Tableau de bord"
+    headerTitle="Tableau de bord"
     active="dashboard"
     :adminUser="$adminUser ?? auth()->user()"
 >
@@ -28,7 +28,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-brand-dark-border pb-4">
             <div>
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
-                    Supervision Plateforme SaaS
+                    Vue d'ensemble de la plateforme
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                     Indicateurs opérationnels, suivi des établissements abonnés et flux financiers directs.
@@ -37,7 +37,7 @@
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 dark:bg-brand-orange/10 text-brand-orange border border-orange-200 dark:border-brand-orange/20">
                     <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-                    Temps réel API
+                    Données à jour
                 </span>
             </div>
         </div>
@@ -75,7 +75,7 @@
                     Impossible de charger les indicateurs
                 </h3>
                 <p id="dashboard-error-message" class="text-xs text-rose-700 dark:text-rose-300 max-w-md mx-auto">
-                    Une erreur est survenue lors de la récupération des données de l'API Super-Admin.
+                    Les indicateurs n'ont pas pu être chargés. Réessayez dans un instant.
                 </p>
             </div>
             <div>
@@ -99,7 +99,7 @@
                 Aucun indicateur disponible
             </h3>
             <p class="text-xs text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
-                L'API Super-Admin a retourné un jeu de données vide. Vérifiez l'état de la plateforme.
+                Aucune donnée à afficher pour le moment.
             </p>
         </div>
 
@@ -124,7 +124,7 @@
                     </div>
                 </div>
                 <a
-                    href="{{ Route::has('admin.subscriptions') ? route('admin.subscriptions') : url('/admin?section=subscriptions') }}"
+                    href="{{ url('/?view=admin&section=subscriptions') }}"
                     class="text-xs font-semibold px-3 py-1.5 rounded-brand border transition-colors touch-target self-start sm:self-center"
                     id="banner-expiring-link"
                 >
@@ -137,10 +137,10 @@
                 <div class="flex items-center justify-between">
                     <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wider flex items-center gap-2">
                         <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                        Établissements (Tenants)
+                        Établissements
                     </h3>
                     <a
-                        href="{{ Route::has('admin.restaurants') ? route('admin.restaurants') : url('/admin?section=restaurants') }}"
+                        href="{{ url('/?view=admin&section=restaurants') }}"
                         class="text-xs font-medium text-brand-orange hover:text-brand-orange-dark transition-colors"
                     >
                         Gérer les restaurants &rarr;
@@ -187,7 +187,7 @@
 
             <!-- SECTION B & C : ABONNEMENTS ET FINANCES SAAS -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Souscriptions SaaS -->
+                <!-- Souscriptions -->
                 <div class="p-5 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-brand-dark-border pb-3">
                         <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wider flex items-center gap-2">
@@ -195,7 +195,7 @@
                             Santé des Abonnements
                         </h3>
                         <a
-                            href="{{ Route::has('admin.subscriptions') ? route('admin.subscriptions') : url('/admin?section=subscriptions') }}"
+                            href="{{ url('/?view=admin&section=subscriptions') }}"
                             class="text-xs text-brand-orange hover:underline font-medium"
                         >
                             Détails &rarr;
@@ -231,15 +231,15 @@
                     </div>
                 </div>
 
-                <!-- Finances SaaS : Revenus des Abonnements -->
+                <!-- Finances : Revenus des Abonnements -->
                 <div class="p-5 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs space-y-4">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-brand-dark-border pb-3">
                         <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wider flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            Revenus des Abonnements SaaS
+                            Revenus des abonnements
                         </h3>
                         <span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full">
-                            Forfaits SaaS
+                            Formules
                         </span>
                     </div>
 
@@ -281,15 +281,12 @@
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold text-gray-700 dark:text-gray-300">Volume d'affaires global (GMV)</span>
                         <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40">
-                            Indicateur indisponible — endpoint backend requis
+                            Bientôt disponible
                         </span>
                     </div>
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                        Le chiffre d'affaires cumulé des commandes des restaurants n'est pas consolidé dans l'API SaaS actuelle. Seuls les revenus directs des forfaits d'abonnement sont affichés ci-dessus.
+                        Le chiffre d'affaires cumulé des restaurants n'est pas encore affiché ici. Seuls les revenus des abonnements Qreatery apparaissent ci-dessus.
                     </p>
-                </div>
-                <div class="text-[11px] text-gray-400 shrink-0">
-                    Conforme REC-P6
                 </div>
             </div>
         </div>

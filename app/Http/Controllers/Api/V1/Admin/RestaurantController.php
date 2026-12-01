@@ -130,6 +130,7 @@ class RestaurantController extends Controller
         $recordAuditLog->handle($request->user(), 'restaurant.status_changed', $restaurant, $restaurant, [
             'from_status' => $fromStatus,
             'to_status' => $restaurant->refresh()->status->value,
+            'reason' => $request->validated('reason'),
         ]);
 
         return new RestaurantResource($restaurant);

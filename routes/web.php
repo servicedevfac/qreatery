@@ -59,10 +59,10 @@ Route::get('/reset-password/{token}', function (Request $request, string $token)
 Route::get('/', function (Request $request) {
     if ($request->query('view') === 'admin' || $request->has('admin')) {
         if (! Auth::check()) {
-            return redirect('/login')->withErrors(['email' => 'Veuillez vous connecter avec votre compte Super-Administrateur.']);
+            return redirect('/login')->withErrors(['email' => 'Connectez-vous avec votre compte administrateur pour accéder à cet espace.']);
         }
         if (! Auth::user()->is_platform_admin) {
-            return redirect('/login')->withErrors(['email' => 'Accès refusé : votre compte n\'est pas Super-Administrateur plateforme.']);
+            return redirect('/login')->withErrors(['email' => 'Ce compte n\'a pas accès à l\'administration de la plateforme.']);
         }
     }
 
@@ -142,7 +142,7 @@ Route::post('/login', function (Request $request) {
     $user->forceFill(['last_login_at' => now()])->save();
 
     if ($user->is_platform_admin) {
-        return redirect('/?view=admin')->with('success', "Bienvenue {$user->name} (Super-Administrateur)");
+        return redirect('/?view=admin')->with('success', "Bienvenue {$user->name}");
     }
 
     $membership = $user->restaurantMemberships()->where('is_active', true)->with('restaurant')->first();

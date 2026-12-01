@@ -56,7 +56,7 @@
             <!-- Actions droite : Rafraîchir manuellement et indicateur de mise à jour -->
             <div class="flex items-center gap-3">
                 <span id="kds-last-sync-time" class="text-[11px] text-gray-400 font-mono hidden sm:inline">
-                    Dernière synchro : --:--
+                    Mis à jour à --:--
                 </span>
                 <button
                     type="button"

@@ -58,7 +58,7 @@
                 <div class="pt-3 border-t border-gray-800/80 flex items-start gap-2.5 text-xs text-emerald-400">
                     <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                     <span class="text-gray-300">
-                        <strong class="text-white">Réponse Qreatery :</strong> Écran KDS cuisine synchronisé en temps réel avec minuterie et alertes de retards.
+                        <strong class="text-white">Réponse Qreatery :</strong> Écran cuisine mis à jour en direct en temps réel avec minuterie et alertes de retards.
                     </span>
                 </div>
             </div>

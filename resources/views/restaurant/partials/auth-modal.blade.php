@@ -58,7 +58,7 @@
                     <input
                         type="email"
                         id="owner-email"
-                        placeholder="owner@qreatery.test"
+                        placeholder="votre@email.com"
                         required
                         class="w-full text-xs p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange"
                     />

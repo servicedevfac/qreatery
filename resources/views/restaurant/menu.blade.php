@@ -175,7 +175,6 @@
                             </span>
                             <div>
                                 <h4 class="font-bold text-sm text-brand-text dark:text-white">{{ $cat->name }}</h4>
-                                <p class="text-xs text-gray-400 font-mono">{{ $cat->slug }}</p>
                             </div>
                         </div>
 
