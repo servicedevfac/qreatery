@@ -27,22 +27,7 @@ class UserResource extends JsonResource
                 }
                 $membership = $this->restaurantMemberships()->where('is_active', true)->with('restaurant')->first();
                 if ($membership) {
-                    $role = $membership->role?->value ?? (string) $membership->role;
-                    $slug = $membership->restaurant?->slug ?? 'restaurant-repos';
-                    $email = strtolower((string) $this->email);
-
-                    if ($role === 'cashier') {
-                        return "/?view=pos&restaurant={$slug}";
-                    }
-                    if ($role === 'staff') {
-                        if (str_contains($email, 'cook') || str_contains($email, 'kds') || str_contains($email, 'cuisine')) {
-                            return "/?view=kds&restaurant={$slug}";
-                        }
-
-                        return "/?view=restaurant&section=orders&restaurant={$slug}";
-                    }
-
-                    return "/?view=restaurant&restaurant={$slug}";
+                    return $membership->role->homeUrl($membership->restaurant?->slug ?? 'restaurant-repos');
                 }
 
                 return '/?restaurant=restaurant-repos';

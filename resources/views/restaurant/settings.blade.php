@@ -68,25 +68,13 @@
                                 'manager' => 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300',
                                 'cashier' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
                                 'waiter' => 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+                                'staff' => 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
                                 'kitchen' => 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300',
                             ];
-                            $roleLabels = [
-                                'owner' => 'Propriétaire',
-                                'admin' => 'Administrateur',
-                                'manager' => 'Gérant',
-                                'cashier' => 'Caissier',
-                                'waiter' => 'Serveur',
-                                'kitchen' => 'Cuisinier',
-                            ];
-                            $roleVal = $membership->role?->value ?? (string) $membership->role;
-                            // Le rôle « staff » couvre la cuisine et la salle : même règle que la redirection après connexion.
-                            if ($roleVal === 'staff') {
-                                $memberEmail = strtolower((string) $membership->user?->email);
-                                $roleVal = str_contains($memberEmail, 'cook') || str_contains($memberEmail, 'kds') || str_contains($memberEmail, 'cuisine') ? 'kitchen' : 'waiter';
-                            }
+                            $roleVal = $membership->role?->value ?? 'staff';
                         @endphp
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap {{ $roleBadges[$roleVal] ?? 'bg-gray-100 text-gray-700' }}">
-                            {{ $roleLabels[$roleVal] ?? ucfirst($roleVal) }}
+                            {{ $membership->role?->label() ?? 'Salle' }}
                         </span>
 
                         <span class="text-xs {{ ($membership->is_active ?? true) ? 'text-emerald-600' : 'text-gray-400' }} font-semibold">

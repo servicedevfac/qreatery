@@ -24,6 +24,8 @@ class ResetPasswordController extends Controller
                 $user->forceFill([
                     'password' => $password,
                     'remember_token' => Str::random(60),
+                    // Le lien reçu par e-mail prouve l'adresse : un membre invité devient vérifié.
+                    'email_verified_at' => $user->email_verified_at ?? now(),
                 ])->save();
 
                 $revokeUserAccess->handle($user);

@@ -26,15 +26,7 @@
             $userRoleLabel = 'Super-Admin';
         } else {
             $membership = $user->restaurantMemberships()->where('is_active', true)->first();
-            $roleValue = $membership?->role?->value ?? (string) ($membership?->role ?? 'owner');
-            $userRoleLabel = match($roleValue) {
-                'owner' => 'Propriétaire',
-                'manager' => 'Gérant',
-                'cashier' => 'Caissier',
-                'admin' => 'Administrateur',
-                'staff' => str_contains(strtolower((string) $user->email), 'cook') || str_contains(strtolower((string) $user->email), 'cuisine') ? 'Cuisinier' : 'Serveur',
-                default => ucfirst($roleValue),
-            };
+            $userRoleLabel = $membership?->role?->label() ?? \App\RestaurantRole::Owner->label();
         }
     }
 @endphp

@@ -97,7 +97,7 @@ class CentralLoginPortalTest extends TestCase
         RestaurantMembership::create([
             'user_id' => $cook->id,
             'restaurant_id' => $restaurant->id,
-            'role' => RestaurantRole::Staff,
+            'role' => RestaurantRole::Kitchen,
             'is_active' => true,
         ]);
 
@@ -120,7 +120,7 @@ class CentralLoginPortalTest extends TestCase
         RestaurantMembership::create([
             'user_id' => $waiter->id,
             'restaurant_id' => $restaurant->id,
-            'role' => RestaurantRole::Staff,
+            'role' => RestaurantRole::Waiter,
             'is_active' => true,
         ]);
 
@@ -143,7 +143,7 @@ class CentralLoginPortalTest extends TestCase
         RestaurantMembership::create([
             'user_id' => $cook->id,
             'restaurant_id' => $restaurant->id,
-            'role' => RestaurantRole::Staff,
+            'role' => RestaurantRole::Kitchen,
             'is_active' => true,
         ]);
 

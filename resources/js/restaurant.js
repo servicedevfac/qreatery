@@ -1125,11 +1125,6 @@ document.addEventListener('DOMContentLoaded', function () {
             var email = document.getElementById('member-email')?.value.trim();
             var role = document.getElementById('member-role')?.value;
             var payload = { name: name, email: email, role: role };
-            // Cuisine et salle partagent le rôle serveur « staff » : on transmet le rôle et ses droits.
-            if (role === 'kitchen' || role === 'waiter') {
-                payload.role = 'staff';
-                payload.permissions = ['restaurant.view', 'orders.view', 'orders.manage'];
-            }
 
             var submitBtn = document.getElementById('btn-submit-create-member');
             if (submitBtn) {
