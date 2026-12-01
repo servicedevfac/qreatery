@@ -146,11 +146,8 @@
                 </button>
             </div>
             <div class="flex items-center gap-1.5 pt-1 border-t border-gray-100 dark:border-brand-dark-border">
-                <a href="/login" class="flex items-center justify-center gap-1 flex-1 py-1 text-[13px] font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-orange hover:bg-gray-50 dark:hover:bg-brand-dark rounded transition-colors" title="Changer de rôle / Portail central">
-                    <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-                    <span>Portail Rôles</span>
-                </a>
-                <a href="/logout" class="flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-colors" title="Se déconnecter">
+                <a href="/logout" class="flex flex-1 items-center justify-center gap-1.5 py-1.5 px-2 text-[13px] font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-colors" title="Se déconnecter">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     <span>Déconnexion</span>
                 </a>
             </div>
