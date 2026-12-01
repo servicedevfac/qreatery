@@ -27,12 +27,12 @@
 
     <!-- 1. Équipe & Permissions du Personnel (RBAC) -->
     <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border flex items-center justify-between">
+        <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h4 class="text-sm font-bold text-brand-text dark:text-white">Équipe du Restaurant</h4>
                 <p class="text-xs text-gray-500">Comptes utilisateurs et rôles opérationnels affectés à cet établissement</p>
             </div>
-            <button type="button" id="btn-open-create-member" class="px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
+            <button type="button" id="btn-open-create-member" class="self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
                 <span>+</span>
                 <span>Ajouter un membre</span>
             </button>

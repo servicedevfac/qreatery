@@ -57,8 +57,9 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span class="max-w-[200px] truncate" title="{{ auth()->user()->email }}">{{ auth()->user()->name }}</span>
                 </span>
-                <button type="button" id="btn-owner-logout" class="px-2.5 py-1 text-xs font-bold text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 bg-gray-100 dark:bg-brand-dark rounded-brand transition-colors" title="Se déconnecter">
-                    Déconnexion
+                <button type="button" id="btn-owner-logout" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 bg-gray-100 dark:bg-brand-dark rounded-brand transition-colors" title="Se déconnecter" aria-label="Se déconnecter">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span class="hidden sm:inline">Déconnexion</span>
                 </button>
             </div>
         @else

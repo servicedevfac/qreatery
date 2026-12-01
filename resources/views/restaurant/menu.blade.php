@@ -155,12 +155,12 @@
     <!-- ========================================== -->
     <div id="tab-categories" class="menu-tab-content space-y-4 hidden">
         <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border flex items-center justify-between">
+            <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h3 class="text-sm font-bold text-brand-text dark:text-white">Organisation des Catégories de Menu</h3>
                     <p class="text-xs text-gray-500">Ordre d'affichage sur la carte et le menu QR Code</p>
                 </div>
-                <button type="button" id="btn-open-create-category" class="px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
+                <button type="button" id="btn-open-create-category" class="self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
                     <span>+</span>
                     <span>Nouvelle Catégorie</span>
                 </button>
@@ -171,7 +171,7 @@
                     <div class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 transition-colors" data-category-row="{{ $cat->id }}">
                         <div class="flex items-center gap-3">
                             <span class="w-8 h-8 rounded-brand bg-brand-light dark:bg-brand-orange/15 text-brand-orange font-bold text-xs flex items-center justify-center">
-                                {{ $cat->position ?? ($index + 1) }}
+                                {{ $loop->iteration }}
                             </span>
                             <div>
                                 <h4 class="font-bold text-sm text-brand-text dark:text-white">{{ $cat->name }}</h4>
@@ -179,7 +179,11 @@
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <span class="text-xs px-2.5 py-1 rounded-full font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">
+                            @php $isBar = ($cat->preparation_station?->value ?? 'kitchen') === 'bar'; @endphp
+                            <span class="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap {{ $isBar ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300' : 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300' }}">
+                                {{ $isBar ? 'Bar' : 'Cuisine' }}
+                            </span>
+                            <span class="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">
                                 {{ $cat->products_count }} plat(s)
                             </span>
                             <span class="text-xs font-semibold {{ $cat->is_active ? 'text-emerald-600' : 'text-gray-400' }}">
