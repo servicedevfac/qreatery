@@ -1761,4 +1761,260 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    /* ==========================================================
+     * 13. OPTIONS & SUPPLÉMENTS (groupes d'options des plats)
+     * ========================================================== */
+    // Le bouton de création en haut suit l'onglet actif.
+    var menuHeaderCreateBtns = document.querySelectorAll('.menu-header-create');
+    document.querySelectorAll('.menu-tab-btn').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+            var tab = this.getAttribute('data-tab');
+            menuHeaderCreateBtns.forEach(function (btn) {
+                var visible = btn.getAttribute('data-for-tab') === tab;
+                btn.classList.toggle('hidden', !visible);
+                btn.classList.toggle('inline-flex', visible);
+            });
+        });
+    });
+
+    // Après un enregistrement, la page se recharge sur l'onglet en cours (mémorisé dans l'adresse).
+    document.querySelectorAll('.menu-tab-btn').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+            history.replaceState(null, '', '#' + this.getAttribute('data-tab'));
+        });
+    });
+    if (/^#tab-(products|categories|options)$/.test(window.location.hash)) {
+        var tabFromHash = document.querySelector('.menu-tab-btn[data-tab="' + window.location.hash.slice(1) + '"]');
+        if (tabFromHash) tabFromHash.click();
+    }
+
+    var headerCreateCategory = document.querySelector('.js-header-create-category');
+    if (headerCreateCategory) {
+        headerCreateCategory.addEventListener('click', function () {
+            var original = document.getElementById('btn-open-create-category');
+            if (original) original.click();
+        });
+    }
+
+    var optionGroupProducts = [];
+    try {
+        optionGroupProducts = JSON.parse(document.getElementById('option-group-products-data')?.textContent || '[]');
+    } catch (err) {
+        optionGroupProducts = [];
+    }
+
+    var optionRows = document.getElementById('option-group-rows');
+    var optionGroupError = document.getElementById('option-group-error');
+
+    function showOptionGroupError(message) {
+        if (!optionGroupError) return;
+        optionGroupError.textContent = message || '';
+        optionGroupError.classList.toggle('hidden', !message);
+    }
+
+    function addOptionRow(name, price) {
+        if (!optionRows) return;
+        var row = document.createElement('div');
+        row.className = 'option-row flex items-center gap-2';
+        row.innerHTML =
+            '<input type="text" class="option-row-name flex-1 min-w-0 p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange" maxlength="120" placeholder="Ex : Fromage" aria-label="Nom de l\'option">' +
+            '<div class="relative w-32 shrink-0">' +
+                '<span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 font-bold">+</span>' +
+                '<input type="number" class="option-row-price w-full pl-6 pr-12 py-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white focus:outline-none focus:border-brand-orange" min="0" step="50" placeholder="0" aria-label="Supplément en FCFA">' +
+                '<span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[12px] font-semibold">FCFA</span>' +
+            '</div>' +
+            '<button type="button" class="option-row-remove w-10 h-10 shrink-0 rounded-brand text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 inline-flex items-center justify-center transition-colors" aria-label="Retirer cette option">' +
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>' +
+            '</button>';
+        row.querySelector('.option-row-name').value = name || '';
+        row.querySelector('.option-row-price').value = price ? String(price) : '';
+        row.querySelector('.option-row-remove').addEventListener('click', function () {
+            row.remove();
+            if (!optionRows.querySelector('.option-row')) addOptionRow('', '');
+        });
+        optionRows.appendChild(row);
+        return row;
+    }
+
+    function syncOptionGroupMode() {
+        var multiple = document.querySelector('input[name="option_group_mode"]:checked')?.value === 'multiple';
+        document.getElementById('option-group-max-wrapper')?.classList.toggle('hidden', !multiple);
+    }
+
+    document.querySelectorAll('input[name="option_group_mode"]').forEach(function (radio) {
+        radio.addEventListener('change', syncOptionGroupMode);
+    });
+
+    var btnAddOptionRow = document.getElementById('btn-add-option-row');
+    if (btnAddOptionRow) {
+        btnAddOptionRow.addEventListener('click', function () {
+            addOptionRow('', '')?.querySelector('.option-row-name').focus();
+        });
+    }
+
+    function renderOptionGroupProducts(selectedIds) {
+        var box = document.getElementById('option-group-products');
+        if (!box) return;
+        box.innerHTML = '';
+        if (!optionGroupProducts.length) {
+            box.innerHTML = '<p class="p-3 text-gray-500">Aucun plat pour le moment. Vous pourrez associer ce groupe après avoir créé vos plats.</p>';
+            return;
+        }
+        optionGroupProducts.forEach(function (product) {
+            var label = document.createElement('label');
+            label.className = 'flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-brand-dark/50';
+            label.innerHTML = '<input type="checkbox" class="option-group-product rounded text-brand-orange focus:ring-brand-orange h-4 w-4 shrink-0">' +
+                '<span class="text-gray-700 dark:text-gray-200 break-words"></span>';
+            var checkbox = label.querySelector('input');
+            checkbox.value = product.id;
+            checkbox.checked = selectedIds.indexOf(product.id) !== -1;
+            label.querySelector('span').textContent = product.name;
+            box.appendChild(label);
+        });
+    }
+
+    function openOptionGroupModal(group) {
+        requireAuth(function () {
+            showOptionGroupError('');
+            var isEdit = Boolean(group && group.id);
+            document.getElementById('option-group-title').textContent = isEdit ? 'Modifier le groupe d\'options' : 'Nouveau groupe d\'options';
+            document.getElementById('option-group-id').value = isEdit ? group.id : '';
+            document.getElementById('option-group-name').value = isEdit ? group.name : '';
+            var max = isEdit ? group.maximum_selections : 1;
+            var multiple = max > 1;
+            document.querySelector('input[name="option_group_mode"][value="' + (multiple ? 'multiple' : 'single') + '"]').checked = true;
+            document.getElementById('option-group-max').value = multiple ? max : 3;
+            document.getElementById('option-group-required').checked = isEdit ? group.minimum_selections > 0 : false;
+            document.getElementById('option-group-active').checked = isEdit ? group.is_active : true;
+            syncOptionGroupMode();
+
+            optionRows.innerHTML = '';
+            var options = isEdit && group.options.length ? group.options : [{ name: '', price: '' }];
+            options.forEach(function (opt) { addOptionRow(opt.name, opt.price); });
+
+            renderOptionGroupProducts(isEdit ? group.product_ids : []);
+            openModal('modal-option-group');
+            document.getElementById('option-group-name').focus();
+        });
+    }
+
+    document.querySelectorAll('.btn-open-create-option-group').forEach(function (btn) {
+        btn.addEventListener('click', function () { openOptionGroupModal(null); });
+    });
+
+    document.querySelectorAll('.btn-edit-option-group').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var group = null;
+            try { group = JSON.parse(this.getAttribute('data-group')); } catch (err) { group = null; }
+            openOptionGroupModal(group);
+        });
+    });
+
+    async function apiJson(method, url, body) {
+        var res = await fetch(url, {
+            method: method,
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+            credentials: 'same-origin',
+            body: body ? JSON.stringify(body) : undefined
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+            var message = data.message || 'Une erreur est survenue.';
+            if (data.errors) message = Object.values(data.errors).flat().join(' ');
+            var error = new Error(message);
+            error.status = res.status;
+            throw error;
+        }
+        return data;
+    }
+
+    var formOptionGroup = document.getElementById('form-option-group');
+    if (formOptionGroup) {
+        formOptionGroup.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            showOptionGroupError('');
+
+            var groupId = document.getElementById('option-group-id').value;
+            var name = document.getElementById('option-group-name').value.trim();
+            var multiple = document.querySelector('input[name="option_group_mode"]:checked')?.value === 'multiple';
+            var required = document.getElementById('option-group-required').checked;
+            var maximum = multiple ? parseInt(document.getElementById('option-group-max').value, 10) : 1;
+
+            var options = [];
+            optionRows.querySelectorAll('.option-row').forEach(function (row, index) {
+                var optionName = row.querySelector('.option-row-name').value.trim();
+                var price = parseInt(row.querySelector('.option-row-price').value, 10) || 0;
+                if (optionName) {
+                    options.push({ name: optionName, price_delta_minor: Math.max(0, price) * 100, position: index, is_active: true });
+                }
+            });
+
+            if (!name) { showOptionGroupError('Donnez un nom au groupe, par exemple « Suppléments ».'); return; }
+            if (!options.length) { showOptionGroupError('Ajoutez au moins une option, par exemple « Fromage ».'); return; }
+            if (multiple && (!maximum || maximum < 1)) { showOptionGroupError('Indiquez le nombre de choix maximum (au moins 1).'); return; }
+
+            var payload = {
+                name: name,
+                minimum_selections: required ? 1 : 0,
+                maximum_selections: maximum,
+                is_active: document.getElementById('option-group-active').checked,
+                options: options
+            };
+
+            var submitBtn = document.getElementById('btn-submit-option-group');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enregistrement...';
+
+            try {
+                var base = '/api/v1/restaurants/' + restaurantId;
+                var saved = await apiJson(groupId ? 'PUT' : 'POST', base + '/option-groups' + (groupId ? '/' + groupId : ''), payload);
+                var savedId = Number((saved.data && saved.data.id) || groupId);
+
+                // Association aux plats : on ajoute ou retire ce groupe uniquement sur les plats qui changent.
+                var selected = [];
+                document.querySelectorAll('.option-group-product:checked').forEach(function (cb) { selected.push(Number(cb.value)); });
+                for (var i = 0; i < optionGroupProducts.length; i++) {
+                    var product = optionGroupProducts[i];
+                    var current = (product.option_group_ids || []).map(Number);
+                    var has = current.indexOf(savedId) !== -1;
+                    var wants = selected.indexOf(product.id) !== -1;
+                    if (has === wants) continue;
+                    var next = wants ? current.concat([savedId]) : current.filter(function (id) { return id !== savedId; });
+                    await apiJson('PUT', base + '/products/' + product.id, { option_group_ids: next });
+                }
+
+                closeModal('modal-option-group');
+                showToast(groupId ? 'Groupe « ' + name + ' » mis à jour.' : 'Groupe « ' + name + ' » créé.', 'success');
+                setTimeout(function () { window.location.reload(); }, 700);
+            } catch (err) {
+                if (err.status === 401) {
+                    closeModal('modal-option-group');
+                    openModal('modal-owner-auth');
+                    return;
+                }
+                showOptionGroupError(err.message || 'Erreur réseau : rien n\'a été enregistré.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enregistrer';
+            }
+        });
+    }
+
+    document.querySelectorAll('.btn-delete-option-group').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = this.getAttribute('data-id');
+            var name = this.getAttribute('data-name') || 'ce groupe';
+            requireAuth(async function () {
+                if (!confirm('Supprimer le groupe « ' + name + ' » ? Il ne sera plus proposé sur les plats.')) return;
+                try {
+                    await apiJson('DELETE', '/api/v1/restaurants/' + restaurantId + '/option-groups/' + id);
+                    showToast('Groupe « ' + name + ' » supprimé.', 'success');
+                    setTimeout(function () { window.location.reload(); }, 600);
+                } catch (err) {
+                    showToast(err.message || 'Impossible de supprimer ce groupe.', 'error');
+                }
+            });
+        });
+    });
 });
