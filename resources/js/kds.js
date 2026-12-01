@@ -165,19 +165,6 @@ import { createRealtimeClient } from './realtime.js';
             loginForm.addEventListener('submit', handleLoginSubmit);
         }
 
-        const kdsQuickOwnerBtn = document.getElementById('btn-kds-quick-login-owner');
-        if (kdsQuickOwnerBtn) {
-            kdsQuickOwnerBtn.addEventListener('click', function () {
-                const emailInput = document.getElementById('kds-auth-email');
-                const passInput = document.getElementById('kds-auth-password');
-                if (emailInput) emailInput.value = 'owner@qreatery.test';
-                if (passInput) passInput.value = 'Password123!';
-                if (loginForm) {
-                    loginForm.dispatchEvent(new Event('submit', { cancelable: true }));
-                }
-            });
-        }
-
         // Formulaire de refus / annulation
         const rejectForm = document.getElementById('kds-reject-form');
         if (rejectForm) {

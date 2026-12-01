@@ -3,30 +3,17 @@
 namespace Database\Seeders;
 
 use App\Models\Restaurant;
-use App\Models\RestaurantMembership;
-use App\Models\Subscription;
-use App\Models\SubscriptionPayment;
-use App\Models\SubscriptionStatusHistory;
 use App\RestaurantStatus;
 use Illuminate\Database\Seeder;
 
 class RestaurantSeeder extends Seeder
 {
     /**
-     * Seeder avec un SEUL restaurant principal actif.
+     * Restaurant de démonstration. Ne supprime jamais les autres restaurants.
      */
     public function run(): void
     {
-        // Supprimer les dépendances et restaurants tiers pour garantir l'unicité
-        $staleIds = Restaurant::query()->where('slug', '!=', 'restaurant-repos')->pluck('id');
-        if ($staleIds->isNotEmpty()) {
-            SubscriptionPayment::whereHas('subscription', fn ($q) => $q->whereIn('restaurant_id', $staleIds))->delete();
-            SubscriptionStatusHistory::whereHas('subscription', fn ($q) => $q->whereIn('restaurant_id', $staleIds))->delete();
-            Subscription::whereIn('restaurant_id', $staleIds)->delete();
-            RestaurantMembership::whereIn('restaurant_id', $staleIds)->delete();
-            Restaurant::whereIn('id', $staleIds)->delete();
-        }
-
+        // Crée ou met à jour uniquement le restaurant de démonstration ; les autres restaurants ne sont jamais touchés.
         Restaurant::query()->updateOrCreate(
             ['slug' => 'restaurant-repos'],
             [

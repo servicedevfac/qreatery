@@ -14,6 +14,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (app()->isProduction() && ! config('qreatery.seed_demo')) {
+            $this->command?->warn('Production : aucune donnée de démonstration insérée. Pour les ajouter volontairement, mettez QREATERY_SEED_DEMO=true.');
+
+            return;
+        }
+
         $this->call([
             UserSeeder::class,
             PlanSeeder::class,

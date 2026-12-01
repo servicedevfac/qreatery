@@ -15,15 +15,6 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $password = Hash::make('password');
-
-        // Supprimer les utilisateurs des anciens restaurants pour n'avoir que les comptes nécessaires
-        User::query()->whereIn('email', [
-            'owner2@qreatery.test',
-            'staff2@qreatery.test',
-            'owner3@qreatery.test',
-            'owner4@qreatery.test',
-        ])->delete();
-
         // 1. Super-Administrateur Plateforme SaaS
         $admin = User::query()->firstOrNew(['email' => 'admin@repos.test']);
         $admin->name = 'Super Administrateur repos';
