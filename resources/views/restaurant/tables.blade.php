@@ -15,7 +15,7 @@
         <div>
             <h3 class="text-sm font-bold text-brand-text dark:text-white flex items-center gap-2">
                 <span>Plan de Salle &amp; QR Codes</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-orange/10 text-brand-orange">
+                <span class="px-2 py-0.5 rounded-full text-[13px] font-bold bg-brand-orange/10 text-brand-orange">
                     {{ $tables->count() }} tables
                 </span>
             </h3>
@@ -91,7 +91,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Accès Comptoir / Devanture</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Actif</span>
+                    <span class="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Actif</span>
                 </div>
                 <h4 class="font-bold text-base text-brand-text dark:text-white mt-1">QR code « À emporter »</h4>
                 <p class="text-xs text-gray-500 mt-0.5 max-w-lg">
@@ -142,7 +142,7 @@
                         <!-- En-tête de la carte table -->
                         <div class="flex items-start justify-between">
                             <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                <span class="text-[12px] font-bold uppercase tracking-wider text-gray-400">
                                     Table #{{ $table->id }}
                                 </span>
                                 <h4 class="font-bold text-lg text-brand-text dark:text-white truncate">
@@ -170,11 +170,11 @@
                         @if($qr)
                             <div class="mt-4 p-3 bg-gray-50 dark:bg-brand-dark rounded-brand border border-gray-100 dark:border-brand-dark-border flex items-center justify-between gap-3">
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5 text-[11px]">
+                                    <div class="flex items-center gap-1.5 text-[13px]">
                                         <span class="font-bold text-gray-700 dark:text-gray-300">QR Code Table</span>
-                                        <span class="text-emerald-600 font-semibold font-mono text-[10px]">● Actif</span>
+                                        <span class="text-emerald-600 font-semibold font-mono text-[12px]">● Actif</span>
                                     </div>
-                                    <p class="text-[10px] font-mono text-gray-400 truncate mt-0.5" title="{{ $qr->token }}">
+                                    <p class="text-[12px] font-mono text-gray-400 truncate mt-0.5" title="{{ $qr->token }}">
                                         {{ substr($qr->token, 0, 12) }}...{{ substr($qr->token, -6) }}
                                     </p>
                                 </div>

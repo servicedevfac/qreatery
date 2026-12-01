@@ -113,7 +113,7 @@
                             <!-- Heure -->
                             <td class="p-3.5 text-gray-500 whitespace-nowrap">
                                 <div>{{ $order->created_at ? $order->created_at->format('H:i') : '' }}</div>
-                                <div class="text-[10px] text-gray-400">{{ $order->created_at ? $order->created_at->format('d/m') : '' }}</div>
+                                <div class="text-[12px] text-gray-400">{{ $order->created_at ? $order->created_at->format('d/m') : '' }}</div>
                             </td>
 
                             <!-- Mode & Table -->
@@ -135,7 +135,7 @@
                             <td class="p-3.5">
                                 <div class="font-semibold text-brand-text dark:text-white">{{ $order->customer_name ?: 'Client sans nom' }}</div>
                                 @if($order->customer_phone)
-                                    <div class="text-[10px] text-gray-400 font-mono">{{ $order->customer_phone }}</div>
+                                    <div class="text-[12px] text-gray-400 font-mono">{{ $order->customer_phone }}</div>
                                 @endif
                             </td>
 
@@ -146,7 +146,7 @@
 
                             <!-- Montant Total -->
                             <td class="p-3.5 text-right font-black text-brand-text dark:text-white whitespace-nowrap">
-                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-400 font-normal">{{ $restaurant->currency_label }}</span>
+                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-400 font-normal">{{ $restaurant->currency_label }}</span>
                             </td>
 
                             <!-- Statut Préparation -->
@@ -171,7 +171,7 @@
                                         'cancelled' => 'Annulée',
                                     ];
                                 @endphp
-                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border {{ $statusBadges[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[12px] font-bold border {{ $statusBadges[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
                                     {{ $statusTexts[$order->preparation_status] ?? $order->preparation_status }}
                                 </span>
                             </td>
@@ -179,15 +179,15 @@
                             <!-- Statut Paiement -->
                             <td class="p-3.5 text-center">
                                 @if($order->payment_status === 'paid')
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    <span class="inline-block px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                                         Payée
                                     </span>
                                 @elseif($order->payment_status === 'partially_paid')
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                    <span class="inline-block px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                                         Partiel
                                     </span>
                                 @else
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                                    <span class="inline-block px-2 py-0.5 rounded-full text-[12px] font-bold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
                                         Non payée
                                     </span>
                                 @endif

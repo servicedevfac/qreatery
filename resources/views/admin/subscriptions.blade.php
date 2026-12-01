@@ -24,7 +24,7 @@
                 <svg id="subscriptions-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span>Actualiser</span>
+                <span class="hidden sm:inline">Actualiser</span>
             </button>
 
             <button
@@ -36,7 +36,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
-                <span>Nouvel abonnement</span>
+                <span class="hidden sm:inline">Nouvel abonnement</span>
             </button>
         </div>
     </x-slot>
@@ -71,7 +71,7 @@
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span id="kpi-active-count" class="text-2xl font-black text-brand-text dark:text-white">—</span>
-                    <span class="text-[11px] font-medium text-emerald-600">en règle</span>
+                    <span class="text-[13px] font-medium text-emerald-600">en règle</span>
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span id="kpi-grace-count" class="text-2xl font-black text-amber-600 dark:text-amber-400">—</span>
-                    <span class="text-[11px] font-medium text-amber-600">relances en cours</span>
+                    <span class="text-[13px] font-medium text-amber-600">relances en cours</span>
                 </div>
             </div>
 
@@ -97,7 +97,7 @@
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span id="kpi-suspended-count" class="text-2xl font-black text-rose-600 dark:text-rose-400">—</span>
-                    <span class="text-[11px] font-medium text-rose-600">accès bloqués</span>
+                    <span class="text-[13px] font-medium text-rose-600">accès bloqués</span>
                 </div>
             </div>
 
@@ -110,7 +110,7 @@
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span id="kpi-payments-total" class="text-2xl font-black text-blue-600 dark:text-blue-400">—</span>
-                    <span class="text-[11px] font-medium text-gray-400">règlements</span>
+                    <span class="text-[13px] font-medium text-gray-400">règlements</span>
                 </div>
             </div>
         </div>
@@ -256,7 +256,7 @@
             <div class="hidden md:block bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-gray-600 dark:text-gray-300" aria-label="Liste des abonnements">
-                        <thead class="bg-gray-50 dark:bg-brand-dark border-b border-gray-200 dark:border-brand-dark-border text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        <thead class="bg-gray-50 dark:bg-brand-dark border-b border-gray-200 dark:border-brand-dark-border text-[13px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                             <tr>
                                 <th scope="col" class="py-3 px-4">Établissement</th>
                                 <th scope="col" class="py-3 px-4">Formule</th>
@@ -366,7 +366,7 @@
                             <option value="{{ $r->id }}">{{ $r->name }}</option>
                         @endforeach
                     </select>
-                    <p id="create-sub-error-restaurant_id" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                    <p id="create-sub-error-restaurant_id" class="hidden text-[13px] text-rose-500 font-medium"></p>
                 </div>
 
                 <!-- Sélection Plan -->
@@ -387,7 +387,7 @@
                             </option>
                         @endforeach
                     </select>
-                    <p id="create-sub-error-plan_id" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                    <p id="create-sub-error-plan_id" class="hidden text-[13px] text-rose-500 font-medium"></p>
                 </div>
 
                 <!-- Date de Début & Période de Grâce -->
@@ -403,7 +403,7 @@
                             value="{{ now()->format('Y-m-d\TH:i') }}"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none"
                         >
-                        <p id="create-sub-error-starts_at" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <p id="create-sub-error-starts_at" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
 
                     <div class="space-y-1">
@@ -419,8 +419,8 @@
                             max="90"
                             class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none font-semibold"
                         >
-                        <span class="text-[10px] text-gray-400">7 jours par défaut</span>
-                        <p id="create-sub-error-grace_days" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                        <span class="text-[12px] text-gray-400">7 jours par défaut</span>
+                        <p id="create-sub-error-grace_days" class="hidden text-[13px] text-rose-500 font-medium"></p>
                     </div>
                 </div>
 
@@ -514,7 +514,7 @@
                 <div class="p-3 rounded-brand bg-gray-50 dark:bg-brand-dark/50 border border-gray-100 dark:border-brand-dark-border">
                     <p class="text-xs text-gray-500 dark:text-gray-400">Contrat concerné :</p>
                     <p id="sub-status-modal-restaurant-name" class="text-sm font-bold text-brand-text dark:text-white mt-0.5"></p>
-                    <p id="sub-status-modal-plan-info" class="text-[11px] text-brand-orange font-semibold"></p>
+                    <p id="sub-status-modal-plan-info" class="text-[13px] text-brand-orange font-semibold"></p>
                 </div>
 
                 <!-- Nouveau statut -->
@@ -545,7 +545,7 @@
                         placeholder="Précisez la raison (ex: régularisation, impayé, résiliation demandée)..."
                         class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                     ></textarea>
-                    <p id="sub-status-modal-error" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                    <p id="sub-status-modal-error" class="hidden text-[13px] text-rose-500 font-medium"></p>
                 </div>
 
                 <!-- Boutons -->
@@ -608,7 +608,7 @@
                 <div class="p-3 rounded-brand bg-gray-50 dark:bg-brand-dark/50 border border-gray-100 dark:border-brand-dark-border">
                     <p class="text-xs text-gray-500 dark:text-gray-400">Règlement pour :</p>
                     <p id="sub-payment-modal-restaurant-name" class="text-sm font-bold text-brand-text dark:text-white mt-0.5"></p>
-                    <p id="sub-payment-modal-plan-info" class="text-[11px] text-gray-400 font-mono"></p>
+                    <p id="sub-payment-modal-plan-info" class="text-[13px] text-gray-400 font-mono"></p>
                 </div>
 
                 <!-- Montant et Devise -->
@@ -703,7 +703,7 @@
                     >
                 </div>
 
-                <p id="sub-payment-modal-error" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                <p id="sub-payment-modal-error" class="hidden text-[13px] text-rose-500 font-medium"></p>
 
                 <!-- Boutons -->
                 <div class="pt-3 border-t border-gray-100 dark:border-brand-dark-border flex items-center justify-end gap-2.5">
@@ -766,19 +766,19 @@
                 <!-- Récapitulatif du contrat -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-brand bg-gray-50 dark:bg-brand-dark/50 border border-gray-100 dark:border-brand-dark-border text-xs">
                     <div>
-                        <span class="block text-[10px] uppercase text-gray-400">Statut</span>
+                        <span class="block text-[12px] uppercase text-gray-400">Statut</span>
                         <span id="sub-details-status" class="font-bold"></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] uppercase text-gray-400">Formule</span>
+                        <span class="block text-[12px] uppercase text-gray-400">Formule</span>
                         <span id="sub-details-plan" class="font-bold text-brand-orange"></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] uppercase text-gray-400">Début</span>
+                        <span class="block text-[12px] uppercase text-gray-400">Début</span>
                         <span id="sub-details-starts" class="font-medium text-gray-700 dark:text-gray-300"></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] uppercase text-gray-400">Échéance</span>
+                        <span class="block text-[12px] uppercase text-gray-400">Échéance</span>
                         <span id="sub-details-ends" class="font-medium text-gray-700 dark:text-gray-300"></span>
                     </div>
                 </div>
@@ -787,7 +787,7 @@
                 <div class="space-y-2">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200 flex items-center justify-between">
                         <span>Paiements enregistrés</span>
-                        <span id="sub-details-payments-count" class="text-[11px] font-normal text-gray-400"></span>
+                        <span id="sub-details-payments-count" class="text-[13px] font-normal text-gray-400"></span>
                     </h4>
                     <div id="sub-details-payments-list" class="space-y-1.5 max-h-48 overflow-y-auto">
                         <!-- Rempli en JS -->

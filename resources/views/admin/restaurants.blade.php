@@ -18,7 +18,7 @@
                 <svg id="restaurants-refresh-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span>Actualiser</span>
+                <span class="hidden sm:inline">Actualiser</span>
             </button>
 
             <button
@@ -30,7 +30,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
-                <span>Nouveau restaurant</span>
+                <span class="hidden sm:inline">Nouveau restaurant</span>
             </button>
         </div>
     </x-slot>
@@ -177,7 +177,7 @@
             <div class="hidden md:block bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-gray-600 dark:text-gray-300" aria-label="Liste des établissements">
-                        <thead class="bg-gray-50 dark:bg-brand-dark border-b border-gray-200 dark:border-brand-dark-border text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        <thead class="bg-gray-50 dark:bg-brand-dark border-b border-gray-200 dark:border-brand-dark-border text-[13px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                             <tr>
                                 <th scope="col" class="py-3 px-4">Établissement</th>
                                 <th scope="col" class="py-3 px-4">Contact</th>
@@ -270,7 +270,7 @@
                 <div class="p-3 rounded-brand bg-gray-50 dark:bg-brand-dark/50 border border-gray-100 dark:border-brand-dark-border">
                     <p class="text-xs text-gray-500 dark:text-gray-400">Établissement concerné :</p>
                     <p id="status-modal-restaurant-name" class="text-sm font-bold text-brand-text dark:text-white mt-0.5"></p>
-                    <p id="status-modal-restaurant-slug" class="text-[11px] text-gray-400 font-mono"></p>
+                    <p id="status-modal-restaurant-slug" class="text-[13px] text-gray-400 font-mono"></p>
                 </div>
 
                 <!-- Avertissement / Explication de l'action -->
@@ -287,7 +287,7 @@
                         class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                         placeholder="Précisez la justification (ex: défaut de paiement, signalement, fin de contrat)..."
                     ></textarea>
-                    <p id="status-reason-error" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                    <p id="status-reason-error" class="hidden text-[13px] text-rose-500 font-medium"></p>
                 </div>
 
                 <!-- Boutons d'action -->
@@ -375,7 +375,7 @@
                                 placeholder="ex: Le Palais Gourmand"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400 font-medium"
                             >
-                            <p id="create-resto-error-name" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <p id="create-resto-error-name" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
 
                         <div class="space-y-1 sm:col-span-1">
@@ -392,8 +392,8 @@
                                     class="w-full pl-6 pr-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400 font-mono"
                                 >
                             </div>
-                            <span class="text-[10px] text-gray-400">ex: le-palais-gourmand</span>
-                            <p id="create-resto-error-slug" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <span class="text-[12px] text-gray-400">ex: le-palais-gourmand</span>
+                            <p id="create-resto-error-slug" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
 
                         <div class="space-y-1 sm:col-span-2">
@@ -407,7 +407,7 @@
                                 placeholder="Cuisine africaine & européenne raffinée au cœur de la ville..."
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             ></textarea>
-                            <p id="create-resto-error-description" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <p id="create-resto-error-description" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
                     </div>
                 </div>
@@ -431,7 +431,7 @@
                                 placeholder="+225 07 00 00 00"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             >
-                            <p id="create-resto-error-phone" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <p id="create-resto-error-phone" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
 
                         <div class="space-y-1 sm:col-span-1">
@@ -445,7 +445,7 @@
                                 placeholder="contact@palaisgourmand.ci"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             >
-                            <p id="create-resto-error-email" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <p id="create-resto-error-email" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
 
                         <div class="space-y-1 sm:col-span-1">
@@ -459,7 +459,7 @@
                                 placeholder="Plateau, Rue du Commerce"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             >
-                            <p id="create-resto-error-address" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <p id="create-resto-error-address" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
                     </div>
                 </div>
@@ -527,7 +527,7 @@
                             <span class="w-2 h-2 rounded-full bg-purple-500"></span>
                             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">Gérant / Propriétaire</h4>
                         </div>
-                        <span class="text-[10px] text-gray-400">Si vide, le restaurant est rattaché à votre compte</span>
+                        <span class="text-[12px] text-gray-400">Si vide, le restaurant est rattaché à votre compte</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -555,7 +555,7 @@
                                 placeholder="gerant@monrestaurant.com"
                                 class="w-full px-3 py-2 rounded-brand text-xs sm:text-sm bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white border border-gray-200 dark:border-brand-dark-border focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-400"
                             >
-                            <p id="create-resto-error-owner_email" class="hidden text-[11px] text-rose-500 font-medium"></p>
+                            <p id="create-resto-error-owner_email" class="hidden text-[13px] text-rose-500 font-medium"></p>
                         </div>
 
                         <div class="space-y-1 sm:col-span-1">
@@ -600,7 +600,7 @@
                                 </option>
                             @endforeach
                         </select>
-                        <span class="text-[10px] text-gray-400">Active immédiatement les fonctionnalités du plan choisi pour le restaurant.</span>
+                        <span class="text-[12px] text-gray-400">Active immédiatement les fonctionnalités du plan choisi pour le restaurant.</span>
                     </div>
                 </div>
                 @endif

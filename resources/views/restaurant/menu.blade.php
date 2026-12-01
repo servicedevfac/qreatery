@@ -67,7 +67,7 @@
                     <div>
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-orange-100 dark:bg-brand-orange/15 text-brand-orange inline-block mb-1">
+                                <span class="text-[12px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-orange-100 dark:bg-brand-orange/15 text-brand-orange inline-block mb-1">
                                     {{ $prod->category?->name ?? 'Sans catégorie' }}
                                 </span>
                                 <h4 class="font-bold text-sm text-brand-text dark:text-white leading-snug break-words" title="{{ $prod->name }}">
@@ -75,7 +75,7 @@
                                 </h4>
                             </div>
                             <span class="font-black text-sm text-brand-text dark:text-white shrink-0 whitespace-nowrap">
-                                {{ number_format($prod->price_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
+                                {{ number_format($prod->price_minor / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                             </span>
                         </div>
 
@@ -86,17 +86,17 @@
                         <!-- Variantes & Options associées -->
                         <div class="mt-3 flex flex-wrap gap-1">
                             @if($prod->variants->isNotEmpty())
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 font-medium">
+                                <span class="text-[12px] px-2 py-0.5 rounded bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 font-medium">
                                     {{ $prod->variants->count() }} {{ $prod->variants->count() > 1 ? 'variantes' : 'variante' }}
                                 </span>
                             @endif
                             @foreach($prod->optionGroups as $grp)
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-300 font-medium">
+                                <span class="text-[12px] px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-300 font-medium">
                                     {{ $grp->name }}
                                 </span>
                             @endforeach
                             @if($prod->preparation_minutes)
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-medium inline-flex items-center gap-1">
+                                <span class="text-[12px] px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-medium inline-flex items-center gap-1">
                                     <svg class="w-3 h-3 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     <span>{{ $prod->preparation_minutes }} min</span>
                                 </span>
@@ -211,7 +211,7 @@
                     <div>
                         <div class="flex items-start justify-between">
                             <h4 class="font-bold text-sm text-brand-text dark:text-white">{{ $grp->name }}</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase {{ $grp->minimum_selections > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-gray-100 text-gray-600' }}">
+                            <span class="text-[12px] px-2 py-0.5 rounded font-bold uppercase {{ $grp->minimum_selections > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-gray-100 text-gray-600' }}">
                                 {{ $grp->minimum_selections > 0 ? 'Requis (Min ' . $grp->minimum_selections . ')' : 'Facultatif' }}
                             </span>
                         </div>

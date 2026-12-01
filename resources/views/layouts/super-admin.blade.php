@@ -53,7 +53,7 @@
                     <h1 class="text-base sm:text-lg font-bold text-brand-text dark:text-white truncate">
                         {{ $headerTitle ?? $title ?? 'Administration' }}
                     </h1>
-                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[13px] font-semibold bg-orange-100 dark:bg-orange-950/80 text-brand-orange dark:text-orange-400 border border-orange-200 dark:border-orange-900/50">
                         Plateforme
                     </span>
                 </div>

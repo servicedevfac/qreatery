@@ -64,7 +64,7 @@
             </div>
 
             <div class="text-right">
-                <span class="text-[10px] text-gray-400 block uppercase font-semibold">Total ligne</span>
+                <span class="text-[12px] text-gray-400 block uppercase font-semibold">Total ligne</span>
                 <span id="pos-opt-line-total-display" class="text-base font-black text-brand-orange font-mono">
                     0 FCFA
                 </span>

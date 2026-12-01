@@ -15,10 +15,10 @@
                     @endif
                 </h1>
                 <div class="flex items-center gap-1.5 mt-0.5">
-                    <span id="client-table-badge" class="hidden text-[11px] font-semibold text-brand-orange bg-brand-orange/10 px-2 py-0.5 rounded-full border border-brand-orange/20">
+                    <span id="client-table-badge" class="hidden text-[13px] font-semibold text-brand-orange bg-brand-orange/10 px-2 py-0.5 rounded-full border border-brand-orange/20">
                         <!-- Rempli en JS: ex. Table 3 -->
                     </span>
-                    <span id="client-mode-badge" class="text-[11px] text-gray-500 dark:text-gray-400">
+                    <span id="client-mode-badge" class="text-[13px] text-gray-500 dark:text-gray-400">
                         Menu numérique
                     </span>
                 </div>

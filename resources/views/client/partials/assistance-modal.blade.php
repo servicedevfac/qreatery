@@ -47,7 +47,7 @@
                     <input type="radio" name="assistance_type" value="waiter" checked class="w-4 h-4 text-brand-orange focus:ring-brand-orange" />
                     <div>
                         <span class="text-xs font-bold text-brand-text dark:text-white block">Appeler un serveur</span>
-                        <span class="text-[11px] text-gray-500">Un membre de l'équipe va se présenter à votre table.</span>
+                        <span class="text-[13px] text-gray-500">Un membre de l'équipe va se présenter à votre table.</span>
                     </div>
                 </label>
 
@@ -55,7 +55,7 @@
                     <input type="radio" name="assistance_type" value="bill" class="w-4 h-4 text-brand-orange focus:ring-brand-orange" />
                     <div>
                         <span class="text-xs font-bold text-brand-text dark:text-white block">Demander l'addition</span>
-                        <span class="text-[11px] text-gray-500">Préparer l'encaissement (Espèces, Carte ou Mobile Money).</span>
+                        <span class="text-[13px] text-gray-500">Préparer l'encaissement (Espèces, Carte ou Mobile Money).</span>
                     </div>
                 </label>
 
@@ -63,7 +63,7 @@
                     <input type="radio" name="assistance_type" value="other" class="w-4 h-4 text-brand-orange focus:ring-brand-orange" />
                     <div>
                         <span class="text-xs font-bold text-brand-text dark:text-white block">Autre demande spécifique</span>
-                        <span class="text-[11px] text-gray-500">Précisez votre besoin dans le message.</span>
+                        <span class="text-[13px] text-gray-500">Précisez votre besoin dans le message.</span>
                     </div>
                 </label>
             </div>

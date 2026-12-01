@@ -9,7 +9,7 @@
                 </span>
                 <div>
                     <h3 class="text-sm font-bold text-brand-text dark:text-white">Espace Propriétaire &amp; Gestion</h3>
-                    <p class="text-[11px] text-gray-500">Authentification sécurisée du restaurant</p>
+                    <p class="text-[13px] text-gray-500">Authentification sécurisée du restaurant</p>
                 </div>
             </div>
             <button type="button" id="btn-close-owner-auth" class="text-gray-400 hover:text-gray-600 dark:hover:text-white p-1">
@@ -28,7 +28,7 @@
                         <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         <span>Accès Démo Rapide</span>
                     </span>
-                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Recommandé</span>
+                    <span class="text-[12px] uppercase font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Recommandé</span>
                 </div>
                 <p class="text-xs text-gray-600 dark:text-gray-300">
                     Connectez-vous en 1 clic avec le compte propriétaire préconfiguré pour débloquer toutes les fonctionnalités (Menu, Tables, Commandes, Paramètres).
@@ -45,7 +45,7 @@
 
             <div class="relative flex py-1 items-center">
                 <div class="flex-grow border-t border-gray-200 dark:border-brand-dark-border"></div>
-                <span class="flex-shrink mx-3 text-[11px] uppercase font-bold text-gray-400">ou vos identifiants</span>
+                <span class="flex-shrink mx-3 text-[13px] uppercase font-bold text-gray-400">ou vos identifiants</span>
                 <div class="flex-grow border-t border-gray-200 dark:border-brand-dark-border"></div>
             </div>
 

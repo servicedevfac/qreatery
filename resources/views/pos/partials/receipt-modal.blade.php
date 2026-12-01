@@ -7,14 +7,14 @@
                 <h3 id="pos-receipt-restaurant-name" class="font-black text-sm uppercase tracking-wider">
                     APP RESTAURANT
                 </h3>
-                <p id="pos-receipt-restaurant-info" class="text-[11px] text-gray-600">
+                <p id="pos-receipt-restaurant-info" class="text-[13px] text-gray-600">
                     Caisse Principale
                 </p>
-                <div class="text-[10px] text-gray-500 pt-1 flex items-center justify-between">
+                <div class="text-[12px] text-gray-500 pt-1 flex items-center justify-between">
                     <span id="pos-receipt-date">--/--/---- --:--</span>
                     <span id="pos-receipt-order-num" class="font-bold">#---</span>
                 </div>
-                <div class="text-[10px] text-gray-600 flex items-center justify-between">
+                <div class="text-[12px] text-gray-600 flex items-center justify-between">
                     <span id="pos-receipt-mode">À emporter</span>
                     <span id="pos-receipt-operator">Opérateur: Caisse</span>
                 </div>
@@ -22,11 +22,11 @@
 
             <!-- Liste des articles commandés -->
             <div class="space-y-1 py-1 border-b border-dashed border-gray-400">
-                <div class="flex items-center justify-between font-bold text-[11px] pb-1 border-b border-gray-200">
+                <div class="flex items-center justify-between font-bold text-[13px] pb-1 border-b border-gray-200">
                     <span>Qte Plat</span>
                     <span>Total</span>
                 </div>
-                <div id="pos-receipt-items-list" class="space-y-1 divide-y divide-gray-100 text-[11px]">
+                <div id="pos-receipt-items-list" class="space-y-1 divide-y divide-gray-100 text-[13px]">
                     <!-- Lignes injectées en JS -->
                 </div>
             </div>
@@ -37,7 +37,7 @@
                     <span>Sous-total HT :</span>
                     <span id="pos-receipt-subtotal" class="font-bold">0 FCFA</span>
                 </div>
-                <div id="pos-receipt-tax-row" class="hidden flex items-center justify-between text-gray-600 text-[11px]">
+                <div id="pos-receipt-tax-row" class="hidden flex items-center justify-between text-gray-600 text-[13px]">
                     <span>Taxes & Frais :</span>
                     <span id="pos-receipt-tax">0 FCFA</span>
                 </div>
@@ -48,7 +48,7 @@
             </div>
 
             <!-- Règlement et monnaie rendue -->
-            <div class="space-y-0.5 pt-2 border-t border-dashed border-gray-400 text-[11px] text-gray-700">
+            <div class="space-y-0.5 pt-2 border-t border-dashed border-gray-400 text-[13px] text-gray-700">
                 <div class="flex items-center justify-between">
                     <span>Moyen :</span>
                     <span id="pos-receipt-method" class="font-bold uppercase">Espèces</span>
@@ -64,7 +64,7 @@
             </div>
 
             <!-- Pied de ticket -->
-            <div class="text-center pt-2 text-[10px] text-gray-500 italic border-t border-gray-200">
+            <div class="text-center pt-2 text-[12px] text-gray-500 italic border-t border-gray-200">
                 Merci de votre visite et à très bientôt !
             </div>
         </div>

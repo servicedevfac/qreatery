@@ -440,8 +440,8 @@ import { createRealtimeClient } from './realtime.js';
 
         const isTakeaway = order.mode === 'takeaway';
         const modeBadge = isTakeaway
-            ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wide whitespace-nowrap bg-purple-950/80 text-purple-200 border border-purple-700/80 shadow-xs">À emporter</span>'
-            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wide whitespace-nowrap bg-sky-950/80 text-sky-200 border border-sky-700/80 shadow-xs">${escapeHtml(formatTableLabel(order.table))}</span>`;
+            ? '<span class="px-2 py-0.5 rounded-md text-[13px] font-black uppercase tracking-wide whitespace-nowrap bg-purple-950/80 text-purple-200 border border-purple-700/80 shadow-xs">À emporter</span>'
+            : `<span class="px-2 py-0.5 rounded-md text-[13px] font-black uppercase tracking-wide whitespace-nowrap bg-sky-950/80 text-sky-200 border border-sky-700/80 shadow-xs">${escapeHtml(formatTableLabel(order.table))}</span>`;
 
         const createdDate = order.created_at ? new Date(order.created_at) : null;
         const timeReceived = createdDate ? createdDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
@@ -459,9 +459,9 @@ import { createRealtimeClient } from './realtime.js';
                             ${escapeHtml(item.product_name)}
                         </span>
                     </div>
-                    ${item.variant_name ? `<span class="text-[11px] font-semibold text-brand-orange/90 block pl-8 mt-0.5">• ${escapeHtml(item.variant_name)}</span>` : ''}
-                    ${options ? `<span class="text-[11px] text-gray-400 block pl-8 leading-tight mt-0.5">+ ${options}</span>` : ''}
-                    ${item.instructions ? `<div class="bg-amber-950/60 border-l-2 border-amber-400 pl-2.5 py-1 text-[11px] text-amber-200 font-semibold italic rounded-r ml-8 mt-1">Note : ${escapeHtml(item.instructions)}</div>` : ''}
+                    ${item.variant_name ? `<span class="text-[13px] font-semibold text-brand-orange/90 block pl-8 mt-0.5">• ${escapeHtml(item.variant_name)}</span>` : ''}
+                    ${options ? `<span class="text-[13px] text-gray-400 block pl-8 leading-tight mt-0.5">+ ${options}</span>` : ''}
+                    ${item.instructions ? `<div class="bg-amber-950/60 border-l-2 border-amber-400 pl-2.5 py-1 text-[13px] text-amber-200 font-semibold italic rounded-r ml-8 mt-1">Note : ${escapeHtml(item.instructions)}</div>` : ''}
                 </li>
             `;
         }).join('');
@@ -479,7 +479,7 @@ import { createRealtimeClient } from './realtime.js';
                     ${modeBadge}
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    ${timeReceived ? `<span class="text-[11px] text-gray-400 font-mono hidden xl:inline">${timeReceived}</span>` : ''}
+                    ${timeReceived ? `<span class="text-[13px] text-gray-400 font-mono hidden xl:inline">${timeReceived}</span>` : ''}
                     <span class="px-2 py-0.5 rounded-md text-xs font-black font-mono border whitespace-nowrap ${delayInfo.badgeClass} shadow-xs">
                         ${delayInfo.label}
                     </span>
@@ -763,9 +763,9 @@ import { createRealtimeClient } from './realtime.js';
                     <div class="p-2.5 rounded bg-brand-dark border border-brand-dark-border text-xs flex items-start justify-between gap-2">
                         <div>
                             <span class="font-bold text-white">${item.quantity}x ${escapeHtml(item.product_name)}</span>
-                            ${item.variant_name ? `<span class="text-brand-orange block text-[11px]">${escapeHtml(item.variant_name)}</span>` : ''}
-                            ${options ? `<span class="text-gray-400 block text-[10px]">+ ${options}</span>` : ''}
-                            ${item.instructions ? `<span class="text-amber-300 block text-[10px] italic mt-0.5">Note: ${escapeHtml(item.instructions)}</span>` : ''}
+                            ${item.variant_name ? `<span class="text-brand-orange block text-[13px]">${escapeHtml(item.variant_name)}</span>` : ''}
+                            ${options ? `<span class="text-gray-400 block text-[12px]">+ ${options}</span>` : ''}
+                            ${item.instructions ? `<span class="text-amber-300 block text-[12px] italic mt-0.5">Note: ${escapeHtml(item.instructions)}</span>` : ''}
                         </div>
                         <span class="font-bold text-gray-300">${formatMoney(item.line_total_minor, order.currency)}</span>
                     </div>
@@ -783,7 +783,7 @@ import { createRealtimeClient } from './realtime.js';
                 historyList.innerHTML = histories.map(h => `
                     <div class="flex items-center justify-between py-1 border-b border-gray-800 last:border-0">
                         <span class="text-gray-300 font-semibold">${h.from_status || 'création'} → <span class="text-brand-orange">${h.to_status}</span></span>
-                        <span class="text-gray-500 text-[11px]">${h.created_at ? new Date(h.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                        <span class="text-gray-500 text-[13px]">${h.created_at ? new Date(h.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</span>
                     </div>
                 `).join('');
             }
@@ -1098,7 +1098,7 @@ import { createRealtimeClient } from './realtime.js';
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                 </div>
                 <p class="text-xs font-bold text-gray-400">${escapeHtml(message)}</p>
-                <p class="text-[11px] text-gray-600 mt-0.5">En attente de commandes...</p>
+                <p class="text-[13px] text-gray-600 mt-0.5">En attente de commandes...</p>
             </div>
         `;
     }

@@ -128,14 +128,14 @@
                                     <div class="w-8 h-8 rounded-brand bg-brand-orange text-white flex items-center justify-center font-bold text-sm">Q</div>
                                     <div>
                                         <div class="text-xs font-bold text-white">Qreatery Restaurant</div>
-                                        <div class="text-[10px] text-brand-orange font-semibold">Table 03 • Sur place</div>
+                                        <div class="text-[12px] text-brand-orange font-semibold">Table 03 • Sur place</div>
                                     </div>
                                 </div>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">Ouvert</span>
+                                <span class="text-[12px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">Ouvert</span>
                             </div>
 
                             <!-- Catégories défilantes -->
-                            <div class="flex items-center gap-1.5 overflow-x-auto text-[11px] pb-1 scrollbar-none">
+                            <div class="flex items-center gap-1.5 overflow-x-auto text-[13px] pb-1 scrollbar-none">
                                 <span class="px-2.5 py-1 bg-brand-orange text-white rounded-brand font-bold shrink-0">Tout</span>
                                 <span class="px-2.5 py-1 bg-[#111827] text-gray-400 rounded-brand font-medium shrink-0">Grillades</span>
                                 <span class="px-2.5 py-1 bg-[#111827] text-gray-400 rounded-brand font-medium shrink-0">Street Food</span>
@@ -149,10 +149,10 @@
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="text-xs font-bold text-white truncate">Poulet Braisé & Alloco</div>
-                                    <div class="text-[10px] text-gray-400 line-clamp-1">Poulet mariné grillé aux épices locales</div>
+                                    <div class="text-[12px] text-gray-400 line-clamp-1">Poulet mariné grillé aux épices locales</div>
                                     <div class="text-xs font-bold text-brand-orange mt-1 font-mono">4 500 FCFA</div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-brand bg-brand-orange text-white text-[11px] font-bold shrink-0">+</span>
+                                <span class="px-2.5 py-1 rounded-brand bg-brand-orange text-white text-[13px] font-bold shrink-0">+</span>
                             </div>
 
                             <!-- Carte produit 2 -->
@@ -162,16 +162,16 @@
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="text-xs font-bold text-white truncate">Jus de Bissap Maison</div>
-                                    <div class="text-[10px] text-gray-400 line-clamp-1">Fleur d'hibiscus fraîche et menthe</div>
+                                    <div class="text-[12px] text-gray-400 line-clamp-1">Fleur d'hibiscus fraîche et menthe</div>
                                     <div class="text-xs font-bold text-brand-orange mt-1 font-mono">1 500 FCFA</div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-brand bg-brand-orange text-white text-[11px] font-bold shrink-0">+</span>
+                                <span class="px-2.5 py-1 rounded-brand bg-brand-orange text-white text-[13px] font-bold shrink-0">+</span>
                             </div>
 
                             <!-- Barre panier dynamique -->
                             <div class="bg-brand-orange rounded-brand p-3 flex items-center justify-between text-white shadow-lg">
                                 <div>
-                                    <div class="text-[10px] uppercase font-semibold text-orange-200">2 articles au panier</div>
+                                    <div class="text-[12px] uppercase font-semibold text-orange-200">2 articles au panier</div>
                                     <div class="text-sm font-bold font-mono">6 000 FCFA</div>
                                 </div>
                                 <div class="text-xs font-bold bg-white text-brand-orange px-3 py-1.5 rounded-brand flex items-center gap-1">
@@ -232,9 +232,9 @@
                             <div class="flex items-center gap-2 text-xs font-bold text-white">
                                 <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
                                 <span>File Cuisine active</span>
-                                <span class="px-2 py-0.5 rounded-full bg-brand-orange text-white text-[10px] font-mono">3 commandes</span>
+                                <span class="px-2 py-0.5 rounded-full bg-brand-orange text-white text-[12px] font-mono">3 commandes</span>
                             </div>
-                            <div class="flex items-center gap-2 text-[11px] text-gray-400">
+                            <div class="flex items-center gap-2 text-[13px] text-gray-400">
                                 <span class="flex items-center gap-1">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Connecté
                                 </span>
@@ -247,7 +247,7 @@
                             <div class="bg-[#111827] border-2 border-emerald-500/60 rounded-brand p-3 space-y-2">
                                 <div class="flex items-center justify-between text-xs font-bold">
                                     <span class="text-white">Table 05</span>
-                                    <span class="text-emerald-400 font-mono text-[11px] bg-emerald-950 px-2 py-0.5 rounded flex items-center gap-1">
+                                    <span class="text-emerald-400 font-mono text-[13px] bg-emerald-950 px-2 py-0.5 rounded flex items-center gap-1">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         06 min
                                     </span>
@@ -266,7 +266,7 @@
                             <div class="bg-[#111827] border-2 border-amber-500/60 rounded-brand p-3 space-y-2">
                                 <div class="flex items-center justify-between text-xs font-bold">
                                     <span class="text-white">Table 02</span>
-                                    <span class="text-amber-400 font-mono text-[11px] bg-amber-950 px-2 py-0.5 rounded flex items-center gap-1">
+                                    <span class="text-amber-400 font-mono text-[13px] bg-amber-950 px-2 py-0.5 rounded flex items-center gap-1">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         22 min
                                     </span>
@@ -331,7 +331,7 @@
                             <div class="text-xs font-bold text-white flex items-center gap-2">
                                 <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                                 <span>Vente en cours</span>
-                                <span class="px-2 py-0.5 rounded bg-gray-800 text-gray-300 text-[10px]">Table 04</span>
+                                <span class="px-2 py-0.5 rounded bg-gray-800 text-gray-300 text-[12px]">Table 04</span>
                             </div>
                             <span class="text-xs font-mono font-bold text-brand-orange">Ticket #1042</span>
                         </div>
@@ -362,24 +362,24 @@
                             <div class="bg-[#111827] rounded-brand p-3 space-y-2 border border-gray-800">
                                 <div class="text-gray-400 font-semibold border-b border-gray-800 pb-1">Moyen de règlement</div>
                                 <div class="grid grid-cols-2 gap-1.5 pt-1">
-                                    <button type="button" class="p-2 rounded bg-brand-orange text-white text-[11px] font-bold text-center flex items-center justify-center gap-1">
+                                    <button type="button" class="p-2 rounded bg-brand-orange text-white text-[13px] font-bold text-center flex items-center justify-center gap-1">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                                         <span>Espèces</span>
                                     </button>
-                                    <button type="button" class="p-2 rounded bg-gray-800 text-gray-200 hover:text-white text-[11px] font-medium text-center flex items-center justify-center gap-1">
+                                    <button type="button" class="p-2 rounded bg-gray-800 text-gray-200 hover:text-white text-[13px] font-medium text-center flex items-center justify-center gap-1">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                         <span>Mobile</span>
                                     </button>
-                                    <button type="button" class="p-2 rounded bg-gray-800 text-gray-200 hover:text-white text-[11px] font-medium text-center flex items-center justify-center gap-1">
+                                    <button type="button" class="p-2 rounded bg-gray-800 text-gray-200 hover:text-white text-[13px] font-medium text-center flex items-center justify-center gap-1">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                                         <span>Carte</span>
                                     </button>
-                                    <button type="button" class="p-2 rounded bg-gray-800 text-gray-200 hover:text-white text-[11px] font-medium text-center flex items-center justify-center gap-1">
+                                    <button type="button" class="p-2 rounded bg-gray-800 text-gray-200 hover:text-white text-[13px] font-medium text-center flex items-center justify-center gap-1">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                                         <span>Diviser</span>
                                     </button>
                                 </div>
-                                <div class="pt-1 text-[10px] text-gray-400 text-center">
+                                <div class="pt-1 text-[12px] text-gray-400 text-center">
                                     Reçu conforme 80mm prêt à imprimer
                                 </div>
                             </div>
@@ -436,32 +436,32 @@
                                 <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                                 <span>Tableau de Bord du Jour</span>
                             </div>
-                            <span class="text-[11px] text-gray-400">Qreatery Restaurant</span>
+                            <span class="text-[13px] text-gray-400">Qreatery Restaurant</span>
                         </div>
 
                         <!-- 3 indicateurs clés réels -->
                         <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
                             <div class="bg-[#111827] p-3 rounded-brand border border-gray-800">
-                                <div class="text-[10px] text-gray-400 font-semibold">Chiffre du jour</div>
+                                <div class="text-[12px] text-gray-400 font-semibold">Chiffre du jour</div>
                                 <div class="text-xs sm:text-sm font-black text-white font-mono mt-1">185 000 FCFA</div>
-                                <div class="text-[9px] text-emerald-400 font-bold mt-0.5">Encaissé</div>
+                                <div class="text-[12px] text-emerald-400 font-bold mt-0.5">Encaissé</div>
                             </div>
                             <div class="bg-[#111827] p-3 rounded-brand border border-gray-800">
-                                <div class="text-[10px] text-gray-400 font-semibold">Commandes</div>
+                                <div class="text-[12px] text-gray-400 font-semibold">Commandes</div>
                                 <div class="text-xs sm:text-sm font-black text-brand-orange font-mono mt-1">28</div>
-                                <div class="text-[9px] text-gray-400 mt-0.5">Sur table & emporter</div>
+                                <div class="text-[12px] text-gray-400 mt-0.5">Sur table & emporter</div>
                             </div>
                             <div class="bg-[#111827] p-3 rounded-brand border border-gray-800">
-                                <div class="text-[10px] text-gray-400 font-semibold">Panier moyen</div>
+                                <div class="text-[12px] text-gray-400 font-semibold">Panier moyen</div>
                                 <div class="text-xs sm:text-sm font-black text-white font-mono mt-1">6 600 FCFA</div>
-                                <div class="text-[9px] text-gray-400 mt-0.5">Par table</div>
+                                <div class="text-[12px] text-gray-400 mt-0.5">Par table</div>
                             </div>
                         </div>
 
                         <!-- Tableau synthétique des sections -->
                         <div class="bg-[#111827] rounded-brand p-3 border border-gray-800 space-y-2">
-                            <div class="text-[11px] font-bold text-gray-300">Modules opérationnels actifs :</div>
-                            <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-300">
+                            <div class="text-[13px] font-bold text-gray-300">Modules opérationnels actifs :</div>
+                            <div class="grid grid-cols-2 gap-2 text-[12px] text-gray-300">
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                     <span>Plan de salle (10 tables configurées)</span>

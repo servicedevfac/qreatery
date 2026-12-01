@@ -10,7 +10,7 @@
                 <span id="pos-pay-total-display" class="text-2xl font-black text-brand-text dark:text-white font-mono">
                     0 FCFA
                 </span>
-                <span id="pos-pay-remaining-badge" class="hidden block text-[11px] font-bold text-rose-500 mt-0.5">
+                <span id="pos-pay-remaining-badge" class="hidden block text-[13px] font-bold text-rose-500 mt-0.5">
                     Solde restant dû : <span id="pos-pay-remaining-amount">0 FCFA</span>
                 </span>
             </div>
@@ -82,7 +82,7 @@
 
             <!-- Raccourcis de coupures usuelles en FCFA -->
             <div class="space-y-1.5">
-                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Coupures rapides :</span>
+                <span class="text-[12px] text-gray-400 font-bold uppercase tracking-wider block">Coupures rapides :</span>
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <button type="button" class="btn-pos-bill px-3 py-1.5 rounded-brand bg-white dark:bg-[#0B0F19] border border-gray-200 dark:border-gray-700 text-xs font-bold font-mono text-brand-text dark:text-white hover:border-brand-orange hover:text-brand-orange active:scale-95 transition-all shadow-2xs" data-bill-exact="true">
                         Compte exact
@@ -126,7 +126,7 @@
                 <label for="pos-amount-to-charge-input" class="text-xs font-bold text-gray-700 dark:text-gray-300">
                     Montant débité pour ce règlement :
                 </label>
-                <span class="text-[11px] text-gray-400">Paiement partiel autorisé</span>
+                <span class="text-[13px] text-gray-400">Paiement partiel autorisé</span>
             </div>
             <input
                 type="number"

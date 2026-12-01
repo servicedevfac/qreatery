@@ -558,17 +558,17 @@ document.addEventListener('DOMContentLoaded', function () {
                     logoHtml +
                     '<div class="min-w-0">' +
                         '<p class="text-sm font-bold text-brand-text dark:text-white truncate">' + escapeHtml(r.name) + '</p>' +
-                        '<p class="text-[11px] text-gray-400 font-mono truncate">/' + escapeHtml(r.slug) + '</p>' +
+                        '<p class="text-[13px] text-gray-400 font-mono truncate">/' + escapeHtml(r.slug) + '</p>' +
                     '</div>' +
                 '</div>' +
             '</td>' +
             '<td class="py-3 px-4">' +
                 '<p class="text-xs text-gray-700 dark:text-gray-300 truncate">' + (r.email ? escapeHtml(r.email) : '<span class="text-gray-400">—</span>') + '</p>' +
-                '<p class="text-[11px] text-gray-400 truncate">' + (r.phone ? escapeHtml(r.phone) : 'Sans téléphone') + '</p>' +
+                '<p class="text-[13px] text-gray-400 truncate">' + (r.phone ? escapeHtml(r.phone) : 'Sans téléphone') + '</p>' +
             '</td>' +
             '<td class="py-3 px-4">' +
-                '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">' + currencyLabel(r.currency) + '</span>' +
-                '<p class="text-[11px] text-gray-400 mt-0.5 truncate">' + (r.timezone ? (r.timezone.split('/')[1] || r.timezone).replace(/_/g, ' ') : 'Abidjan') + '</p>' +
+                '<span class="inline-block px-2 py-0.5 rounded text-[13px] font-bold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300">' + currencyLabel(r.currency) + '</span>' +
+                '<p class="text-[13px] text-gray-400 mt-0.5 truncate">' + (r.timezone ? (r.timezone.split('/')[1] || r.timezone).replace(/_/g, ' ') : 'Abidjan') + '</p>' +
             '</td>' +
             '<td class="py-3 px-4 text-center">' +
                 getStatusBadgeHtml(r.status) +
@@ -594,14 +594,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     '<div class="w-8 h-8 rounded-brand bg-brand-orange/10 text-brand-orange flex items-center justify-center font-bold text-xs shrink-0">' + (r.name ? r.name.charAt(0).toUpperCase() : 'R') + '</div>' +
                     '<div class="min-w-0">' +
                         '<h4 class="text-sm font-bold text-brand-text dark:text-white truncate">' + escapeHtml(r.name) + '</h4>' +
-                        '<p class="text-[11px] text-gray-400 font-mono truncate">/' + escapeHtml(r.slug) + '</p>' +
+                        '<p class="text-[13px] text-gray-400 font-mono truncate">/' + escapeHtml(r.slug) + '</p>' +
                     '</div>' +
                 '</div>' +
                 '<div>' + getStatusBadgeHtml(r.status) + '</div>' +
             '</div>' +
             '<div class="grid grid-cols-2 gap-2 text-xs text-gray-600 dark:text-gray-300 pt-2 border-t border-gray-100 dark:border-brand-dark-border">' +
-                '<div><span class="text-gray-400 block text-[10px] uppercase">Contact</span>' + (r.phone ? escapeHtml(r.phone) : (r.email ? escapeHtml(r.email) : '—')) + '</div>' +
-                '<div><span class="text-gray-400 block text-[10px] uppercase">Devise</span>' + currencyLabel(r.currency) + '</div>' +
+                '<div><span class="text-gray-400 block text-[12px] uppercase">Contact</span>' + (r.phone ? escapeHtml(r.phone) : (r.email ? escapeHtml(r.email) : '—')) + '</div>' +
+                '<div><span class="text-gray-400 block text-[12px] uppercase">Devise</span>' + currencyLabel(r.currency) + '</div>' +
             '</div>' +
             '<div class="pt-2">' +
                 '<button type="button" class="btn-toggle-status w-full touch-target px-3 py-2 rounded-brand text-xs font-semibold text-center transition-colors focus-ring ' + actionBtnClass + '" data-id="' + r.id + '" data-name="' + escapeHtml(r.name) + '" data-slug="' + escapeHtml(r.slug) + '" data-status="' + r.status + '" data-target="' + targetStatus + '">' +
@@ -1388,7 +1388,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 titleDiv.className = 'min-w-0 flex-1';
 
                 var nameEl = document.createElement('h3');
-                nameEl.className = 'text-lg font-black text-brand-text dark:text-white truncate';
+                nameEl.className = 'text-lg font-black text-brand-text dark:text-white break-words';
                 nameEl.textContent = plan.name;
 
                 titleDiv.appendChild(nameEl);
@@ -1430,13 +1430,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (plan.limits && typeof plan.limits === 'object') {
                     if (plan.limits.employees) {
                         var empLimit = document.createElement('span');
-                        empLimit.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50';
+                        empLimit.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-[13px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50';
                         empLimit.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg> Max ' + escapeHtml(plan.limits.employees) + ' employés';
                         limitsDiv.appendChild(empLimit);
                     }
                     if (plan.limits.tables) {
                         var tabLimit = document.createElement('span');
-                        tabLimit.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-900/50';
+                        tabLimit.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-[13px] font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-900/50';
                         tabLimit.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg> Max ' + escapeHtml(plan.limits.tables) + ' tables';
                         limitsDiv.appendChild(tabLimit);
                     }
@@ -1447,7 +1447,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 featuresContainer.className = 'mt-4 pt-3 border-t border-gray-100 dark:border-brand-dark-border/80 flex-1';
 
                 var featuresTitle = document.createElement('h4');
-                featuresTitle.className = 'text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2';
+                featuresTitle.className = 'text-[13px] font-bold uppercase tracking-wider text-gray-400 mb-2';
                 featuresTitle.textContent = 'Fonctionnalités incluses';
 
                 var featuresList = document.createElement('ul');
@@ -2289,23 +2289,23 @@ document.addEventListener('DOMContentLoaded', function () {
                     '</div>' +
                     '<div class="min-w-0">' +
                         '<div class="font-bold text-brand-text dark:text-white truncate">' + escapeHtml(resto.name || 'Restaurant') + '</div>' +
-                        '<div class="text-[11px] text-gray-400 font-mono truncate">/' + escapeHtml(resto.slug || '') + '</div>' +
+                        '<div class="text-[13px] text-gray-400 font-mono truncate">/' + escapeHtml(resto.slug || '') + '</div>' +
                     '</div>' +
                 '</div>' +
             '</td>' +
             '<td class="py-3 px-4">' +
                 '<span class="font-bold text-brand-orange">' + escapeHtml(plan.name || 'Plan Inconnu') + '</span>' +
-                '<div class="text-[11px] text-gray-500 dark:text-gray-400">' + price + ' ' + currencyLabel(plan.currency) + ' / ' + (plan.billing_period || 'mois') + '</div>' +
+                '<div class="text-[13px] text-gray-500 dark:text-gray-400">' + price + ' ' + currencyLabel(plan.currency) + ' / ' + (plan.billing_period || 'mois') + '</div>' +
             '</td>' +
             '<td class="py-3 px-4">' +
                 '<div class="text-xs text-brand-text dark:text-gray-200">Du ' + formatDate(sub.starts_at) + ' au ' + formatDate(sub.ends_at) + '</div>' +
-                (sub.grace_ends_at ? '<div class="text-[10px] text-amber-600 dark:text-amber-400">Grâce jusqu\'au ' + formatDate(sub.grace_ends_at) + '</div>' : '') +
+                (sub.grace_ends_at ? '<div class="text-[12px] text-amber-600 dark:text-amber-400">Grâce jusqu\'au ' + formatDate(sub.grace_ends_at) + '</div>' : '') +
             '</td>' +
             '<td class="py-3 px-4 text-center">' +
                 getStatusBadge(sub.status) +
             '</td>' +
             '<td class="py-3 px-4">' +
-                '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-gray-100 dark:bg-brand-dark text-gray-700 dark:text-gray-300">' +
+                '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[13px] font-semibold bg-gray-100 dark:bg-brand-dark text-gray-700 dark:text-gray-300">' +
                     paymentsCount + ' règlement' + (paymentsCount > 1 ? 's' : '') +
                 '</span>' +
             '</td>' +
@@ -2724,11 +2724,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         var amount = (p.amount_minor / 100).toLocaleString('fr-FR') + ' ' + currencyLabel(p.currency);
                         div.innerHTML = '<div>' +
                             '<span class="font-bold text-brand-text dark:text-white">' + amount + '</span>' +
-                            '<span class="text-[11px] text-gray-400 block">' + frenchLabel(PAYMENT_METHOD_LABELS, p.method, 'Moyen non précisé') + (p.transaction_reference ? ' — Réf. ' + escapeHtml(p.transaction_reference) : '') + '</span>' +
+                            '<span class="text-[13px] text-gray-400 block">' + frenchLabel(PAYMENT_METHOD_LABELS, p.method, 'Moyen non précisé') + (p.transaction_reference ? ' — Réf. ' + escapeHtml(p.transaction_reference) : '') + '</span>' +
                         '</div>' +
                         '<div class="text-right">' +
-                            '<span class="px-2 py-0.5 rounded text-[10px] font-bold ' + (p.status === 'succeeded' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-gray-100 text-gray-700') + '">' + frenchLabel(PAYMENT_STATUS_LABELS, p.status) + '</span>' +
-                            '<span class="text-[10px] text-gray-400 block mt-0.5">' + formatDate(p.created_at) + '</span>' +
+                            '<span class="px-2 py-0.5 rounded text-[12px] font-bold ' + (p.status === 'succeeded' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-gray-100 text-gray-700') + '">' + frenchLabel(PAYMENT_STATUS_LABELS, p.status) + '</span>' +
+                            '<span class="text-[12px] text-gray-400 block mt-0.5">' + formatDate(p.created_at) + '</span>' +
                         '</div>';
                         detailsPaymentsList.appendChild(div);
                     });
@@ -2746,9 +2746,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         var actorName = h.actor ? h.actor.name : 'Système';
                         div.innerHTML = '<div class="flex items-center justify-between">' +
                             '<span class="font-bold text-brand-text dark:text-white">' + (h.from_status ? frenchLabel(SUBSCRIPTION_STATUS_LABELS, h.from_status) : 'Création') + ' &rarr; <span class="text-brand-orange">' + frenchLabel(SUBSCRIPTION_STATUS_LABELS, h.to_status) + '</span></span>' +
-                            '<span class="text-[10px] text-gray-400">' + formatDate(h.created_at) + ' par ' + escapeHtml(actorName) + '</span>' +
+                            '<span class="text-[12px] text-gray-400">' + formatDate(h.created_at) + ' par ' + escapeHtml(actorName) + '</span>' +
                         '</div>' +
-                        (h.reason ? '<p class="text-[11px] text-gray-500 italic">« ' + escapeHtml(h.reason) + ' »</p>' : '');
+                        (h.reason ? '<p class="text-[13px] text-gray-500 italic">« ' + escapeHtml(h.reason) + ' »</p>' : '');
                         detailsHistoryList.appendChild(div);
                     });
                 }

@@ -122,10 +122,10 @@
                                     @endif
                                 </p>
                                 @if(! empty($auditLog->metadata['reason']))
-                                    <p class="text-[11px] text-gray-500 italic mt-0.5">« {{ $auditLog->metadata['reason'] }} »</p>
+                                    <p class="text-[13px] text-gray-500 italic mt-0.5">« {{ $auditLog->metadata['reason'] }} »</p>
                                 @endif
                             </div>
-                            <time datetime="{{ $auditLog->created_at?->toIso8601String() }}" class="text-[11px] text-gray-400 shrink-0">
+                            <time datetime="{{ $auditLog->created_at?->toIso8601String() }}" class="text-[13px] text-gray-400 shrink-0">
                                 {{ $auditLog->created_at?->timezone('Africa/Abidjan')->format('d/m/Y à H:i') }}
                             </time>
                         </li>

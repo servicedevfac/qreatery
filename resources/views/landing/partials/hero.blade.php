@@ -85,7 +85,7 @@
                                 <span class="text-xs font-bold text-gray-300 ml-2 tracking-wide uppercase truncate">Écran cuisine — En direct</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                                <span class="text-[13px] px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                                     Connecté
                                 </span>
@@ -98,7 +98,7 @@
                             <div class="bg-[#0B0F19] border border-brand-orange/40 rounded-brand p-3 space-y-2">
                                 <div class="flex items-center justify-between text-xs">
                                     <span class="font-bold text-brand-orange whitespace-nowrap">Table 4</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[12px] font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         08 min
                                     </span>
@@ -106,11 +106,11 @@
                                 <div class="space-y-1 text-xs text-gray-200">
                                     <p class="font-medium">• 1x Poulet braisé d'Abidjan</p>
                                     <p class="font-medium">• 2x Alloco bananes mûres</p>
-                                    <p class="text-[11px] text-gray-400 italic">Note : piment doux à part</p>
+                                    <p class="text-[13px] text-gray-400 italic">Note : piment doux à part</p>
                                 </div>
                                 <div class="pt-1 flex items-center justify-between border-t border-gray-800/80">
-                                    <span class="text-[10px] text-gray-400">#CMD-1042</span>
-                                    <span class="text-[10px] font-bold text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded">En préparation</span>
+                                    <span class="text-[12px] text-gray-400">#CMD-1042</span>
+                                    <span class="text-[12px] font-bold text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded">En préparation</span>
                                 </div>
                             </div>
 
@@ -118,7 +118,7 @@
                             <div class="bg-[#0B0F19] border border-gray-800 rounded-brand p-3 space-y-2">
                                 <div class="flex items-center justify-between text-xs">
                                     <span class="font-bold text-white whitespace-nowrap">À emporter</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[12px] font-mono font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         03 min
                                     </span>
@@ -128,8 +128,8 @@
                                     <p class="font-medium">• 1x Jus de Bissap Frais</p>
                                 </div>
                                 <div class="pt-1 flex items-center justify-between border-t border-gray-800/80">
-                                    <span class="text-[10px] text-gray-400">#CMD-1043</span>
-                                    <span class="text-[10px] font-bold text-sky-400 bg-sky-950/60 px-2 py-0.5 rounded">En attente</span>
+                                    <span class="text-[12px] text-gray-400">#CMD-1043</span>
+                                    <span class="text-[12px] font-bold text-sky-400 bg-sky-950/60 px-2 py-0.5 rounded">En attente</span>
                                 </div>
                             </div>
                         </div>
@@ -141,21 +141,21 @@
                         <div class="bg-[#0B0F19] rounded-xl p-2.5 space-y-2 border border-gray-800">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="w-5 h-5 rounded-brand bg-brand-orange text-white text-[10px] font-black flex items-center justify-center">Q</span>
-                                    <span class="text-[11px] font-bold text-white">Menu Table 4</span>
+                                    <span class="w-5 h-5 rounded-brand bg-brand-orange text-white text-[12px] font-black flex items-center justify-center">Q</span>
+                                    <span class="text-[13px] font-bold text-white">Menu Table 4</span>
                                 </div>
-                                <span class="text-[9px] px-1.5 py-0.5 bg-brand-orange/20 text-brand-orange rounded-full font-bold">QR Actif</span>
+                                <span class="text-[12px] px-1.5 py-0.5 bg-brand-orange/20 text-brand-orange rounded-full font-bold">QR Actif</span>
                             </div>
                             <!-- Produit menu client -->
                             <div class="bg-[#111827] rounded-brand p-2 border border-gray-800 space-y-1">
-                                <div class="text-[11px] font-bold text-white leading-tight">Poulet Braisé & Alloco</div>
-                                <div class="text-[10px] text-brand-orange font-bold font-mono">4 500 FCFA</div>
-                                <div class="w-full bg-brand-orange text-white text-[10px] font-bold py-1 text-center rounded-sm">
+                                <div class="text-[13px] font-bold text-white leading-tight">Poulet Braisé & Alloco</div>
+                                <div class="text-[12px] text-brand-orange font-bold font-mono">4 500 FCFA</div>
+                                <div class="w-full bg-brand-orange text-white text-[12px] font-bold py-1 text-center rounded-sm">
                                     + Ajouter au panier
                                 </div>
                             </div>
                             <!-- Barre panier -->
-                            <div class="flex items-center justify-between text-[10px] bg-brand-orange/15 px-2 py-1 rounded text-white font-medium">
+                            <div class="flex items-center justify-between text-[12px] bg-brand-orange/15 px-2 py-1 rounded text-white font-medium">
                                 <span>Panier (2 articles)</span>
                                 <span class="font-bold font-mono">6 000 FCFA</span>
                             </div>
@@ -170,7 +170,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="text-[10px] font-semibold text-gray-400">Caisse POS multi-moyens</div>
+                            <div class="text-[12px] font-semibold text-gray-400">Caisse POS multi-moyens</div>
                             <div class="text-xs font-bold text-white font-mono">Espèces • Mobile Money • CB</div>
                         </div>
                     </div>

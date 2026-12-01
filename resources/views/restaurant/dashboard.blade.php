@@ -71,7 +71,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ number_format($chargesTodayMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-1">Paiements encaissés avec succès</p>
+                <p class="text-[13px] text-gray-500 mt-1">Paiements encaissés avec succès</p>
             </div>
         </div>
 
@@ -87,7 +87,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ $activeOrdersCount }} <span class="text-xs font-semibold text-gray-500">en cours</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-1">{{ $totalOrdersTodayCount }} {{ $totalOrdersTodayCount > 1 ? 'commandes reçues' : 'commande reçue' }} aujourd'hui</p>
+                <p class="text-[13px] text-gray-500 mt-1">{{ $totalOrdersTodayCount }} {{ $totalOrdersTodayCount > 1 ? 'commandes reçues' : 'commande reçue' }} aujourd'hui</p>
             </div>
         </div>
 
@@ -103,7 +103,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ $occupiedTables }} <span class="text-xs font-semibold text-gray-500">/ {{ $totalTables }} tables</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-1">
+                <p class="text-[13px] text-gray-500 mt-1">
                     {{ $totalTables > 0 ? round(($occupiedTables / $totalTables) * 100) : 0 }} % d'occupation actuelle
                 </p>
             </div>
@@ -121,7 +121,7 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ number_format($avgBasketMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[11px] text-gray-500 mt-1">Moyenne par commande payée aujourd'hui</p>
+                <p class="text-[13px] text-gray-500 mt-1">Moyenne par commande payée aujourd'hui</p>
             </div>
         </div>
     </div>
@@ -214,13 +214,13 @@
                                     'cancelled' => 'Annulée',
                                 ];
                             @endphp
-                            <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold border whitespace-nowrap {{ $statusStyles[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
+                            <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[13px] font-bold border whitespace-nowrap {{ $statusStyles[$order->preparation_status] ?? 'bg-gray-100 text-gray-700' }}">
                                 {{ $statusLabels[$order->preparation_status] ?? $order->preparation_status }}
                             </span>
 
                             <!-- Montant -->
                             <span class="text-sm font-black text-brand-text dark:text-white text-right whitespace-nowrap">
-                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[10px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
+                                {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                             </span>
                         </div>
                     </div>
@@ -252,7 +252,7 @@
                                 <span class="font-bold text-xs text-brand-text dark:text-white truncate">{{ $tbl->label }}</span>
                                 <span class="w-2 h-2 rounded-full {{ $isOccupied ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500' }}"></span>
                             </div>
-                            <div class="mt-2 text-[11px] text-gray-500 flex items-center justify-between">
+                            <div class="mt-2 text-[13px] text-gray-500 flex items-center justify-between">
                                 <span>{{ $tbl->capacity }} places</span>
                                 <span class="font-semibold {{ $isOccupied ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                     {{ $isOccupied ? 'Occupée' : 'Libre' }}
@@ -272,9 +272,9 @@
                 <div class="p-3 bg-brand-light dark:bg-brand-orange/10 rounded-brand flex items-center justify-between">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-brand-orange">QR Code À Emporter</p>
-                        <p class="text-[11px] text-gray-500 truncate">Menu digital pour commandes directes</p>
+                        <p class="text-[13px] text-gray-500 truncate">Menu digital pour commandes directes</p>
                     </div>
-                    <a href="/?restaurant={{ $restaurant->slug }}" target="_blank" class="px-2.5 py-1 bg-brand-orange text-white text-[11px] font-bold rounded hover:bg-brand-orange-dark transition-colors shrink-0">
+                    <a href="/?restaurant={{ $restaurant->slug }}" target="_blank" class="px-2.5 py-1 bg-brand-orange text-white text-[13px] font-bold rounded hover:bg-brand-orange-dark transition-colors shrink-0">
                         Ouvrir
                     </a>
                 </div>
