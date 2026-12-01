@@ -103,11 +103,13 @@
                             data-status="{{ $order->preparation_status }}"
                             data-payment-status="{{ $order->payment_status }}">
                             <!-- N° Commande avec alerte éventuelle -->
-                            <td class="p-3.5 font-bold font-mono text-brand-text dark:text-white flex items-center gap-1.5">
-                                @if($isLate)
-                                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping" title="Retard critique (+45 min)"></span>
-                                @endif
-                                <span>#{{ $order->number }}</span>
+                            <td class="p-3.5 font-bold font-mono text-brand-text dark:text-white whitespace-nowrap">
+                                <div class="flex items-center gap-1.5">
+                                    @if($isLate)
+                                        <span class="w-2 h-2 shrink-0 rounded-full bg-red-500 animate-ping" title="Retard critique (+45 min)"></span>
+                                    @endif
+                                    <span title="{{ $order->number }}">#{{ substr($order->number, -4) }}</span>
+                                </div>
                             </td>
 
                             <!-- Heure -->

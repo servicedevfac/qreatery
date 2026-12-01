@@ -41,6 +41,7 @@ class CategorySeeder extends Seeder
                 'name' => 'Boissons & Cocktails',
                 'slug' => 'boissons-cocktails',
                 'description' => 'Jus naturels de saison, cocktails signatures et rafraîchissements.',
+                'preparation_station' => 'bar',
                 'position' => 4,
                 'is_active' => true,
             ],

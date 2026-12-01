@@ -25,7 +25,7 @@
                     <div class="flex items-center gap-3">
                         <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                         <div>
-                            <p class="text-sm font-bold">Commande en retard (plus de 45 min) — n° {{ substr($lateOrder->number, -6) }}</p>
+                            <p class="text-sm font-bold">Commande #{{ substr($lateOrder->number, -4) }} en retard (plus de 45 min)</p>
                             <p class="text-xs text-red-600/80 dark:text-red-400/80">
                                 Lancée {{ $lateOrder->created_at->locale('fr')->diffForHumans() }} • {{ $lateOrder->mode === 'dine_in' ? ($lateOrder->restaurantTable?->label ?? 'Sur place') : 'À emporter' }}
                             </p>
@@ -252,9 +252,9 @@
                                 <span class="font-bold text-xs text-brand-text dark:text-white truncate">{{ $tbl->label }}</span>
                                 <span class="w-2 h-2 rounded-full {{ $isOccupied ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500' }}"></span>
                             </div>
-                            <div class="mt-2 text-[13px] text-gray-500 flex items-center justify-between">
-                                <span>{{ $tbl->capacity }} places</span>
-                                <span class="font-semibold {{ $isOccupied ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                            <div class="mt-2 text-[13px] text-gray-500 flex flex-wrap items-center justify-between gap-x-2">
+                                <span class="whitespace-nowrap">{{ $tbl->capacity }} places</span>
+                                <span class="whitespace-nowrap font-semibold {{ $isOccupied ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                     {{ $isOccupied ? 'Occupée' : 'Libre' }}
                                 </span>
                             </div>

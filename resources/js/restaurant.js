@@ -545,6 +545,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             var name = document.getElementById('cat-name')?.value.trim();
             var description = document.getElementById('cat-desc')?.value.trim() || null;
+            var station = document.getElementById('cat-station')?.value || 'kitchen';
 
             var submitBtn = document.getElementById('btn-submit-create-category');
             if (submitBtn) {
@@ -561,7 +562,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         'X-CSRF-TOKEN': csrfToken
                     },
                     credentials: 'same-origin',
-                    body: JSON.stringify({ name: name, description: description, is_active: true })
+                    body: JSON.stringify({ name: name, description: description, preparation_station: station, is_active: true })
                 });
 
                 if (res.status === 401) {
@@ -650,6 +651,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btnOpenCreateTable) {
         btnOpenCreateTable.addEventListener('click', function () {
             requireAuth(function () {
+                if (createTableError) createTableError.classList.add('hidden');
+                if (formCreateTable) formCreateTable.reset();
                 openModal('modal-create-table');
             });
         });
@@ -900,11 +903,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 var data = await res.json();
                 var order = data.data;
 
-                if (modalOrderNumber) modalOrderNumber.textContent = 'Commande #' + order.number;
+                if (modalOrderNumber) modalOrderNumber.textContent = 'Commande #' + String(order.number || order.id).slice(-4);
                 if (modalOrderDate) {
-                    modalOrderDate.textContent = (order.mode === 'dine_in' ? 'Sur place (Table ' + (order.table?.label || 'N/A') + ')' : 'À emporter') +
+                    var tableLabel = String(order.table?.label || '').trim();
+                    if (/^\d+$/.test(tableLabel)) tableLabel = 'Table ' + tableLabel;
+                    modalOrderDate.textContent = (order.mode === 'dine_in' ? 'Sur place' + (tableLabel ? ' (' + tableLabel + ')' : '') : 'À emporter') +
                         ' • ' + (order.customer_name || 'Client sans nom');
                 }
+                var prepLabels = { pending: 'En attente', accepted: 'Acceptée', preparing: 'En cuisine', ready: 'Prête', served: 'Servie', completed: 'Terminée', cancelled: 'Annulée', rejected: 'Refusée' };
+                var paymentLabels = { paid: 'Payée', partially_paid: 'Paiement partiel', refunded: 'Remboursée', partially_refunded: 'Remboursement partiel' };
 
                 var itemsHtml = '';
                 if (order.items && order.items.length) {
@@ -941,8 +948,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 modalOrderContent.innerHTML =
                     '<div class="space-y-4">' +
                     '<div class="bg-gray-50 dark:bg-brand-dark p-3.5 rounded-brand space-y-2">' +
-                    '<div class="flex items-center justify-between text-xs text-gray-500"><span>Statut actuel :</span><span class="font-bold uppercase text-brand-orange">' + (order.preparation_status || 'N/A') + '</span></div>' +
-                    '<div class="flex items-center justify-between text-xs text-gray-500"><span>Paiement :</span><span class="font-bold ' + (order.payment_status === 'paid' ? 'text-emerald-600' : 'text-amber-600') + '">' + (order.payment_status === 'paid' ? 'Payé' : 'En attente') + '</span></div>' +
+                    '<div class="flex items-center justify-between text-xs text-gray-500"><span>Statut actuel :</span><span class="font-bold text-brand-orange">' + (prepLabels[order.preparation_status] || 'Inconnu') + '</span></div>' +
+                    '<div class="flex items-center justify-between text-xs text-gray-500"><span>Paiement :</span><span class="font-bold ' + (order.payment_status === 'paid' ? 'text-emerald-600' : 'text-amber-600') + '">' + (paymentLabels[order.payment_status] || 'En attente') + '</span></div>' +
                     (order.notes ? '<div class="text-xs text-gray-500 bg-white dark:bg-brand-dark-card p-2 rounded border border-gray-200 dark:border-brand-dark-border"><strong>Remarque client :</strong> ' + order.notes + '</div>' : '') +
                     '</div>' +
                     '<div class="bg-gray-50 dark:bg-brand-dark p-3 rounded-brand">' +
@@ -979,11 +986,11 @@ document.addEventListener('DOMContentLoaded', function () {
                                 }
 
                                 if (sRes.ok) {
-                                    showToast('Statut de la commande mis à jour : ' + nextStatus, 'success');
+                                    showToast('Commande mise à jour : ' + (prepLabels[nextStatus] || nextStatus).toLowerCase(), 'success');
                                     closeOrderModal();
                                     setTimeout(function () { window.location.reload(); }, 600);
                                 } else {
-                                    showToast('Échec de la transition de statut', 'error');
+                                    showToast('Impossible de changer le statut de la commande.', 'error');
                                 }
                             } catch (err) {
                                 console.error('Erreur transition:', err);
@@ -1117,6 +1124,12 @@ document.addEventListener('DOMContentLoaded', function () {
             var name = document.getElementById('member-name')?.value.trim();
             var email = document.getElementById('member-email')?.value.trim();
             var role = document.getElementById('member-role')?.value;
+            var payload = { name: name, email: email, role: role };
+            // Cuisine et salle partagent le rôle serveur « staff » : on transmet le rôle et ses droits.
+            if (role === 'kitchen' || role === 'waiter') {
+                payload.role = 'staff';
+                payload.permissions = ['restaurant.view', 'orders.view', 'orders.manage'];
+            }
 
             var submitBtn = document.getElementById('btn-submit-create-member');
             if (submitBtn) {
@@ -1133,7 +1146,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         'X-CSRF-TOKEN': csrfToken
                     },
                     credentials: 'same-origin',
-                    body: JSON.stringify({ name: name, email: email, role: role })
+                    body: JSON.stringify(payload)
                 });
 
                 if (res.status === 401) {
@@ -1215,166 +1228,6 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ==========================================================
      * 11. GESTION DES TABLES ET CONFIGURATION DES QR CODES
      * ========================================================== */
-    // 11.1 Ouverture modale ajout de table
-    var btnOpenCreateTable = document.getElementById('btn-open-create-table');
-    if (btnOpenCreateTable) {
-        btnOpenCreateTable.addEventListener('click', function () {
-            var errBox = document.getElementById('create-table-error');
-            if (errBox) errBox.classList.add('hidden');
-            var form = document.getElementById('form-create-table');
-            if (form) form.reset();
-            openModal('modal-create-table');
-        });
-    }
-
-    // 11.2 Soumission création table
-    var formCreateTable = document.getElementById('form-create-table');
-    if (formCreateTable) {
-        formCreateTable.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var errBox = document.getElementById('create-table-error');
-            var submitBtn = document.getElementById('btn-submit-create-table');
-            if (errBox) errBox.classList.add('hidden');
-
-            var label = document.getElementById('table-label')?.value?.trim();
-            var capacity = parseInt(document.getElementById('table-capacity')?.value, 10) || 4;
-            var isActive = document.getElementById('table-is-active')?.checked ?? true;
-
-            if (!label) return;
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Création...';
-            }
-
-            try {
-                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    credentials: 'same-origin',
-                    body: JSON.stringify({
-                        label: label,
-                        capacity: capacity,
-                        is_active: isActive
-                    })
-                });
-
-                if (res.status === 401) {
-                    closeModal('modal-create-table');
-                    openModal('modal-owner-auth');
-                    return;
-                }
-
-                if (!res.ok) {
-                    var errData = await res.json().catch(function () { return {}; });
-                    if (errBox) {
-                        errBox.textContent = errData.message || 'Impossible de créer la table.';
-                        errBox.classList.remove('hidden');
-                    }
-                    return;
-                }
-
-                closeModal('modal-create-table');
-                showToast('Table "' + label + '" et son QR Code créés avec succès !', 'success');
-                setTimeout(function () { window.location.reload(); }, 600);
-            } catch (err) {
-                console.error('Erreur création table:', err);
-                if (errBox) {
-                    errBox.textContent = 'Erreur réseau lors de la création.';
-                    errBox.classList.remove('hidden');
-                }
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Créer la table';
-                }
-            }
-        });
-    }
-
-    // 11.3 Suppression de table
-    document.querySelectorAll('.btn-delete-table').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-            var tableId = this.getAttribute('data-id');
-            var label = this.getAttribute('data-label') || ('#' + tableId);
-
-            if (!confirm('Êtes-vous sûr de vouloir supprimer la ' + label + ' ? Son QR code sera également révoqué.')) {
-                return;
-            }
-
-            try {
-                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables/' + tableId, {
-                    method: 'DELETE',
-                    headers: {
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    credentials: 'same-origin'
-                });
-
-                if (res.status === 401) {
-                    openModal('modal-owner-auth');
-                    return;
-                }
-
-                if (res.ok) {
-                    showToast('Table ' + label + ' supprimée avec succès.', 'success');
-                    var card = this.closest('.table-card');
-                    if (card) {
-                        card.style.opacity = '0';
-                        setTimeout(function () { card.remove(); }, 300);
-                    }
-                } else {
-                    showToast('Impossible de supprimer cette table.', 'error');
-                }
-            } catch (err) {
-                console.error('Erreur suppression table:', err);
-                showToast('Erreur réseau lors de la suppression.', 'error');
-            }
-        });
-    });
-
-    // 11.4 Libération / Clôture de table occupée
-    document.querySelectorAll('.btn-close-table').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-            var tableId = this.getAttribute('data-id');
-            var label = this.getAttribute('data-label') || ('#' + tableId);
-
-            if (!confirm('Clôturer les commandes actives et libérer la ' + label + ' ?')) {
-                return;
-            }
-
-            try {
-                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables/' + tableId + '/close', {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    credentials: 'same-origin'
-                });
-
-                if (res.status === 401) {
-                    openModal('modal-owner-auth');
-                    return;
-                }
-
-                if (res.ok) {
-                    showToast('Table ' + label + ' libérée !', 'success');
-                    setTimeout(function () { window.location.reload(); }, 500);
-                } else {
-                    showToast('Impossible de libérer cette table.', 'error');
-                }
-            } catch (err) {
-                console.error('Erreur clôture table:', err);
-            }
-        });
-    });
-
     // 11.5 Modale de configuration générale des QR Codes
     var btnOpenQrConfig = document.getElementById('btn-open-qr-config');
     var triggerQrConfigBtns = document.querySelectorAll('.btn-trigger-qr-config');

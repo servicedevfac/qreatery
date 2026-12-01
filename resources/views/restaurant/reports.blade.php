@@ -118,7 +118,7 @@
                                 #{{ $index + 1 }}
                             </span>
                             <div class="min-w-0">
-                                <p class="font-bold text-sm text-brand-text dark:text-white truncate">
+                                <p class="font-bold text-sm text-brand-text dark:text-white break-words line-clamp-2">
                                     {{ $prod['product_name'] }}
                                 </p>
                                 <p class="text-xs text-gray-500">

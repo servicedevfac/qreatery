@@ -269,6 +269,20 @@
                 ></textarea>
             </div>
 
+            <div>
+                <label for="cat-station" class="font-bold text-gray-700 dark:text-gray-300 block mb-1">
+                    Préparé par
+                </label>
+                <select
+                    id="cat-station"
+                    class="w-full p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white focus:outline-none focus:border-brand-orange"
+                >
+                    <option value="kitchen" selected>La cuisine (plats, desserts…)</option>
+                    <option value="bar">Le bar (boissons, cocktails…)</option>
+                </select>
+                <p class="mt-1 text-gray-500">Les commandes de cette catégorie s'afficheront sur l'écran de ce poste.</p>
+            </div>
+
             <div class="pt-4 border-t border-gray-200 dark:border-brand-dark-border flex items-center justify-end gap-2">
                 <button
                     type="button"
