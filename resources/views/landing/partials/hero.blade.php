@@ -72,7 +72,7 @@
             <!-- Colonne Droite : Composition visuelle des interfaces réelles -->
             <div class="lg:col-span-6 relative">
                 <!-- Conteneur d'illustration UI -->
-                <div class="relative mx-auto max-w-lg lg:max-w-none sm:mb-10">
+                <div class="relative mx-auto max-w-lg lg:max-w-none">
                     
                     <!-- Carte 1 : Écran Cuisine KDS (Arrière-plan principal) -->
                     <div class="bg-[#111827] border border-gray-700/80 rounded-brand-xl p-4 sm:p-5 shadow-2xl glow-card">
@@ -135,8 +135,11 @@
                         </div>
                     </div>
 
-                    <!-- Carte 2 : Smartphone simulation menu client (Superposé à droite) -->
-                    <div class="hidden sm:block absolute -bottom-8 -right-4 w-60 bg-[#111827] border-2 border-brand-orange/60 rounded-2xl p-3 shadow-2xl glow-orange transform hover:scale-105 transition-transform duration-300">
+                    <!-- Maquettes secondaires sous l'écran cuisine : côte à côte, sans rien recouvrir -->
+                    <div class="mt-4 hidden sm:flex items-end justify-between gap-4">
+
+                    <!-- Carte 2 : Smartphone simulation menu client -->
+                    <div class="order-2 w-60 shrink-0 bg-[#111827] border-2 border-brand-orange/60 rounded-2xl p-3 shadow-2xl glow-orange">
                         <div class="w-12 h-1 bg-gray-700 rounded-full mx-auto mb-2.5"></div>
                         <div class="bg-[#0B0F19] rounded-xl p-2.5 space-y-2 border border-gray-800">
                             <div class="flex items-center justify-between">
@@ -163,8 +166,8 @@
                     </div>
 
                     <!-- Badge Flottant : Encaissement Caisse POS -->
-                    <div class="absolute -bottom-8 -left-4 hidden sm:flex z-10 items-center gap-2.5 bg-[#111827] border border-gray-700 px-3.5 py-2.5 rounded-brand-lg shadow-xl">
-                        <div class="w-8 h-8 rounded-brand bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                    <div class="order-1 flex items-center gap-2.5 min-w-0 bg-[#111827] border border-gray-700 px-3.5 py-2.5 rounded-brand-lg shadow-xl">
+                        <div class="w-8 h-8 shrink-0 rounded-brand bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                             </svg>
@@ -173,6 +176,7 @@
                             <div class="text-[12px] font-semibold text-gray-400">Caisse POS multi-moyens</div>
                             <div class="text-xs font-bold text-white font-mono">Espèces • Mobile Money • CB</div>
                         </div>
+                    </div>
                     </div>
 
                 </div>
