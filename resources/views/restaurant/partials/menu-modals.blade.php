@@ -37,7 +37,7 @@
                         id="prod-category"
                         class="w-full p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white focus:outline-none focus:border-brand-orange"
                     >
-                        <option value="">Sélectionner une catégorie</option>
+                        <option value="">Aucune catégorie (rubrique « Autres plats »)</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                         @endforeach
@@ -154,7 +154,7 @@
                         id="edit-prod-category"
                         class="w-full p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white focus:outline-none focus:border-brand-orange"
                     >
-                        <option value="">Sélectionner une catégorie</option>
+                        <option value="">Aucune catégorie (rubrique « Autres plats »)</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                         @endforeach

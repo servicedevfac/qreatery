@@ -2,9 +2,22 @@
     $categories = $restaurant->categories()->withCount('products')->orderBy('position')->get();
     $products = $restaurant->products()->with(['category', 'variants', 'optionGroups.options'])->orderBy('position')->get();
     $optionGroups = $restaurant->optionGroups()->with('options')->orderBy('position')->get();
+    // Même règle que la carte client : plat actif, disponible, et sans catégorie ou dans une catégorie visible.
+    $visibleToCustomers = $products->filter(fn ($p) => $p->status === 'active' && $p->is_available
+        && (! $p->category || ($p->category->is_active && ! $p->category->archived_at)));
 @endphp
 
 <div class="space-y-6">
+    @if($products->isNotEmpty() && $visibleToCustomers->isEmpty())
+        <div class="p-4 rounded-brand-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3" role="alert">
+            <svg class="w-5 h-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            <div>
+                <p class="font-bold text-sm">Vos clients ne voient encore aucun plat</p>
+                <p class="mt-0.5">Vérifiez que vos plats sont « En stock » et que leur catégorie est « Visible sur la carte » (onglet Catégories).</p>
+            </div>
+        </div>
+    @endif
+
     <!-- Barre Supérieure : Navigation par Onglets & Actions -->
     <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-brand-dark-border">
         <!-- Onglets Menu -->
@@ -75,7 +88,7 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-[12px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-orange-100 dark:bg-brand-orange/15 text-brand-orange">
-                                {{ $prod->category?->name ?? 'Sans catégorie' }}
+                                {{ $prod->category?->name ?? 'Autres plats' }}
                             </span>
                             <span class="font-black text-sm text-brand-text dark:text-white shrink-0 whitespace-nowrap">
                                 {{ number_format($prod->price_minor / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>

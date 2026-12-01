@@ -405,7 +405,18 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         });
 
         // Cas aucun produit trouvé
-        if (totalRenderedProducts === 0) {
+        const menuIsEmpty = state.categories.every(cat => !(cat.products || []).length);
+        if (totalRenderedProducts === 0 && menuIsEmpty) {
+            container.innerHTML = `
+                <div class="text-center py-12 px-4 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-text dark:text-white">La carte n'est pas encore disponible</h3>
+                    <p class="text-xs text-gray-500 mt-1">Le restaurant prépare son menu. Revenez dans quelques instants ou demandez au personnel.</p>
+                </div>
+            `;
+        } else if (totalRenderedProducts === 0) {
             container.innerHTML = `
                 <div class="text-center py-12 px-4 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border">
                     <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-brand-orange/10 text-brand-orange flex items-center justify-center">
