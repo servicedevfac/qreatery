@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
 use App\Models\User;
+use App\RestaurantRole;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -23,10 +24,13 @@ class CreateRestaurantMemberAction
                 $user->forceFill(['is_active' => true])->save();
             }
 
+            $role = RestaurantRole::from($data['role']);
+
             return $restaurant->memberships()->create([
                 'user_id' => $user->id,
-                'role' => $data['role'],
-                'permissions' => $data['permissions'] ?? [],
+                'role' => $role,
+                // Sans droits précisés, le membre reçoit ceux de son rôle (ex. Cuisine : voir et traiter les commandes).
+                'permissions' => ($data['permissions'] ?? []) ?: $role->defaultPermissions(),
                 'is_active' => true,
             ])->load('user');
         });

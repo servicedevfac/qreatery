@@ -79,7 +79,7 @@ class RestaurantMembershipSeeder extends Seeder
             RestaurantMembership::query()->updateOrCreate(
                 ['restaurant_id' => $restaurant->id, 'user_id' => $cook->id],
                 [
-                    'role' => RestaurantRole::Staff,
+                    'role' => RestaurantRole::Kitchen,
                     'permissions' => [
                         RestaurantPermission::RestaurantView->value,
                         RestaurantPermission::OrdersView->value,
@@ -96,7 +96,7 @@ class RestaurantMembershipSeeder extends Seeder
             RestaurantMembership::query()->updateOrCreate(
                 ['restaurant_id' => $restaurant->id, 'user_id' => $waiter->id],
                 [
-                    'role' => RestaurantRole::Staff,
+                    'role' => RestaurantRole::Waiter,
                     'permissions' => [
                         RestaurantPermission::RestaurantView->value,
                         RestaurantPermission::OrdersView->value,

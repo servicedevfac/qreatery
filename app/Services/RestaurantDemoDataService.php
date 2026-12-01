@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Actions\BuildRestaurantReportAction;
 use App\Models\Restaurant;
 use App\Models\User;
+use App\RestaurantRole;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -230,7 +231,7 @@ class RestaurantDemoDataService
                 (object) [
                     'id' => 901,
                     'is_active' => true,
-                    'role' => (object) ['value' => 'owner'],
+                    'role' => RestaurantRole::from('owner'),
                     'user' => (object) [
                         'name' => 'Propriétaire Démo',
                         'email' => 'proprietaire-demo@qreatery.test',
@@ -239,7 +240,7 @@ class RestaurantDemoDataService
                 (object) [
                     'id' => 902,
                     'is_active' => true,
-                    'role' => (object) ['value' => 'manager'],
+                    'role' => RestaurantRole::from('manager'),
                     'user' => (object) [
                         'name' => 'Gérant Démo',
                         'email' => 'gerant-demo@qreatery.test',
@@ -248,7 +249,7 @@ class RestaurantDemoDataService
                 (object) [
                     'id' => 903,
                     'is_active' => true,
-                    'role' => (object) ['value' => 'cashier'],
+                    'role' => RestaurantRole::from('cashier'),
                     'user' => (object) [
                         'name' => 'Caissier Démo',
                         'email' => 'caisse-demo@qreatery.test',
@@ -257,7 +258,7 @@ class RestaurantDemoDataService
                 (object) [
                     'id' => 904,
                     'is_active' => true,
-                    'role' => (object) ['value' => 'kitchen'],
+                    'role' => RestaurantRole::from('kitchen'),
                     'user' => (object) [
                         'name' => 'Chef Cuisine Démo',
                         'email' => 'cuisine-demo@qreatery.test',

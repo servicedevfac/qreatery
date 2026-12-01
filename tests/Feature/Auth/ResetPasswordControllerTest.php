@@ -29,6 +29,21 @@ class ResetPasswordControllerTest extends TestCase
         $this->assertDatabaseCount('personal_access_tokens', 0);
     }
 
+    public function test_invited_member_is_verified_after_setting_password(): void
+    {
+        $user = User::factory()->unverified()->create(['email' => 'koffi@example.com']);
+        $token = Password::createToken($user);
+
+        $this->postJson('/api/v1/auth/reset-password', [
+            'email' => 'koffi@example.com',
+            'token' => $token,
+            'password' => 'NewSecretPass123',
+            'password_confirmation' => 'NewSecretPass123',
+        ])->assertOk();
+
+        $this->assertNotNull($user->fresh()->email_verified_at);
+    }
+
     public function test_invalid_token_is_rejected(): void
     {
         User::factory()->create(['email' => 'awa@example.com']);

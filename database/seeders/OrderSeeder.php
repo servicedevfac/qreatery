@@ -344,6 +344,8 @@ class OrderSeeder extends Seeder
                 'order_id' => $order->id,
                 'product_id' => $product->id,
                 'product_name' => $product->name,
+                // Comme une vraie commande : le poste (cuisine ou bar) vient de la catégorie du plat.
+                'preparation_station' => $product->category?->preparation_station?->value ?? 'kitchen',
                 'unit_price_minor' => $unitPrice,
                 'quantity' => $qty,
                 'line_total_minor' => $lineTotal,
@@ -359,5 +361,27 @@ class OrderSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->syncPreparationStations($order);
+    }
+
+    /**
+     * Crée l'état de chaque poste concerné (cuisine, bar) au même stade que la commande.
+     */
+    private function syncPreparationStations(Order $order): void
+    {
+        $order->preparationStations()->delete();
+        $status = $order->preparation_status;
+        $started = in_array($status, ['preparing', 'ready', 'served', 'completed'], true);
+
+        $order->items()->pluck('preparation_station')->unique()->each(
+            fn ($station) => $order->preparationStations()->create([
+                'station' => $station instanceof \BackedEnum ? $station->value : $station,
+                'status' => $status,
+                'accepted_at' => $order->accepted_at,
+                'started_at' => $started ? ($order->accepted_at ?? $order->created_at) : null,
+                'ready_at' => $order->ready_at,
+            ])
+        );
     }
 }

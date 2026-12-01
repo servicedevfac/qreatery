@@ -46,10 +46,10 @@
                     required
                     class="w-full p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white focus:outline-none focus:border-brand-orange"
                 >
-                    <option value="manager">Directeur / Manager (Gestion globale)</option>
-                    <option value="cashier">Caissier (Poste Caisse POS)</option>
-                    <option value="kitchen">Chef Cuisine (Poste Écran KDS)</option>
-                    <option value="waiter">Serveur (Prise de commande &amp; Salle)</option>
+                    <option value="manager">Gérant (gestion du restaurant)</option>
+                    <option value="cashier">Caissier (caisse et encaissements)</option>
+                    <option value="kitchen">Cuisine (écran cuisine)</option>
+                    <option value="waiter">Salle (commandes et appels des clients)</option>
                 </select>
             </div>
 

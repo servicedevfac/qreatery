@@ -1125,11 +1125,6 @@ document.addEventListener('DOMContentLoaded', function () {
             var email = document.getElementById('member-email')?.value.trim();
             var role = document.getElementById('member-role')?.value;
             var payload = { name: name, email: email, role: role };
-            // Cuisine et salle partagent le rôle serveur « staff » : on transmet le rôle et ses droits.
-            if (role === 'kitchen' || role === 'waiter') {
-                payload.role = 'staff';
-                payload.permissions = ['restaurant.view', 'orders.view', 'orders.manage'];
-            }
 
             var submitBtn = document.getElementById('btn-submit-create-member');
             if (submitBtn) {
@@ -1524,6 +1519,252 @@ document.addEventListener('DOMContentLoaded', function () {
                 html.classList.add('dark');
                 localStorage.setItem('qreatery-theme', 'dark');
             }
+        });
+    }
+
+    /* ==========================================================
+     * 12. MODIFICATION : TABLES, CATÉGORIES, ÉQUIPE ET HORAIRES
+     * ========================================================== */
+    function setValue(id, value) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') {
+            el.checked = Boolean(value);
+        } else {
+            el.value = value == null ? '' : value;
+        }
+    }
+
+    function showFormError(errorId, message) {
+        var box = document.getElementById(errorId);
+        if (!box) return;
+        if (message) {
+            box.textContent = message;
+            box.classList.remove('hidden');
+        } else {
+            box.textContent = '';
+            box.classList.add('hidden');
+        }
+    }
+
+    // Envoie la modification, affiche l'erreur dans la fenêtre ou recharge la page en cas de succès.
+    async function sendEdit(options) {
+        showFormError(options.errorId, '');
+        var submitBtn = document.getElementById(options.submitId);
+        var initialLabel = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enregistrement...';
+        }
+
+        try {
+            var res = await fetch(options.url, {
+                method: options.method || 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify(options.body)
+            });
+
+            if (res.status === 401) {
+                closeModal(options.modalId);
+                openModal('modal-owner-auth');
+                return;
+            }
+
+            if (!res.ok) {
+                var data = await res.json().catch(function () { return {}; });
+                var message = data.message || 'Impossible d\'enregistrer la modification.';
+                if (data.errors) {
+                    message = Object.values(data.errors).flat().join(' ');
+                }
+                showFormError(options.errorId, message);
+                return;
+            }
+
+            closeModal(options.modalId);
+            showToast(options.successMessage, 'success');
+            setTimeout(function () { window.location.reload(); }, 700);
+        } catch (err) {
+            console.error('Erreur de modification :', err);
+            showFormError(options.errorId, 'Erreur réseau : la modification n\'a pas été enregistrée.');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = initialLabel;
+            }
+        }
+    }
+
+    function openEditModal(modalId, errorId, fill) {
+        requireAuth(function () {
+            showFormError(errorId, '');
+            fill();
+            openModal(modalId);
+        });
+    }
+
+    // 12.1 Tables
+    document.querySelectorAll('.btn-edit-table').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var data = this.dataset;
+            openEditModal('modal-edit-table', 'edit-table-error', function () {
+                setValue('edit-table-id', data.id);
+                setValue('edit-table-label', data.label);
+                setValue('edit-table-capacity', data.capacity);
+                setValue('edit-table-is-active', data.active === '1');
+            });
+        });
+    });
+
+    var formEditTable = document.getElementById('form-edit-table');
+    if (formEditTable) {
+        formEditTable.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var label = document.getElementById('edit-table-label').value.trim();
+            sendEdit({
+                url: '/api/v1/restaurants/' + restaurantId + '/tables/' + document.getElementById('edit-table-id').value,
+                body: {
+                    label: label,
+                    capacity: parseInt(document.getElementById('edit-table-capacity').value, 10) || 1,
+                    is_active: document.getElementById('edit-table-is-active').checked
+                },
+                modalId: 'modal-edit-table',
+                errorId: 'edit-table-error',
+                submitId: 'btn-submit-edit-table',
+                successMessage: 'Table « ' + label + ' » mise à jour.'
+            });
+        });
+    }
+
+    // 12.2 Catégories
+    document.querySelectorAll('.btn-edit-category').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var data = this.dataset;
+            openEditModal('modal-edit-category', 'edit-category-error', function () {
+                setValue('edit-cat-id', data.id);
+                setValue('edit-cat-name', data.name);
+                setValue('edit-cat-desc', data.description);
+                setValue('edit-cat-station', data.station || 'kitchen');
+                setValue('edit-cat-is-active', data.active === '1');
+            });
+        });
+    });
+
+    var formEditCategory = document.getElementById('form-edit-category');
+    if (formEditCategory) {
+        formEditCategory.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = document.getElementById('edit-cat-name').value.trim();
+            sendEdit({
+                url: '/api/v1/restaurants/' + restaurantId + '/categories/' + document.getElementById('edit-cat-id').value,
+                body: {
+                    name: name,
+                    description: document.getElementById('edit-cat-desc').value.trim() || null,
+                    preparation_station: document.getElementById('edit-cat-station').value,
+                    is_active: document.getElementById('edit-cat-is-active').checked
+                },
+                modalId: 'modal-edit-category',
+                errorId: 'edit-category-error',
+                submitId: 'btn-submit-edit-category',
+                successMessage: 'Catégorie « ' + name + ' » mise à jour.'
+            });
+        });
+    }
+
+    // 12.3 Rôle d'un membre de l'équipe
+    document.querySelectorAll('.btn-edit-member').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var data = this.dataset;
+            openEditModal('modal-edit-member', 'edit-member-error', function () {
+                setValue('edit-member-id', data.id);
+                setValue('edit-member-role', data.role || 'waiter');
+                var nameEl = document.getElementById('edit-member-name');
+                if (nameEl) nameEl.textContent = data.name || '';
+            });
+        });
+    });
+
+    var formEditMember = document.getElementById('form-edit-member');
+    if (formEditMember) {
+        formEditMember.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var roleSelect = document.getElementById('edit-member-role');
+            sendEdit({
+                url: '/api/v1/restaurants/' + restaurantId + '/members/' + document.getElementById('edit-member-id').value,
+                method: 'PATCH',
+                body: { role: roleSelect.value },
+                modalId: 'modal-edit-member',
+                errorId: 'edit-member-error',
+                submitId: 'btn-submit-edit-member',
+                successMessage: 'Rôle mis à jour : ' + roleSelect.options[roleSelect.selectedIndex].text.split(' (')[0] + '.'
+            });
+        });
+    }
+
+    // 12.4 Horaires d'ouverture
+    function syncHoursRow(row) {
+        var closed = row.querySelector('.hours-closed').checked;
+        row.querySelectorAll('.hours-opens, .hours-closes').forEach(function (input) {
+            input.disabled = closed;
+            input.required = !closed;
+        });
+        row.querySelector('.hours-times').classList.toggle('opacity-40', closed);
+    }
+
+    document.querySelectorAll('#form-edit-hours .hours-closed').forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+            syncHoursRow(this.closest('.hours-row'));
+        });
+    });
+
+    var btnOpenEditHours = document.getElementById('btn-open-edit-hours');
+    if (btnOpenEditHours) {
+        btnOpenEditHours.addEventListener('click', function () {
+            var hours = [];
+            try {
+                hours = JSON.parse(this.getAttribute('data-hours') || '[]');
+            } catch (err) {
+                hours = [];
+            }
+            openEditModal('modal-edit-hours', 'edit-hours-error', function () {
+                document.querySelectorAll('#form-edit-hours .hours-row').forEach(function (row) {
+                    var day = parseInt(row.getAttribute('data-day'), 10);
+                    var hour = hours.find(function (h) { return h.day_of_week === day; }) || {};
+                    row.querySelector('.hours-closed').checked = Boolean(hour.is_closed);
+                    row.querySelector('.hours-opens').value = hour.opens_at || '';
+                    row.querySelector('.hours-closes').value = hour.closes_at || '';
+                    syncHoursRow(row);
+                });
+            });
+        });
+    }
+
+    var formEditHours = document.getElementById('form-edit-hours');
+    if (formEditHours) {
+        formEditHours.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var hours = [];
+            document.querySelectorAll('#form-edit-hours .hours-row').forEach(function (row) {
+                var closed = row.querySelector('.hours-closed').checked;
+                hours.push({
+                    day_of_week: parseInt(row.getAttribute('data-day'), 10),
+                    is_closed: closed,
+                    opens_at: closed ? null : (row.querySelector('.hours-opens').value || null),
+                    closes_at: closed ? null : (row.querySelector('.hours-closes').value || null)
+                });
+            });
+            sendEdit({
+                url: '/api/v1/restaurants/' + restaurantId + '/opening-hours',
+                body: { hours: hours },
+                modalId: 'modal-edit-hours',
+                errorId: 'edit-hours-error',
+                submitId: 'btn-submit-edit-hours',
+                successMessage: 'Horaires d\'ouverture enregistrés.'
+            });
         });
     }
 });

@@ -120,6 +120,7 @@
         @include('restaurant.partials.menu-modals')
         @include('restaurant.partials.table-modals')
         @include('restaurant.partials.settings-modals')
+        @include('restaurant.partials.edit-modals')
     @endpush
 
     <!-- Données de contexte pour les scripts front -->

@@ -86,22 +86,7 @@ Route::get('/login', function (Request $request) {
         }
         $membership = $user->restaurantMemberships()->where('is_active', true)->with('restaurant')->first();
         if ($membership) {
-            $role = $membership->role?->value ?? (string) $membership->role;
-            $slug = $membership->restaurant?->slug ?? 'restaurant-repos';
-            $email = strtolower((string) $user->email);
-
-            if ($role === 'cashier') {
-                return redirect("/?view=pos&restaurant={$slug}");
-            }
-            if ($role === 'staff') {
-                if (str_contains($email, 'cook') || str_contains($email, 'kds') || str_contains($email, 'cuisine')) {
-                    return redirect("/?view=kds&restaurant={$slug}");
-                }
-
-                return redirect("/?view=restaurant&section=orders&restaurant={$slug}");
-            }
-
-            return redirect("/?view=restaurant&restaurant={$slug}");
+            return redirect($membership->role->homeUrl($membership->restaurant?->slug ?? 'restaurant-repos'));
         }
 
         return redirect('/?restaurant=restaurant-repos');
@@ -147,22 +132,8 @@ Route::post('/login', function (Request $request) {
 
     $membership = $user->restaurantMemberships()->where('is_active', true)->with('restaurant')->first();
     if ($membership) {
-        $role = $membership->role?->value ?? (string) $membership->role;
-        $slug = $membership->restaurant?->slug ?? 'restaurant-repos';
-        $email = strtolower((string) $user->email);
-
-        if ($role === 'cashier') {
-            return redirect("/?view=pos&restaurant={$slug}")->with('success', "Session caisse ouverte pour {$user->name}");
-        }
-        if ($role === 'staff') {
-            if (str_contains($email, 'cook') || str_contains($email, 'kds') || str_contains($email, 'cuisine')) {
-                return redirect("/?view=kds&restaurant={$slug}")->with('success', "Session écran cuisine ouverte pour {$user->name}");
-            }
-
-            return redirect("/?view=restaurant&section=orders&restaurant={$slug}")->with('success', "Session service salle ouverte pour {$user->name}");
-        }
-
-        return redirect("/?view=restaurant&restaurant={$slug}")->with('success', "Bienvenue sur votre espace de gestion, {$user->name}");
+        return redirect($membership->role->homeUrl($membership->restaurant?->slug ?? 'restaurant-repos'))
+            ->with('success', $membership->role->welcomeMessage($user->name));
     }
 
     return redirect('/?restaurant=restaurant-repos')->with('success', "Bienvenue {$user->name}");
