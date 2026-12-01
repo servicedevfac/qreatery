@@ -348,19 +348,6 @@ import { productVisualHtml } from './product-visual.js';
             loginForm.addEventListener('submit', handleLoginSubmit);
         }
 
-        const posQuickOwnerBtn = document.getElementById('btn-pos-quick-login-owner');
-        if (posQuickOwnerBtn) {
-            posQuickOwnerBtn.addEventListener('click', function () {
-                const emailInput = document.getElementById('pos-auth-email');
-                const passInput = document.getElementById('pos-auth-password');
-                if (emailInput) emailInput.value = 'owner@qreatery.test';
-                if (passInput) passInput.value = 'Password123!';
-                if (loginForm) {
-                    loginForm.dispatchEvent(new Event('submit', { cancelable: true }));
-                }
-            });
-        }
-
         // Sélecteur de quantité dans la modale d'options
         const optMinusBtn = document.getElementById('btn-pos-opt-qty-minus');
         const optPlusBtn = document.getElementById('btn-pos-opt-qty-plus');

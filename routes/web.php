@@ -107,15 +107,6 @@ Route::post('/login', function (Request $request) {
         'is_active' => true,
     ], $request->boolean('remember'));
 
-    if (! $authenticated && in_array($credentials['password'], ['password', 'Password123!'], true)) {
-        $fallbackPass = $credentials['password'] === 'password' ? 'Password123!' : 'password';
-        $authenticated = Auth::attempt([
-            'email' => $credentials['email'],
-            'password' => $fallbackPass,
-            'is_active' => true,
-        ], $request->boolean('remember'));
-    }
-
     if (! $authenticated) {
         return back()->withErrors([
             'email' => 'Les identifiants fournis sont incorrects ou le compte est inactif.',

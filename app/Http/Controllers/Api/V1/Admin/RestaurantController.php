@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 
 class RestaurantController extends Controller
@@ -43,14 +44,20 @@ class RestaurantController extends Controller
     ): JsonResponse|RedirectResponse {
         $validated = $request->validated();
 
-        $restaurant = DB::transaction(function () use ($validated, $request, $createSubscription, $recordAuditLog): Restaurant {
+        $invitedOwner = null;
+
+        $restaurant = DB::transaction(function () use ($validated, $request, $createSubscription, $recordAuditLog, &$invitedOwner): Restaurant {
             // 1. Déterminer l'utilisateur propriétaire
             $owner = null;
             if (! empty($validated['owner_email'])) {
                 $owner = User::query()->firstOrNew(['email' => strtolower((string) $validated['owner_email'])]);
                 if (! $owner->exists) {
                     $owner->name = $validated['owner_name'] ?? ($validated['name'].' Propriétaire');
-                    $owner->password = Hash::make($validated['owner_password'] ?? 'password');
+                    // Sans mot de passe choisi, un mot de passe aléatoire est créé et le propriétaire reçoit un lien pour choisir le sien.
+                    if (empty($validated['owner_password'])) {
+                        $invitedOwner = $owner;
+                    }
+                    $owner->password = Hash::make($validated['owner_password'] ?? Str::password(32));
                     $owner->is_active = true;
                     $owner->email_verified_at = now();
                     $owner->forceFill(['is_platform_admin' => false]);
@@ -109,6 +116,10 @@ class RestaurantController extends Controller
 
             return $restaurant;
         });
+
+        if ($invitedOwner instanceof User) {
+            Password::sendResetLink(['email' => $invitedOwner->email]);
+        }
 
         if (! $request->expectsJson()) {
             return redirect('/?view=admin&section=restaurants')

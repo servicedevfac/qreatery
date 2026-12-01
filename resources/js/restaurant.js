@@ -74,18 +74,12 @@ document.addEventListener('DOMContentLoaded', function () {
      * ========================================================== */
     var btnOpenAuth = document.getElementById('btn-open-owner-auth');
     var btnCloseAuth = document.getElementById('btn-close-owner-auth');
-    var btnHeaderQuick = document.getElementById('btn-header-quick-login');
-    var btnBannerQuick = document.getElementById('btn-banner-quick-login');
-    var btnQuickLogin = document.getElementById('btn-quick-login-owner');
     var authErrorBox = document.getElementById('owner-auth-error');
     var loginForm = document.getElementById('owner-login-form');
     var btnLogout = document.getElementById('btn-owner-logout');
 
     if (btnOpenAuth) btnOpenAuth.addEventListener('click', function () { openModal('modal-owner-auth'); });
     if (btnCloseAuth) btnCloseAuth.addEventListener('click', function () { closeModal('modal-owner-auth'); });
-    if (btnHeaderQuick) btnHeaderQuick.addEventListener('click', function () { performLogin('owner@qreatery.test', 'Password123!'); });
-    if (btnBannerQuick) btnBannerQuick.addEventListener('click', function () { performLogin('owner@qreatery.test', 'Password123!'); });
-    if (btnQuickLogin) btnQuickLogin.addEventListener('click', function () { performLogin('owner@qreatery.test', 'Password123!'); });
 
     async function performLogin(email, password) {
         if (authErrorBox) authErrorBox.classList.add('hidden');

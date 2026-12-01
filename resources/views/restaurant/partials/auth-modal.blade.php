@@ -22,34 +22,7 @@
             <div id="owner-auth-error" class="hidden p-3 rounded-brand bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-medium"></div>
 
             <!-- Bouton Connexion 1-Clic Démo -->
-            <div class="bg-brand-light dark:bg-brand-orange/10 border border-brand-orange/30 p-3.5 rounded-brand space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-brand-orange flex items-center gap-1">
-                        <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        <span>Accès Démo Rapide</span>
-                    </span>
-                    <span class="text-[12px] uppercase font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Recommandé</span>
-                </div>
-                <p class="text-xs text-gray-600 dark:text-gray-300">
-                    Connectez-vous en 1 clic avec le compte propriétaire préconfiguré pour débloquer toutes les fonctionnalités (Menu, Tables, Commandes, Paramètres).
-                </p>
-                <button
-                    type="button"
-                    id="btn-quick-login-owner"
-                    class="w-full py-2 px-3 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center justify-center gap-2"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    <span>Se connecter comme Propriétaire Démo</span>
-                </button>
-            </div>
-
-            <div class="relative flex py-1 items-center">
-                <div class="flex-grow border-t border-gray-200 dark:border-brand-dark-border"></div>
-                <span class="flex-shrink mx-3 text-[13px] uppercase font-bold text-gray-400">ou vos identifiants</span>
-                <div class="flex-grow border-t border-gray-200 dark:border-brand-dark-border"></div>
-            </div>
-
-            <!-- Formulaire Classique -->
+            <!-- Formulaire de connexion -->
             <form id="owner-login-form" class="space-y-3">
                 <div>
                     <label for="owner-email" class="text-xs font-bold text-gray-700 dark:text-gray-300 block mb-1">
