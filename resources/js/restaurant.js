@@ -40,6 +40,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Toutes les fenêtres se ferment aussi avec la touche Échap ou un clic sur le fond sombre.
+    document.querySelectorAll('[id^="modal-"].fixed.inset-0').forEach(function (modal) {
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal(modal.id);
+        });
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var open = Array.prototype.slice.call(document.querySelectorAll('[id^="modal-"].fixed.inset-0'))
+            .filter(function (modal) { return !modal.classList.contains('hidden'); });
+        if (open.length) closeModal(open[open.length - 1].id);
+    });
+
     function showToast(message, type) {
         type = type || 'success';
         if (window.showToast) {

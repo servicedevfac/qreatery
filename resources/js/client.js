@@ -81,6 +81,12 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         initApp();
     });
 
+    // « 4 » devient « Table 4 » ; « Table 1 » ou « Terrasse 1 » restent tels quels.
+    function tableName(table) {
+        const label = String(table?.label || table?.id || '').trim();
+        return /^d+$/.test(label) ? 'Table ' + label : label;
+    }
+
     async function initApp() {
         const urlParams = new URLSearchParams(window.location.search);
         state.qrToken = urlParams.get('qr') || null;
@@ -181,10 +187,53 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         // Bouton retour au menu depuis la vue suivi
         const backToMenuBtn = document.getElementById('btn-track-back-to-menu');
         if (backToMenuBtn) {
-            backToMenuBtn.addEventListener('click', function () {
+            backToMenuBtn.addEventListener('click', async function () {
+                // L'adresse revient au menu (même QR / même restaurant) ; le bouton « Suivi » reste disponible.
+                try {
+                    const url = new URL(window.location);
+                    url.searchParams.delete('tracking');
+                    window.history.replaceState({}, '', url);
+                } catch (e) { }
+
                 document.getElementById('client-tracking-view')?.classList.add('hidden');
                 document.getElementById('client-menu-container')?.classList.remove('hidden');
                 document.getElementById('client-category-bar')?.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (state.categories && state.categories.length) {
+                    updateCartUi();
+                    return;
+                }
+
+                // Page ouverte directement sur le suivi : le menu n'a jamais été chargé, on le charge maintenant.
+                const params = new URLSearchParams(window.location.search);
+                let saved = {};
+                try { saved = JSON.parse(localStorage.getItem('app_restaurant_menu_context') || '{}'); } catch (e) { saved = {}; }
+                const qr = params.get('qr') || saved.qr || null;
+                const slug = params.get('restaurant') || saved.slug || null;
+
+                // L'adresse garde le QR (ou le restaurant) : un rechargement réaffiche le même menu.
+                try {
+                    const menuUrl = new URL(window.location);
+                    if (qr) menuUrl.searchParams.set('qr', qr);
+                    else if (slug) menuUrl.searchParams.set('restaurant', slug);
+                    window.history.replaceState({}, '', menuUrl);
+                } catch (e) { }
+
+                if (qr) {
+                    state.qrToken = qr;
+                    showLoading(true);
+                    if (await resolveQrCode(qr)) {
+                        setOrderMode('dine_in');
+                        await loadMenu(state.restaurantSlug);
+                    }
+                } else if (slug) {
+                    state.restaurantSlug = slug;
+                    setOrderMode('takeaway');
+                    await loadMenu(slug);
+                } else {
+                    showError('Menu indisponible', 'Rescannez le QR code de votre table pour revoir le menu.');
+                }
             });
         }
 
@@ -194,6 +243,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
             viewActiveOrderBtn.addEventListener('click', function () {
                 document.getElementById('client-menu-container')?.classList.add('hidden');
                 document.getElementById('client-category-bar')?.classList.add('hidden');
+                document.getElementById('client-floating-cart-bar')?.classList.add('hidden');
                 document.getElementById('client-tracking-view')?.classList.remove('hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
@@ -226,7 +276,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
             // Affichage du badge de table dans le header
             const tableBadge = document.getElementById('client-table-badge');
             if (tableBadge && state.table) {
-                tableBadge.textContent = `Table ${state.table.label || state.table.id}`;
+                tableBadge.textContent = tableName(state.table);
                 tableBadge.classList.remove('hidden');
             }
 
@@ -269,6 +319,9 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
 
             state.restaurant = menuData.restaurant;
             state.categories = menuData.categories || [];
+            try {
+                localStorage.setItem('app_restaurant_menu_context', JSON.stringify({ qr: state.qrToken, slug: state.restaurantSlug }));
+            } catch (e) { }
 
             // Mise à jour de l'en-tête du restaurant
             updateRestaurantHeader();
@@ -306,7 +359,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         const modeBadge = document.getElementById('client-mode-badge');
         if (modeBadge) {
             modeBadge.textContent = state.orderMode === 'dine_in'
-                ? (state.table ? `Sur place • Table ${state.table.label || state.table.id}` : 'Sur place')
+                ? 'Sur place' // la table est déjà affichée dans le badge voisin
                 : 'Commande à emporter';
         }
     }
@@ -900,7 +953,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
             btnTakeaway?.classList.add('text-gray-600', 'dark:text-gray-400');
             if (noteEl) {
                 if (state.table) {
-                    noteEl.innerHTML = `Commande servie directement à votre <strong>Table ${escapeHtml(state.table.label || state.table.id)}</strong>.`;
+                    noteEl.innerHTML = `Commande servie directement à votre <strong>${escapeHtml(tableName(state.table))}</strong>.`;
                 } else if (state.qrToken) {
                     noteEl.innerHTML = 'Commande servie sur place.';
                 } else {
@@ -1066,17 +1119,21 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
     }
 
     // Rendu de l'écran de suivi
-    function renderTrackingOrder(order) {
+    // reveal = false : on met seulement à jour le contenu (rafraîchissement automatique),
+    // sans ramener le client sur le suivi s'il est retourné au menu.
+    function renderTrackingOrder(order, reveal = true) {
         state.trackingOrder = order;
-
-        // Masquer le menu et afficher le suivi
-        document.getElementById('client-menu-container')?.classList.add('hidden');
-        document.getElementById('client-category-bar')?.classList.add('hidden');
-        document.getElementById('client-floating-cart-bar')?.classList.add('hidden');
 
         const trackingView = document.getElementById('client-tracking-view');
         if (!trackingView) return;
-        trackingView.classList.remove('hidden');
+
+        if (reveal) {
+            // Masquer le menu et afficher le suivi
+            document.getElementById('client-menu-container')?.classList.add('hidden');
+            document.getElementById('client-category-bar')?.classList.add('hidden');
+            document.getElementById('client-floating-cart-bar')?.classList.add('hidden');
+            trackingView.classList.remove('hidden');
+        }
 
         // Afficher bouton de retour au suivi dans le header
         const viewActiveOrderBtn = document.getElementById('btn-view-active-order');
@@ -1085,7 +1142,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         // Métadonnées commande
         document.getElementById('track-order-number').textContent = `#${order.number || order.id}`;
         document.getElementById('track-order-mode').textContent = order.mode === 'dine_in' ? 'Sur place' : 'À emporter';
-        document.getElementById('track-order-table').textContent = order.table ? `Table ${order.table.label || order.table.id}` : 'Sans table';
+        document.getElementById('track-order-table').textContent = order.table ? tableName(order.table) : 'Sans table';
         document.getElementById('track-order-time').textContent = order.created_at ? new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
         document.getElementById('track-order-total').textContent = formatMoney(order.total_minor, order.currency);
 
@@ -1275,7 +1332,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 const order = json.data;
                 const prevStatus = state.trackingOrder?.preparation_status;
                 state.trackingOrder = order;
-                renderTrackingOrder(order);
+                renderTrackingOrder(order, false);
 
                 // Si le statut a évolué via le polling, informer le client avec un toast
                 if (prevStatus && prevStatus !== order.preparation_status) {
