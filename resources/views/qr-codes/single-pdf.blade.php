@@ -72,7 +72,7 @@
         
         <div class="table-badge">
             @if ($qrCode->restaurantTable)
-                Table {{ $qrCode->restaurantTable->label }}
+                {{ \App\Models\RestaurantTable::displayName($qrCode->restaurantTable->label) }}
             @else
                 Menu &amp; Commande
             @endif

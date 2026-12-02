@@ -233,7 +233,7 @@
 
 <!-- Modale Ajout de Catégorie -->
 <div id="modal-create-category" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4">
+    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-brand-dark-border">
             <h3 class="text-base font-bold text-brand-text dark:text-white">Nouvelle Catégorie de Menu</h3>
             <button type="button" class="btn-close-modal text-gray-400 hover:text-gray-600 dark:hover:text-white p-1" data-modal="modal-create-category">

@@ -246,13 +246,14 @@ import { productVisualHtml } from './product-visual.js';
 
             printIframe = document.createElement('iframe');
             printIframe.id = 'pos-print-iframe';
+            printIframe.setAttribute('aria-hidden', 'true');
+            // Cadre hors écran mais de taille réelle : un cadre de 0 × 0 donnait un ticket minuscule et coupé.
             printIframe.style.position = 'fixed';
-            printIframe.style.right = '0';
-            printIframe.style.bottom = '0';
-            printIframe.style.width = '0';
-            printIframe.style.height = '0';
+            printIframe.style.left = '-10000px';
+            printIframe.style.top = '0';
+            printIframe.style.width = '80mm';
+            printIframe.style.height = '1200px';
             printIframe.style.border = '0';
-            printIframe.style.visibility = 'hidden';
             document.body.appendChild(printIframe);
 
             try {
@@ -263,52 +264,59 @@ import { productVisualHtml } from './product-visual.js';
                     <html lang="fr">
                     <head>
                         <meta charset="utf-8">
-                        <title>Ticket de Caisse</title>
+                        <title>Ticket de caisse</title>
                         <style>
-                            @page {
-                                size: 80mm auto;
-                                margin: 0;
-                            }
-                            body {
-                                margin: 0;
-                                padding: 4mm;
-                                width: 72mm;
-                                font-family: 'Courier New', Courier, monospace;
-                                font-size: 11px;
-                                line-height: 1.35;
-                                color: #000;
-                                background: #fff;
-                            }
+                            @page { size: 80mm 297mm; margin: 0; }
                             * { box-sizing: border-box; }
+                            html, body { margin: 0; padding: 0; background: #fff; }
+                            body {
+                                width: 80mm;
+                                padding: 4mm 4mm 6mm;
+                                font-family: 'Courier New', Courier, monospace;
+                                font-size: 13px;
+                                line-height: 1.4;
+                                color: #000;
+                                -webkit-print-color-adjust: exact;
+                                print-color-adjust: exact;
+                            }
+                            body * { color: #000 !important; overflow: visible !important; max-height: none !important; }
+                            span, div, p, h3 { overflow-wrap: anywhere; word-break: break-word; }
+                            h3 { margin: 0; font-size: 16px; }
+                            p { margin: 0; }
                             .text-center { text-align: center; }
                             .font-bold { font-weight: bold; }
                             .font-black { font-weight: 900; }
                             .uppercase { text-transform: uppercase; }
-                            .tracking-wider { letter-spacing: 0.05em; }
                             .italic { font-style: italic; }
-                            .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-                            .text-sm { font-size: 13px; }
-                            .text-xs { font-size: 11px; }
-                            .text-\\[11px\\] { font-size: 11px; }
-                            .text-\\[10px\\] { font-size: 10px; }
-                            .flex { display: flex; }
+                            .truncate { white-space: normal; }
+                            .text-sm { font-size: 15px; }
+                            .text-xs, .text-\\[12px\\], .text-\\[13px\\] { font-size: 13px; }
+                            .flex { display: flex; column-gap: 8px; }
+                            .flex > span:first-child { flex: 1 1 auto; min-width: 0; }
+                            .flex > span:last-child { flex-shrink: 0; text-align: right; }
+                            .text-center .flex { flex-wrap: wrap; text-align: left; }
+                            .text-center .flex > span { flex: 0 1 auto; white-space: nowrap; }
                             .items-center { align-items: center; }
                             .items-start { align-items: flex-start; }
                             .justify-between { justify-content: space-between; }
+                            .shrink-0 { flex-shrink: 0; white-space: nowrap; }
+                            .pl-4 { padding-left: 12px; }
                             .space-y-0\\.5 > * + * { margin-top: 2px; }
                             .space-y-1 > * + * { margin-top: 3px; }
                             .space-y-3 > * + * { margin-top: 10px; }
-                            .border-b { border-bottom: 1px solid #444; }
-                            .border-t { border-top: 1px solid #444; }
-                            .border-dashed { border-style: dashed; }
+                            .divide-y > * + * { border-top: 1px dotted #000; }
+                            .border-b { border-bottom: 1px solid #000; }
+                            .border-t { border-top: 1px solid #000; }
+                            .border-b.border-dashed { border-bottom-style: dashed; }
+                            .border-t.border-dashed { border-top-style: dashed; }
                             .py-0\\.5 { padding-top: 2px; padding-bottom: 2px; }
                             .py-1 { padding-top: 3px; padding-bottom: 3px; }
                             .pb-1 { padding-bottom: 3px; }
                             .pb-2 { padding-bottom: 6px; }
                             .pt-1 { padding-top: 3px; }
                             .pt-2 { padding-top: 6px; }
+                            .pr-2 { padding-right: 6px; }
                             .hidden { display: none !important; }
-                            .shrink-0 { flex-shrink: 0; }
                         </style>
                     </head>
                     <body>
@@ -320,6 +328,11 @@ import { productVisualHtml } from './product-visual.js';
 
                 setTimeout(function () {
                     try {
+                        // Hauteur de page = hauteur réelle du ticket (« 80mm auto » n'est pas reconnu par les navigateurs).
+                        const heightMm = Math.ceil(doc.body.scrollHeight * 25.4 / 96) + 4;
+                        const pageStyle = doc.createElement('style');
+                        pageStyle.textContent = '@page { size: 80mm ' + heightMm + 'mm; margin: 0; }';
+                        doc.head.appendChild(pageStyle);
                         printIframe.contentWindow.focus();
                         printIframe.contentWindow.print();
                     } catch (e) {
@@ -565,7 +578,7 @@ import { productVisualHtml } from './product-visual.js';
         state.tables.forEach(t => {
             const opt = document.createElement('option');
             opt.value = t.qrToken;
-            opt.textContent = `Table ${escapeHtml(t.label)}${t.capacity ? ` (${t.capacity} pers.)` : ''}`;
+            opt.textContent = `${posTableName(t.label)}${t.capacity ? ` (${t.capacity} pers.)` : ''}`;
             select.appendChild(opt);
         });
 
@@ -956,7 +969,9 @@ import { productVisualHtml } from './product-visual.js';
     // Mise à jour de l'affichage du ticket
     function updateCartUi() {
         const container = document.getElementById('pos-ticket-items');
-        const emptyState = document.getElementById('pos-ticket-empty');
+        // Le message « ticket vide » est retiré de la page quand des articles s'affichent : on garde sa référence.
+        const emptyState = document.getElementById('pos-ticket-empty') || state.ticketEmptyState || null;
+        if (emptyState) state.ticketEmptyState = emptyState;
         const countBadge = document.getElementById('pos-ticket-count-badge');
         const clearBtn = document.getElementById('btn-pos-clear-cart');
         const checkoutBtn = document.getElementById('btn-pos-checkout');
@@ -990,7 +1005,7 @@ import { productVisualHtml } from './product-visual.js';
         if (!hasItems) {
             emptyState?.classList.remove('hidden');
             if (container) container.innerHTML = '';
-            container?.appendChild(emptyState);
+            if (container && emptyState) container.appendChild(emptyState);
             return;
         }
 
@@ -1150,7 +1165,7 @@ import { productVisualHtml } from './product-visual.js';
         const payload = {
             mode: state.serviceMode,
             customer_name: state.serviceMode === 'dine_in'
-                ? `Client Table ${state.selectedTableLabel || ''}`.trim()
+                ? `Client ${posTableName(state.selectedTableLabel)}`.trim()
                 : 'Client Caisse / Comptoir',
             items: state.ticket.map(item => ({
                 product_id: item.productId,
@@ -1422,6 +1437,7 @@ import { productVisualHtml } from './product-visual.js';
             fetchOrdersHistory();
 
         } catch (err) {
+            console.error('Erreur encaissement :', err);
             if (errorBox) {
                 errorBox.textContent = 'Erreur réseau lors de l\'encaissement.';
                 errorBox.classList.remove('hidden');
@@ -1441,22 +1457,32 @@ import { productVisualHtml } from './product-visual.js';
 
         document.getElementById('pos-receipt-restaurant-name').textContent = state.restaurant?.name || 'APP RESTAURANT';
         document.getElementById('pos-receipt-date').textContent = new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
-        document.getElementById('pos-receipt-order-num').textContent = `#${order.number || order.id}`;
+        // Numéro court, comme à l'écran cuisine : « ORD-20261202-UAMVUK » devient « #UAMVUK ».
+        const rawNumber = String(order.number || order.id || '');
+        const numberParts = rawNumber.split('-');
+        document.getElementById('pos-receipt-order-num').textContent = `#${numberParts.length > 1 ? numberParts[numberParts.length - 1] : rawNumber}`;
         const tableLabel = order.table?.label || state.selectedTableLabel || '';
         document.getElementById('pos-receipt-mode').textContent = order.mode === 'takeaway'
             ? 'À emporter'
-            : `Sur place${tableLabel ? ` (Table ${escapeHtml(tableLabel)})` : ''}`;
+            : `Sur place${tableLabel ? ` (${posTableName(tableLabel)})` : ''}`;
 
-        // Articles
+        // Articles, avec leurs options sous le nom du plat
         const itemsList = document.getElementById('pos-receipt-items-list');
         if (itemsList) {
             const items = order.items || state.ticket || [];
-            itemsList.innerHTML = items.map(item => `
-                <div class="flex items-start justify-between py-0.5">
-                    <span class="pr-2 break-words">${item.quantity}x ${escapeHtml(item.product_name || item.productName)}</span>
-                    <span class="font-bold shrink-0">${formatMoney(item.line_total_minor || item.lineTotalMinor)}</span>
-                </div>
-            `).join('');
+            itemsList.innerHTML = items.map(item => {
+                const options = [item.variant_name || item.variantName]
+                    .concat((item.options || []).map(opt => opt.option_name || opt.name))
+                    .filter(Boolean);
+                return `
+                <div class="py-0.5">
+                    <div class="flex items-start justify-between">
+                        <span class="pr-2 break-words">${item.quantity}x ${escapeHtml(item.product_name || item.productName)}</span>
+                        <span class="font-bold shrink-0">${formatMoney(item.line_total_minor || item.lineTotalMinor)}</span>
+                    </div>
+                    ${options.length ? `<div class="pl-4 text-[12px] text-gray-600">+ ${options.map(escapeHtml).join(', ')}</div>` : ''}
+                </div>`;
+            }).join('');
         }
 
         document.getElementById('pos-receipt-subtotal').textContent = formatMoney(order.subtotal_minor || order.total_minor);
@@ -1705,6 +1731,12 @@ import { productVisualHtml } from './product-visual.js';
         const grid = document.getElementById('pos-products-grid');
         if (loading) loading.classList.toggle('hidden', !show);
         if (grid && show) grid.classList.add('hidden');
+    }
+
+    // « 4 » devient « Table 4 » ; « Table 1 » ou « Terrasse 1 » restent tels quels.
+    function posTableName(label) {
+        const value = String(label || '').trim();
+        return /^\d+$/.test(value) ? 'Table ' + value : value;
     }
 
     function escapeHtml(str) {

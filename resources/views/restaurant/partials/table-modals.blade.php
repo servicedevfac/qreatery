@@ -1,6 +1,6 @@
 <!-- Modale 1 : Ajout de Table -->
 <div id="modal-create-table" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4">
+    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-brand-dark-border">
             <h3 class="text-base font-bold text-brand-text dark:text-white flex items-center gap-2">
                 <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
@@ -81,8 +81,8 @@
 
 <!-- Modale 2 : Paramètres Généraux des QR Codes des Tables -->
 <div id="modal-qr-config" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-lg w-full shadow-2xl p-6 space-y-5">
-        <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-brand-dark-border">
+    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-lg w-full shadow-2xl p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+        <div class="sticky -top-6 z-10 -mx-6 -mt-6 px-6 pt-6 bg-white dark:bg-brand-dark-card flex items-center justify-between gap-3 pb-3 border-b border-gray-200 dark:border-brand-dark-border">
             <div>
                 <h3 class="text-base font-bold text-brand-text dark:text-white flex items-center gap-2">
                     <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -90,8 +90,8 @@
                 </h3>
                 <p class="text-[13px] text-gray-500 mt-0.5">Personnalisez le comportement et l'apparence des QR codes pour vos clients</p>
             </div>
-            <button type="button" class="btn-close-modal text-gray-400 hover:text-gray-600 dark:hover:text-white p-1" data-modal="modal-qr-config">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <button type="button" class="btn-close-modal shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-brand text-gray-500 hover:text-gray-800 hover:bg-gray-100 dark:hover:bg-brand-dark dark:hover:text-white" data-modal="modal-qr-config" aria-label="Fermer la configuration">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
 
@@ -207,7 +207,7 @@
                     class="btn-close-modal px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-brand-dark dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold rounded-brand transition-colors"
                     data-modal="modal-qr-config"
                 >
-                    Annuler
+                    Fermer
                 </button>
                 <button
                     type="submit"
@@ -223,7 +223,7 @@
 
 <!-- Modale 3 : Gestion & Visualisation Individuelle du QR Code d'une Table -->
 <div id="modal-table-qr-detail" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4">
+    <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg max-w-md w-full shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-brand-dark-border">
             <div>
                 <span class="text-[12px] font-bold uppercase tracking-wider text-brand-orange">Configuration Table</span>

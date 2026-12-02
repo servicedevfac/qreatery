@@ -43,7 +43,7 @@
                         @if(isset($tableLabel))
                             <p class="text-xs text-brand-orange font-medium flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-brand-orange inline-block"></span>
-                                Table {{ $tableLabel }}
+                                {{ \App\Models\RestaurantTable::displayName($tableLabel) }}
                             </p>
                         @else
                             <p class="text-xs text-gray-500 dark:text-gray-400">Commande en ligne</p>

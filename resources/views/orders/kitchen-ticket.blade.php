@@ -121,7 +121,7 @@
             <td class="bold">EMPLACEMENT :</td>
             <td class="text-right table-badge">
                 @if ($order->restaurantTable)
-                    TABLE {{ $order->restaurantTable->label }}
+                    {{ mb_strtoupper(\App\Models\RestaurantTable::displayName($order->restaurantTable->label)) }}
                 @else
                     {{ strtoupper($order->mode ?? 'COMPTOIR') }}
                 @endif

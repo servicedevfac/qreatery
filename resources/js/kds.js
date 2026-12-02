@@ -723,7 +723,7 @@ import { createRealtimeClient } from './realtime.js';
         document.getElementById('kds-detail-number').textContent = `#${shortOrderNumber(order)}`;
         document.getElementById('kds-detail-status-badge').textContent = order.preparation_status;
         document.getElementById('kds-detail-mode').textContent = order.mode === 'takeaway' ? 'À emporter' : 'Sur place';
-        document.getElementById('kds-detail-table').textContent = order.table ? `Table ${order.table.label || order.table.id}` : 'Sans table';
+        document.getElementById('kds-detail-table').textContent = order.table ? formatTableLabel(order.table) : 'Sans table';
 
         const createdDate = order.created_at ? new Date(order.created_at) : null;
         document.getElementById('kds-detail-time-created').textContent = createdDate

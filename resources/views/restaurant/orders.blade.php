@@ -123,7 +123,7 @@
                                 @if($order->mode === 'dine_in')
                                     <span class="inline-flex items-center gap-1 font-semibold text-gray-700 dark:text-gray-200">
                                         <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                                        <span>{{ $order->restaurantTable?->label ?? 'Table inconnue' }}</span>
+                                        <span>{{ $order->restaurantTable ? \App\Models\RestaurantTable::displayName($order->restaurantTable->label) : 'Table inconnue' }}</span>
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1 font-semibold text-brand-orange">
