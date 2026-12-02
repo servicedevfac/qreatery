@@ -1512,22 +1512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    /* ==========================================================
-     * 10. BASCULE DU THÈME SOMBRE / CLAIR
-     * ========================================================== */
-    var themeToggle = document.getElementById('admin-theme-toggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', function () {
-            var html = document.documentElement;
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.setItem('qreatery-theme', 'light');
-            } else {
-                html.classList.add('dark');
-                localStorage.setItem('qreatery-theme', 'dark');
-            }
-        });
-    }
+    // Bascule du thème clair / sombre : gérée pour toute l'application dans partials/theme.blade.php.
 
     /* ==========================================================
      * 12. MODIFICATION : TABLES, CATÉGORIES, ÉQUIPE ET HORAIRES
