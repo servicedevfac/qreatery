@@ -137,7 +137,7 @@
         <div class="p-3 border-t border-gray-200 dark:border-brand-dark-border space-y-2">
             <div class="px-3 py-1.5 flex items-center justify-between">
                 <div class="min-w-0">
-                    <p class="text-xs font-bold text-brand-text dark:text-white truncate" id="sidebar-user-name">{{ $user->name ?? 'Propriétaire Démo' }}</p>
+                    <p class="text-xs font-bold text-brand-text dark:text-white truncate" id="sidebar-user-name">{{ $user->name ?? 'Propriétaire' }}</p>
                     <p class="text-[13px] text-gray-500 truncate" id="sidebar-user-role">{{ $userRoleLabel }}</p>
                 </div>
                 <button type="button" id="admin-theme-toggle" class="p-1.5 text-gray-500 hover:text-brand-orange dark:text-gray-400 rounded-brand hover:bg-gray-100 dark:hover:bg-brand-dark" title="Basculer le thème">

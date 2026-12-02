@@ -36,20 +36,14 @@ class LandingPageTest extends TestCase
         $response->assertSee('client-menu-container');
     }
 
-    public function test_pos_view_preserved(): void
+    public function test_pos_view_requires_login(): void
     {
-        $response = $this->get('/?view=pos');
-
-        $response->assertStatus(200);
-        $response->assertSee('btn-pos-tab-sale');
+        $this->get('/?view=pos')->assertRedirect('/login');
     }
 
-    public function test_kds_view_preserved(): void
+    public function test_kds_view_requires_login(): void
     {
-        $response = $this->get('/?view=kds');
-
-        $response->assertStatus(200);
-        $response->assertSee('kds-metric-total');
+        $this->get('/?view=kds')->assertRedirect('/login');
     }
 
     public function test_login_portal_accessible(): void

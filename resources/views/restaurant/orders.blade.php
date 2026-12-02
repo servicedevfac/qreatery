@@ -1,7 +1,6 @@
 @php
-    $demoService = $demoService ?? app(\App\Services\RestaurantDemoDataService::class);
-    $isDemoSession = $isDemoSession ?? $demoService->isDemoSession(auth()->user(), $restaurant);
-    $orders = $demoService->getOrdersData($restaurant, $isDemoSession);
+    $panelData = $panelData ?? app(\App\Services\RestaurantPanelDataService::class);
+    $orders = $panelData->getOrdersData($restaurant);
 @endphp
 
 <div class="space-y-6">

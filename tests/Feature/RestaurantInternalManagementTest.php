@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
@@ -14,11 +15,12 @@ class RestaurantInternalManagementTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
+        $this->actingAs(User::query()->where('email', 'owner@repos.test')->firstOrFail());
     }
 
     public function test_restaurant_dashboard_renders_successfully(): void
     {
-        $response = $this->get('/?view=restaurant');
+        $response = $this->get('/?view=restaurant&restaurant=restaurant-repos');
         $response->assertOk()
             ->assertSee('Tableau de bord')
             ->assertSee('Actions Rapides du Restaurant')
@@ -28,7 +30,7 @@ class RestaurantInternalManagementTest extends TestCase
 
     public function test_restaurant_menu_section_renders_successfully(): void
     {
-        $response = $this->get('/?view=restaurant&section=menu');
+        $response = $this->get('/?view=restaurant&section=menu&restaurant=restaurant-repos');
         $response->assertOk()
             ->assertSee('Plats &amp; Boissons', false)
             ->assertSee('Catégories')
@@ -38,7 +40,7 @@ class RestaurantInternalManagementTest extends TestCase
 
     public function test_restaurant_tables_section_renders_successfully(): void
     {
-        $response = $this->get('/?view=restaurant&section=tables');
+        $response = $this->get('/?view=restaurant&section=tables&restaurant=restaurant-repos');
         $response->assertOk()
             ->assertSee('Tables &amp; QR codes', false)
             ->assertSee('QR code « À emporter »', false)
@@ -47,7 +49,7 @@ class RestaurantInternalManagementTest extends TestCase
 
     public function test_restaurant_orders_section_renders_successfully(): void
     {
-        $response = $this->get('/?view=restaurant&section=orders');
+        $response = $this->get('/?view=restaurant&section=orders&restaurant=restaurant-repos');
         $response->assertOk()
             ->assertSee('Gestion des Commandes')
             ->assertSee('N° Commande')
@@ -56,7 +58,7 @@ class RestaurantInternalManagementTest extends TestCase
 
     public function test_restaurant_reports_section_renders_successfully(): void
     {
-        $response = $this->get('/?view=restaurant&section=reports');
+        $response = $this->get('/?view=restaurant&section=reports&restaurant=restaurant-repos');
         $response->assertOk()
             ->assertSee('Rapports &amp; Performances Financières', false)
             ->assertSee('Chiffre d\'affaires', false)
@@ -65,11 +67,11 @@ class RestaurantInternalManagementTest extends TestCase
 
     public function test_restaurant_settings_section_renders_successfully(): void
     {
-        $response = $this->get('/?view=restaurant&section=settings');
+        $response = $this->get('/?view=restaurant&section=settings&restaurant=restaurant-repos');
         $response->assertOk()
             ->assertSee('Configuration de l\'Établissement', false)
             ->assertSee('Équipe du Restaurant')
-            ->assertSee('Propriétaire Démo')
+            ->assertSee('owner@repos.test')
             ->assertSee('Horaires de Service Hebdomadaires');
     }
 }

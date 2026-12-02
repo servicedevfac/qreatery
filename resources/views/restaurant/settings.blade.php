@@ -1,7 +1,6 @@
 @php
-    $demoService = $demoService ?? app(\App\Services\RestaurantDemoDataService::class);
-    $isDemoSession = $isDemoSession ?? $demoService->isDemoSession(auth()->user(), $restaurant);
-    $settingsData = $demoService->getSettingsData($restaurant, $isDemoSession);
+    $panelData = $panelData ?? app(\App\Services\RestaurantPanelDataService::class);
+    $settingsData = $panelData->getSettingsData($restaurant);
 
     $memberships = $settingsData['memberships'];
     $openingHours = $settingsData['openingHours'];
