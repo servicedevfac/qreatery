@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
+    @include('partials.theme')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -173,16 +174,6 @@
                     const isPassword = passwordInput.getAttribute('type') === 'password';
                     passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
                     togglePasswordBtn.textContent = isPassword ? 'Masquer' : 'Afficher';
-                });
-            }
-
-            // Gestion du mode sombre
-            const themeToggle = document.getElementById('portal-theme-toggle');
-            if (themeToggle) {
-                themeToggle.addEventListener('click', function () {
-                    document.documentElement.classList.toggle('dark');
-                    const isDark = document.documentElement.classList.contains('dark');
-                    localStorage.setItem('qreatery_theme', isDark ? 'dark' : 'light');
                 });
             }
 

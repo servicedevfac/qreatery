@@ -6,43 +6,12 @@
 document.addEventListener('DOMContentLoaded', function () {
     'use strict';
 
-    initTheme();
     initNavbarScroll();
     initMobileMenu();
     initShowcaseTabs();
     initFaqAccordion();
     initSmoothAnchors();
 });
-
-/**
- * 1. Gestion du thème Sombre / Clair
- */
-function initTheme() {
-    var toggleBtn = document.getElementById('landing-theme-toggle');
-    var mobileToggleBtn = document.getElementById('landing-mobile-theme-toggle');
-
-    function applyTheme(isDark) {
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-        }
-    }
-
-    function toggleTheme() {
-        var isCurrentDark = document.documentElement.classList.contains('dark');
-        applyTheme(!isCurrentDark);
-    }
-
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', toggleTheme);
-    }
-    if (mobileToggleBtn) {
-        mobileToggleBtn.addEventListener('click', toggleTheme);
-    }
-}
 
 /**
  * 2. Réduction / Style compact de la barre de navigation au défilement
