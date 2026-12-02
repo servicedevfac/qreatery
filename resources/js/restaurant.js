@@ -846,29 +846,61 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Filtres : l'onglet actif prend un fond plein et foncé avec un texte blanc. On repart toujours
+    // des classes d'origine du bouton, pour ne jamais mélanger texte blanc et fond pâle.
+    var activeFilterClasses = {
+        '': 'bg-brand-orange text-white border border-brand-orange',
+        all: 'bg-brand-orange text-white border border-brand-orange',
+        dine_in: 'bg-brand-orange text-white',
+        takeaway: 'bg-brand-orange text-white',
+        pending: 'bg-amber-600 text-white border border-amber-600',
+        accepted: 'bg-blue-600 text-white border border-blue-600',
+        preparing: 'bg-purple-600 text-white border border-purple-600',
+        ready: 'bg-emerald-600 text-white border border-emerald-600',
+        served: 'bg-gray-700 text-white border border-gray-700',
+        cancelled: 'bg-red-600 text-white border border-red-600',
+    };
+
+    function activateFilterButton(buttons, active, key) {
+        buttons.forEach(function (b) {
+            if (!b.dataset.baseClass) {
+                // Classes d'origine sans état actif (le bouton « Toutes » est actif au chargement).
+                b.dataset.baseClass = b.className
+                    .replace(/\bbg-brand-orange\b/g, '')
+                    .replace(/\btext-white\b/g, '')
+                    .replace(/\bfont-bold\b/g, 'font-semibold');
+                if (!/\bbg-/.test(b.dataset.baseClass)) {
+                    b.dataset.baseClass += ' bg-gray-100 text-gray-700 dark:bg-brand-dark dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border';
+                }
+            }
+            b.className = b.dataset.baseClass;
+            b.setAttribute('aria-pressed', 'false');
+        });
+
+        var base = active.dataset.baseClass
+            .split(/\s+/)
+            .filter(function (c) {
+                if (!c || c === 'border' || c === 'font-semibold') return false;
+                if (/^text-(xs|sm|base|lg|xl|\[)/.test(c)) return true; // taille du texte : on la garde
+                return !/^(dark:)?(hover:)?(dark:)?(bg|text|border)-/.test(c);
+            })
+            .join(' ');
+        active.className = base + ' font-bold shadow-sm ' + (activeFilterClasses[key] || activeFilterClasses['']);
+        active.setAttribute('aria-pressed', 'true');
+    }
+
     filterModeBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            filterModeBtns.forEach(function (b) {
-                b.classList.remove('bg-brand-orange', 'text-white', 'font-bold');
-                b.classList.add('bg-gray-100', 'dark:bg-brand-dark', 'text-gray-600', 'dark:text-gray-400', 'font-semibold');
-            });
-            this.classList.add('bg-brand-orange', 'text-white', 'font-bold');
-            this.classList.remove('bg-gray-100', 'dark:bg-brand-dark', 'text-gray-600', 'dark:text-gray-400', 'font-semibold');
-
             currentOrderMode = this.getAttribute('data-mode') || '';
+            activateFilterButton(filterModeBtns, this, currentOrderMode || 'all');
             filterOrders();
         });
     });
 
     filterStatusBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            filterStatusBtns.forEach(function (b) {
-                b.classList.remove('bg-brand-orange', 'text-white', 'font-bold');
-                b.classList.add('font-semibold');
-            });
-            this.classList.add('bg-brand-orange', 'text-white', 'font-bold');
-
             currentOrderStatus = this.getAttribute('data-status') || '';
+            activateFilterButton(filterStatusBtns, this, currentOrderStatus || 'all');
             filterOrders();
         });
     });

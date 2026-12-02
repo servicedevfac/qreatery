@@ -35,10 +35,10 @@
                 <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-bold bg-brand-orange text-white" data-mode="">
                     Toutes
                 </button>
-                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="dine_in">
+                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" data-mode="dine_in">
                     Sur place
                 </button>
-                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 transition-colors" data-mode="takeaway">
+                <button type="button" class="filter-mode-btn shrink-0 whitespace-nowrap px-3 py-1 rounded-brand text-xs font-semibold bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" data-mode="takeaway">
                     À emporter
                 </button>
             </div>
