@@ -10,6 +10,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Plus de « mode démonstration » : un visiteur non connecté ne voit jamais l'espace gérant,
+ * la caisse ni l'écran cuisine, et aucune donnée inventée n'est affichée.
+ */
 class GuestSessionPrivacyTest extends TestCase
 {
     use RefreshDatabase;
@@ -20,67 +24,52 @@ class GuestSessionPrivacyTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_guest_session_does_not_display_real_live_orders_or_customer_names(): void
+    public function test_guest_is_redirected_to_login_from_staff_spaces(): void
     {
-        $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->firstOrFail();
-
-        // Création d'une vraie commande confidentielle en base
-        Order::create([
-            'restaurant_id' => $restaurant->id,
-            'number' => 'ORD-REAL-CONFIDENTIAL',
-            'tracking_token' => Str::random(32),
-            'mode' => 'dine_in',
-            'preparation_status' => 'preparing',
-            'payment_status' => 'paid',
-            'customer_name' => 'Sory ben khaled',
-            'customer_phone' => '+225 07 00 00 99',
-            'total_minor' => 851500,
-            'subtotal_minor' => 851500,
-            'tax_minor' => 0,
-            'currency' => 'XOF',
-        ]);
-
-        // Un visiteur non connecté (Session invité) accède au tableau de bord
-        $response = $this->get('/?view=restaurant');
-
-        $response->assertOk()
-            ->assertSee('Session invité (Mode Démonstration)')
-            ->assertSee('Données factices')
-            ->assertDontSee('Sory ben khaled')
-            ->assertDontSee('ORD-REAL-CONFIDENTIAL')
-            ->assertSee('Client Démo');
+        foreach ([
+            '/?view=restaurant&restaurant=x',
+            '/?view=restaurant',
+            '/?view=restaurant&section=orders&restaurant=restaurant-repos',
+            '/?view=pos&restaurant=restaurant-repos',
+            '/?view=kds&restaurant=restaurant-repos',
+        ] as $url) {
+            $this->get($url)->assertRedirect('/login');
+        }
     }
 
-    public function test_guest_session_orders_section_does_not_leak_real_orders(): void
+    public function test_no_page_shows_demo_banner(): void
     {
-        $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->firstOrFail();
+        foreach (['/', '/login', '/?restaurant=restaurant-repos'] as $url) {
+            $this->get($url)
+                ->assertDontSee('Données factices')
+                ->assertDontSee('Mode Démonstration');
+        }
 
-        Order::create([
-            'restaurant_id' => $restaurant->id,
-            'number' => 'ORD-PRIVATE-999',
-            'tracking_token' => Str::random(32),
-            'mode' => 'dine_in',
-            'preparation_status' => 'preparing',
-            'payment_status' => 'paid',
-            'customer_name' => 'Client Réel Privé',
-            'customer_phone' => '+225 05 55 55 55',
-            'total_minor' => 99900,
-            'subtotal_minor' => 99900,
-            'tax_minor' => 0,
-            'currency' => 'XOF',
-        ]);
+        $owner = User::query()->where('email', 'owner@repos.test')->firstOrFail();
 
-        $response = $this->get('/?view=restaurant&section=orders');
-
-        $response->assertOk()
-            ->assertDontSee('Client Réel Privé')
-            ->assertDontSee('ORD-PRIVATE-999')
-            ->assertSee('Client Démo 1');
+        foreach (['dashboard', 'orders', 'menu', 'tables', 'reports', 'settings'] as $section) {
+            $this->actingAs($owner)
+                ->get('/?view=restaurant&section='.$section.'&restaurant=restaurant-repos')
+                ->assertOk()
+                ->assertDontSee('Données factices')
+                ->assertDontSee('Mode Démonstration')
+                ->assertDontSee('Session invité');
+        }
     }
 
-    public function test_guest_session_cannot_snoop_other_real_restaurants(): void
+    public function test_account_without_restaurant_sees_simple_message(): void
     {
-        // Création d'un autre établissement confidentiel
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/?view=restaurant&restaurant=restaurant-repos')
+            ->assertOk()
+            ->assertSee('Votre compte n\'est rattaché à aucun établissement. Contactez l\'administrateur.', false)
+            ->assertSee('Se déconnecter')
+            ->assertDontSee('Repos Restaurant');
+    }
+
+    public function test_member_cannot_open_another_restaurant(): void
+    {
         Restaurant::create([
             'name' => 'Restaurant Secret VIP',
             'slug' => 'restaurant-secret-vip',
@@ -88,14 +77,13 @@ class GuestSessionPrivacyTest extends TestCase
             'timezone' => 'Africa/Abidjan',
             'status' => 'active',
         ]);
+        $owner = User::query()->where('email', 'owner@repos.test')->firstOrFail();
 
-        $response = $this->get('/?view=restaurant');
-
-        $response->assertOk()
-            ->assertDontSee('Restaurant Secret VIP');
+        $this->actingAs($owner)->get('/?view=restaurant&section=orders&restaurant=restaurant-secret-vip')
+            ->assertRedirect('/?view=restaurant&section=orders&restaurant=restaurant-repos');
     }
 
-    public function test_authenticated_owner_can_see_real_restaurant_data(): void
+    public function test_authenticated_owner_sees_real_restaurant_data(): void
     {
         $restaurant = Restaurant::query()->where('slug', 'restaurant-repos')->firstOrFail();
 
@@ -114,14 +102,10 @@ class GuestSessionPrivacyTest extends TestCase
             'currency' => 'XOF',
         ]);
 
-        $owner = User::query()->where('email', 'owner@repos.test')->first()
-            ?? User::query()->where('email', 'owner@qreatery.test')->first()
-            ?? User::query()->where('email', 'like', 'owner%')->firstOrFail();
+        $owner = User::query()->where('email', 'owner@repos.test')->firstOrFail();
 
-        $response = $this->actingAs($owner)->get('/?view=restaurant');
-
-        $response->assertOk()
-            ->assertDontSee('Session invité (Mode Démonstration)')
+        $this->actingAs($owner)->get('/?view=restaurant&restaurant=restaurant-repos')
+            ->assertOk()
             ->assertSee('Client Réel Propriétaire');
     }
 }

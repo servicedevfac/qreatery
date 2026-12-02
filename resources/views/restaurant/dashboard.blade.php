@@ -1,7 +1,6 @@
 @php
-    $demoService = $demoService ?? app(\App\Services\RestaurantDemoDataService::class);
-    $isDemoSession = $isDemoSession ?? $demoService->isDemoSession(auth()->user(), $restaurant);
-    $dashData = $demoService->getDashboardData($restaurant, $isDemoSession);
+    $panelData = $panelData ?? app(\App\Services\RestaurantPanelDataService::class);
+    $dashData = $panelData->getDashboardData($restaurant);
 
     $chargesTodayMinor = $dashData['chargesTodayMinor'];
     $totalOrdersTodayCount = $dashData['totalOrdersTodayCount'];

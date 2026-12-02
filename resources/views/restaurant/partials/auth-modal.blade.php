@@ -21,7 +21,6 @@
             <!-- Alerte Erreur -->
             <div id="owner-auth-error" class="hidden p-3 rounded-brand bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-medium"></div>
 
-            <!-- Bouton Connexion 1-Clic Démo -->
             <!-- Formulaire de connexion -->
             <form id="owner-login-form" class="space-y-3">
                 <div>

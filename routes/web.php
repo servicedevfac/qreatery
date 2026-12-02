@@ -66,6 +66,42 @@ Route::get('/', function (Request $request) {
         }
     }
 
+    // Caisse, écran cuisine et espace gérant : réservés aux comptes connectés et rattachés à l'établissement.
+    // Même ordre de priorité que welcome.blade.php.
+    $staffView = match (true) {
+        $request->query('view') === 'kds' || $request->has('kds') => 'kds',
+        $request->query('view') === 'pos' || $request->has('pos') => 'pos',
+        in_array($request->query('view'), ['restaurant', 'restaurant-admin', 'resto'], true) => 'restaurant',
+        default => null,
+    };
+
+    if ($staffView !== null) {
+        if (! Auth::check()) {
+            return redirect('/login')->withErrors(['email' => 'Connectez-vous pour accéder à votre espace.']);
+        }
+
+        $user = Auth::user();
+        if (! $user->is_platform_admin) {
+            $memberships = $user->restaurantMemberships()->where('is_active', true)->with('restaurant')->get()
+                ->filter(fn ($membership) => $membership->restaurant !== null);
+
+            if ($memberships->isEmpty()) {
+                return response()->view('auth.no-restaurant');
+            }
+
+            // Un établissement qui n'est pas le sien (ou aucun) : on ouvre le sien.
+            $requestedSlug = $request->query('restaurant');
+            if (! $memberships->contains(fn ($membership) => $membership->restaurant->slug === $requestedSlug)) {
+                $query = $request->query();
+                unset($query['pos'], $query['kds']);
+                $query['view'] = $staffView;
+                $query['restaurant'] = $memberships->first()->restaurant->slug;
+
+                return redirect('/?'.http_build_query($query));
+            }
+        }
+    }
+
     $plans = [];
     try {
         if (Schema::hasTable('plans')) {
@@ -89,7 +125,7 @@ Route::get('/login', function (Request $request) {
             return redirect($membership->role->homeUrl($membership->restaurant?->slug ?? 'restaurant-repos'));
         }
 
-        return redirect('/?restaurant=restaurant-repos');
+        return redirect('/?view=restaurant');
     }
 
     return view('welcome', ['view' => 'login']);
@@ -127,7 +163,7 @@ Route::post('/login', function (Request $request) {
             ->with('success', $membership->role->welcomeMessage($user->name));
     }
 
-    return redirect('/?restaurant=restaurant-repos')->with('success', "Bienvenue {$user->name}");
+    return redirect('/?view=restaurant')->with('success', "Bienvenue {$user->name}");
 });
 
 Route::match(['get', 'post'], '/logout', function (Request $request) {

@@ -1,7 +1,6 @@
 @php
-    $demoService = $demoService ?? app(\App\Services\RestaurantDemoDataService::class);
-    $isDemoSession = $isDemoSession ?? $demoService->isDemoSession(auth()->user(), $restaurant);
-    $tablesData = $demoService->getTablesData($restaurant, $isDemoSession);
+    $panelData = $panelData ?? app(\App\Services\RestaurantPanelDataService::class);
+    $tablesData = $panelData->getTablesData($restaurant);
 
     $tables = $tablesData['tables'];
     $takeawayQr = $tablesData['takeawayQr'];
