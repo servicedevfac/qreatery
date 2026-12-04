@@ -70,7 +70,6 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ number_format($chargesTodayMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[13px] text-gray-500 mt-1">Paiements encaissés avec succès</p>
             </div>
         </div>
 
@@ -120,7 +119,6 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ number_format($avgBasketMinor / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[13px] text-gray-500 mt-1">Moyenne par commande payée aujourd'hui</p>
             </div>
         </div>
     </div>
@@ -133,7 +131,6 @@
             </span>
             <div>
                 <h3 class="text-sm font-bold text-brand-text dark:text-white">Actions Rapides du Restaurant</h3>
-                <p class="text-xs text-gray-500">Accédez directement aux postes de service ou aux outils de gestion</p>
             </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -161,7 +158,6 @@
             <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border flex items-center justify-between">
                 <div>
                     <h3 class="text-sm font-bold text-brand-text dark:text-white">Commandes Récentes</h3>
-                    <p class="text-xs text-gray-500">Flux d'activité du service en direct</p>
                 </div>
                 <a href="?view=restaurant&section=orders&restaurant={{ $restaurant->slug }}" class="text-xs font-bold text-brand-orange hover:text-brand-orange-dark">
                     Toutes les commandes →
@@ -271,7 +267,6 @@
                 <div class="p-3 bg-brand-light dark:bg-brand-orange/10 rounded-brand flex items-center justify-between">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-brand-orange">QR Code À Emporter</p>
-                        <p class="text-[13px] text-gray-500">Menu digital pour commandes directes</p>
                     </div>
                     <a href="/?restaurant={{ $restaurant->slug }}" target="_blank" class="px-2.5 py-1 bg-brand-orange text-white text-[13px] font-bold rounded hover:bg-brand-orange-dark transition-colors shrink-0">
                         Ouvrir

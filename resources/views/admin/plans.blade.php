@@ -43,9 +43,6 @@
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
                     Formules et tarifs
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Définition des formules d'abonnements, tarifications, périodicités et fonctionnalités pour les restaurants.
-                </p>
             </div>
         </div>
 

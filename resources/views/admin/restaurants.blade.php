@@ -42,9 +42,6 @@
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
                     Annuaire Global des Établissements
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Supervision, recherche et gestion de l’état d’activité des restaurants de la plateforme.
-                </p>
             </div>
         </div>
 
@@ -335,9 +332,6 @@
                         <h3 id="create-restaurant-modal-title" class="text-base font-bold text-brand-text dark:text-white">
                             Créer un nouvel établissement
                         </h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">
-                            Enregistrez un nouveau restaurant et configurez ses accès initiaux.
-                        </p>
                     </div>
                 </div>
                 <button

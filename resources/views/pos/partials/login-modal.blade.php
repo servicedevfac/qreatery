@@ -1,8 +1,5 @@
 <x-modal id="pos-login-modal" title="Connexion Opérateur Caisse" maxWidth="md">
     <form id="pos-login-form" class="space-y-4">
-        <p class="text-xs text-gray-400">
-            L'accès à la caisse et à l'encaissement nécessite une session active de personnel de restaurant.
-        </p>
 
         <div id="pos-login-error" class="hidden p-3 rounded bg-rose-950/70 border border-rose-800 text-rose-300 text-xs">
             <!-- Message d'erreur -->

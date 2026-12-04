@@ -24,7 +24,7 @@
                 <h3 class="text-xs font-bold text-white uppercase tracking-wider">Navigation</h3>
                 <ul class="space-y-2 text-xs">
                     <li><a href="#features" class="hover:text-brand-orange transition-colors">Fonctionnalités</a></li>
-                    <li><a href="#showcase" class="hover:text-brand-orange transition-colors">Démonstration</a></li>
+                    <li><a href="#showcase" class="hover:text-brand-orange transition-colors">Aperçu</a></li>
                     <li><a href="#how-it-works" class="hover:text-brand-orange transition-colors">Comment ça marche</a></li>
                     <li><a href="#benefits" class="hover:text-brand-orange transition-colors">Avantages</a></li>
                     <li><a href="#pricing" class="hover:text-brand-orange transition-colors">Tarifs & Abonnements</a></li>
@@ -32,9 +32,9 @@
                 </ul>
             </div>
 
-            <!-- Colonne 4 : Démonstrations en direct -->
+            <!-- Colonne 4 : Accès aux espaces -->
             <div class="space-y-3">
-                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Accès Démo</h3>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Accès rapide</h3>
                 <ul class="space-y-2 text-xs">
                     <li>
                         <a href="/?restaurant=restaurant-repos" class="hover:text-brand-orange transition-colors flex items-center gap-1.5">

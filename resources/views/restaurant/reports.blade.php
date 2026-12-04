@@ -72,9 +72,6 @@
                 <p class="text-2xl font-black text-brand-text dark:text-white">
                     {{ number_format($report['orders']['average_basket_minor'] / 100, 0, ',', ' ') }} <span class="text-xs font-semibold text-gray-500">{{ $restaurant->currency_label }}</span>
                 </p>
-                <p class="text-[13px] text-gray-500 mt-2 pt-2 border-t border-gray-100 dark:border-brand-dark-border">
-                    Montant moyen par commande (hors annulations)
-                </p>
             </div>
         </div>
 
@@ -106,7 +103,6 @@
         <div class="lg:col-span-2 bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm overflow-hidden">
             <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border">
                 <h4 class="text-sm font-bold text-brand-text dark:text-white">Plats les plus vendus</h4>
-                <p class="text-xs text-gray-500">Classement par volume de commandes sur la période</p>
             </div>
 
             <div class="divide-y divide-gray-100 dark:divide-brand-dark-border">

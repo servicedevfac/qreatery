@@ -92,7 +92,6 @@
                     <option value="kitchen">Cuisine (écran cuisine)</option>
                     <option value="waiter">Salle (commandes et appels des clients)</option>
                 </select>
-                <p class="mt-1 text-gray-500">Les droits du membre sont mis à jour selon le nouveau rôle.</p>
             </div>
             <div class="pt-4 border-t border-gray-200 dark:border-brand-dark-border flex items-center justify-end gap-2">
                 <button type="button" class="{{ $editCancel }}" data-modal="modal-edit-member">Annuler</button>

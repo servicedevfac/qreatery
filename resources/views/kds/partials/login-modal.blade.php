@@ -1,8 +1,5 @@
 <x-modal id="kds-login-modal" title="Authentification Cuisine" maxWidth="md">
     <form id="kds-login-form" class="space-y-4">
-        <p class="text-xs text-gray-400">
-            L'accès à l'écran de cuisine nécessite un compte membre avec les autorisations de gestion des commandes.
-        </p>
 
         <div id="kds-login-error" class="hidden p-3 rounded bg-rose-950/70 border border-rose-800 text-rose-300 text-xs">
             <!-- Message d'erreur -->

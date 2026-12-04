@@ -1888,7 +1888,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!box) return;
         box.innerHTML = '';
         if (!optionGroupProducts.length) {
-            box.innerHTML = '<p class="p-3 text-gray-500">Aucun plat pour le moment. Vous pourrez associer ce groupe après avoir créé vos plats.</p>';
+            box.innerHTML = '<p class="p-3 text-gray-500">Aucun plat pour le moment.</p>';
             return;
         }
         optionGroupProducts.forEach(function (product) {

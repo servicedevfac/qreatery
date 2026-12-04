@@ -52,9 +52,6 @@
             <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
                 Historique des actions
             </h2>
-            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                Qui a fait quoi, et quand : créations, changements de statut, règlements et connexions.
-            </p>
         </div>
 
         <form method="GET" action="{{ url('/') }}" class="p-4 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border shadow-2xs flex flex-col sm:flex-row gap-3 sm:items-end">

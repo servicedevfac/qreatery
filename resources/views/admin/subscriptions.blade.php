@@ -48,9 +48,6 @@
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
                     Abonnements et règlements
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Suivi des abonnements des restaurants, des périodes de grâce, des encaissements et de l’historique des paiements.
-                </p>
             </div>
             <div class="flex items-center gap-2">
                 <span class="inline-flex whitespace-nowrap items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-brand-dark text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-brand-dark-border">

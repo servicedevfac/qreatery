@@ -8,7 +8,6 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-brand-dark-border">
         <div>
             <h3 class="text-sm font-bold text-brand-text dark:text-white">Gestion des Commandes</h3>
-            <p class="text-xs text-gray-500">Supervisez l'ensemble des commandes passées, en cours et terminées</p>
         </div>
 
         <div class="flex items-center gap-2">
