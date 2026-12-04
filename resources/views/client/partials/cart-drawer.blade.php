@@ -115,7 +115,6 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                     </div>
                     <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Votre panier est vide</p>
-                    <p class="text-xs text-gray-500 mt-1">Parcourez le menu pour ajouter des plats savoureux.</p>
                 </div>
             </div>
 

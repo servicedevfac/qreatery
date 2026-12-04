@@ -114,7 +114,6 @@
         <div id="pos-empty-products" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border">
             <svg class="w-10 h-10 mb-2 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <h3 class="text-sm font-bold text-brand-text dark:text-white">Aucun produit trouvé</h3>
-            <p class="text-xs text-gray-500 mt-1">Essayez un autre mot-clé ou sélectionnez une autre catégorie.</p>
         </div>
     </div>
 

@@ -4,7 +4,7 @@
         <!-- En-tête de section -->
         <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-xs font-bold tracking-wide">
-                <span>Démonstration du produit</span>
+                <span>Aperçu du produit</span>
             </div>
             <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
                 Une interface dédiée et pensée pour chaque métier

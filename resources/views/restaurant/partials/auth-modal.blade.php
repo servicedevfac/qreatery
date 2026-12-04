@@ -9,7 +9,6 @@
                 </span>
                 <div>
                     <h3 class="text-sm font-bold text-brand-text dark:text-white">Espace Propriétaire &amp; Gestion</h3>
-                    <p class="text-[13px] text-gray-500">Authentification sécurisée du restaurant</p>
                 </div>
             </div>
             <button type="button" id="btn-close-owner-auth" class="text-gray-400 hover:text-gray-600 dark:hover:text-white p-1">

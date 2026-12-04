@@ -30,9 +30,6 @@
                 <h2 class="text-xl font-black text-brand-text dark:text-white tracking-tight">
                     Vue d'ensemble de la plateforme
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Indicateurs opérationnels, suivi des établissements abonnés et flux financiers directs.
-                </p>
             </div>
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 dark:bg-brand-orange/10 text-brand-orange border border-orange-200 dark:border-brand-orange/20">
@@ -284,9 +281,6 @@
                             Bientôt disponible
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">
-                        Le chiffre d'affaires cumulé des restaurants n'est pas encore affiché ici. Seuls les revenus des abonnements Qreatery apparaissent ci-dessus.
-                    </p>
                 </div>
             </div>
         </div>

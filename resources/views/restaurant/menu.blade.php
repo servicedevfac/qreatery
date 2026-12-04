@@ -99,7 +99,7 @@
                         </h4>
 
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 line-clamp-2">
-                            {{ $prod->description ?: 'Aucune description rédigée.' }}
+                            {{ $prod->description }}
                         </p>
 
                         <!-- Variantes & Options associées -->
@@ -177,7 +177,6 @@
             <div class="p-4 border-b border-gray-200 dark:border-brand-dark-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h3 class="text-sm font-bold text-brand-text dark:text-white">Organisation des Catégories de Menu</h3>
-                    <p class="text-xs text-gray-500">Ordre d'affichage sur la carte et le menu QR Code</p>
                 </div>
                 <button type="button" id="btn-open-create-category" class="self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
@@ -244,7 +243,6 @@
         <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h3 class="text-sm font-bold text-brand-text dark:text-white">Options &amp; suppléments</h3>
-                <p class="text-xs text-gray-500">Cuisson, sauces, suppléments… proposés au client quand il ajoute un plat.</p>
             </div>
             <button type="button" class="btn-open-create-option-group self-start sm:self-auto shrink-0 whitespace-nowrap px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs flex items-center gap-1.5">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
@@ -258,7 +256,6 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
                 </div>
                 <p class="text-sm font-bold text-brand-text dark:text-white">Aucun groupe d'options pour le moment</p>
-                <p class="text-xs text-gray-500 max-w-md mx-auto">Créez par exemple « Suppléments » avec « Fromage +500 FCFA », ou « Cuisson » avec « Saignant, À point, Bien cuit », puis choisissez les plats concernés.</p>
                 <button type="button" class="btn-open-create-option-group inline-flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand shadow-sm transition-colors">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M12 5v14M5 12h14"/></svg>
                     <span>Créer un groupe d'options</span>

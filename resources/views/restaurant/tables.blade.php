@@ -18,7 +18,6 @@
                     {{ $tables->count() }} tables
                 </span>
             </h3>
-            <p class="text-xs text-gray-500 mt-0.5">Gérez les tables physiques de votre établissement, personnalisez et imprimez leurs accès digitaux</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -94,7 +93,7 @@
                 </div>
                 <h4 class="font-bold text-base text-brand-text dark:text-white mt-1">QR code « À emporter »</h4>
                 <p class="text-xs text-gray-500 mt-0.5 max-w-lg">
-                    Placez ce QR Code au comptoir ou sur votre devanture. Les clients le scannent pour commander à emporter sans être rattachés à une table.
+                    À placer au comptoir pour les commandes à emporter.
                 </p>
             </div>
         </div>

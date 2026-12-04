@@ -55,9 +55,7 @@
             </div>
 
             <p class="text-[13px] text-gray-400 flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-amber-500 inline shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>Un QR Code sécurisé unique sera automatiquement généré pour cette table.</span>
-            </p>
+                <svg class="w-3.5 h-3.5 text-amber-500 inline shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
             <div class="pt-4 border-t border-gray-200 dark:border-brand-dark-border flex items-center justify-end gap-2">
                 <button
@@ -88,7 +86,6 @@
                     <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span>Configuration des QR Codes de Table</span>
                 </h3>
-                <p class="text-[13px] text-gray-500 mt-0.5">Personnalisez le comportement et l'apparence des QR codes pour vos clients</p>
             </div>
             <button type="button" class="btn-close-modal shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-brand text-gray-500 hover:text-gray-800 hover:bg-gray-100 dark:hover:bg-brand-dark dark:hover:text-white" data-modal="modal-qr-config" aria-label="Fermer la configuration">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -114,7 +111,7 @@
                         />
                         <div>
                             <span class="font-bold text-gray-700 dark:text-gray-300">Commande &amp; Règlement en ligne directs</span>
-                            <p class="text-[13px] text-gray-500">Le client compose son panier, valide sa commande à table et effectue le paiement depuis son téléphone.</p>
+                            <p class="text-[13px] text-gray-500">Le client commande et paie depuis son téléphone.</p>
                         </div>
                     </label>
 
@@ -128,7 +125,7 @@
                         />
                         <div>
                             <span class="font-bold text-gray-700 dark:text-gray-300">Menu digital uniquement (Consultation sans commande directe)</span>
-                            <p class="text-[13px] text-gray-500">Le client consulte les plats et prix sur son mobile, la commande est prise par un serveur ou au comptoir.</p>
+                            <p class="text-[13px] text-gray-500">Le client consulte le menu ; un serveur prend la commande.</p>
                         </div>
                     </label>
                 </div>
@@ -140,7 +137,6 @@
                     <label for="cfg-allow-waiter-call" class="font-bold text-gray-800 dark:text-gray-200 block cursor-pointer">
                         Bouton « Appeler le serveur » / Demander l'addition
                     </label>
-                    <p class="text-[13px] text-gray-500">Affiche une sonnette d'appel flottante sur le smartphone du client assis à table.</p>
                 </div>
                 <input
                     type="checkbox"

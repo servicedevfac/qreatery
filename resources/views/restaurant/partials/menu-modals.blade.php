@@ -280,7 +280,6 @@
                     <option value="kitchen" selected>La cuisine (plats, desserts…)</option>
                     <option value="bar">Le bar (boissons, cocktails…)</option>
                 </select>
-                <p class="mt-1 text-gray-500">Les commandes de cette catégorie s'afficheront sur l'écran de ce poste.</p>
             </div>
 
             <div class="pt-4 border-t border-gray-200 dark:border-brand-dark-border flex items-center justify-end gap-2">

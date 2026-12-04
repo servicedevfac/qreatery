@@ -123,7 +123,7 @@
                     </span>
                 </button>
                 <div id="faq-answer-5" role="region" aria-labelledby="faq-question-5" class="hidden px-6 pb-5 pt-1 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-gray-800/80">
-                    Vous pouvez explorer directement nos espaces de démonstration en direct : le menu client mobile, la caisse tactile POS, l'écran cuisine KDS et l'espace de gestion. Vous pouvez également vous connecter avec nos comptes de démonstration pour tester chaque rôle en situation réelle.
+                    Contactez-nous : nous ouvrons votre espace et vous testez le menu client, la caisse, l'écran cuisine et la gestion avec votre propre carte.
                 </div>
             </div>
 

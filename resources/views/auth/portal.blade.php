@@ -50,9 +50,6 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-text dark:text-white tracking-tight">
                 Connexion à votre espace
             </h1>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                Saisissez vos identifiants pour être automatiquement dirigé vers votre espace de travail selon votre rôle.
-            </p>
         </div>
 
         <!-- Formulaire de connexion -->
