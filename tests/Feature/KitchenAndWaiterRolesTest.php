@@ -16,7 +16,7 @@ class KitchenAndWaiterRolesTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    public function test_each_role_can_access_the_theme_toggle_on_its_dashboard(): void
+    public function test_each_role_can_access_the_theme_toggle_and_logout_on_its_dashboard(): void
     {
         $restaurant = Restaurant::factory()->create();
 
@@ -31,7 +31,12 @@ class KitchenAndWaiterRolesTest extends TestCase
                 ->assertOk()
                 ->assertSee('data-theme-toggle', false)
                 ->assertSeeText('Blanc')
-                ->assertSeeText('Bleu nuit');
+                ->assertSeeText('Bleu nuit')
+                ->assertSeeText('Déconnexion')
+                ->assertSee('method="POST" action="'.route('logout').'"', false);
+
+            $this->post(route('logout'))->assertRedirect('/login');
+            $this->assertGuest();
         }
     }
 

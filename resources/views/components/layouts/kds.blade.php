@@ -69,6 +69,7 @@
         <!-- Droite : Son et Horloge KDS haute visibilité -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
             @include('partials.theme-toggle')
+            @include('partials.logout-button')
             <button
                 type="button"
                 id="kds-audio-toggle"
