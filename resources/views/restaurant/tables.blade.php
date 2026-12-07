@@ -130,8 +130,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             @forelse($tables as $table)
                 @php
-                    $isOccupied = isset($activeOrdersByTable[$table->id]) && $activeOrdersByTable[$table->id]->isNotEmpty();
-                    $activeOrdersCount = $isOccupied ? $activeOrdersByTable[$table->id]->count() : 0;
+                    $isOccupied = $table->is_occupied;
+                    $activeOrdersCount = $activeOrdersByTable->get($table->id, collect())->count();
                     $qr = $table->qrCodes->firstWhere('status', 'active');
                 @endphp
                 <div class="table-card bg-white dark:bg-brand-dark-card border {{ $isOccupied ? 'border-amber-400 dark:border-amber-500/50 shadow-amber-500/5' : 'border-gray-200 dark:border-brand-dark-border' }} rounded-brand-lg p-5 shadow-sm hover:border-brand-orange/40 transition-all flex flex-col justify-between"
@@ -148,7 +148,10 @@
                                 </h4>
                             </div>
                             <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $isOccupied ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' }}">
-                                {{ $isOccupied ? 'Occupée (' . $activeOrdersCount . ')' : 'Disponible' }}
+                                {{ $isOccupied ? 'Occupée' : 'Libre' }}
+                                @if($isOccupied && $activeOrdersCount > 0)
+                                    ({{ $activeOrdersCount }})
+                                @endif
                             </span>
                         </div>
 
@@ -205,7 +208,7 @@
                         $tableAction = 'h-10 px-2 rounded-brand border text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
                     @endphp
                     <div class="mt-5 pt-3 border-t border-gray-100 dark:border-brand-dark-border space-y-2">
-                        @if($isOccupied)
+                        @if($isOccupied && auth()->user()?->can('releaseTables', $restaurant))
                             <button
                                 type="button"
                                 class="btn-close-table w-full {{ $tableAction }} border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100"

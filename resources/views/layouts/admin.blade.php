@@ -221,6 +221,7 @@
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                @include('partials.theme-toggle')
                 @if(isset($headerActions))
                     {{ $headerActions }}
                 @endif

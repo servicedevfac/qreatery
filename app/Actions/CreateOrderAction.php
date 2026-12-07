@@ -34,6 +34,11 @@ class CreateOrderAction
         $serviceFeeMinor = (int) ($restaurant->settings['service_fee_minor'] ?? 0);
 
         $order = DB::transaction(function () use ($restaurant, $data, $restaurantTableId, $preparedItems, $subtotalMinor, $taxMinor, $serviceFeeMinor): Order {
+            if ($restaurantTableId !== null) {
+                $table = $restaurant->restaurantTables()->lockForUpdate()->findOrFail($restaurantTableId);
+                $table->update(['is_occupied' => true]);
+            }
+
             $order = $restaurant->orders()->create([
                 'restaurant_table_id' => $restaurantTableId,
                 'number' => $this->uniqueOrderNumber(),

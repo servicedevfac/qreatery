@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     @include('partials.theme')
     <meta charset="utf-8">
@@ -16,25 +16,25 @@
     @stack('styles')
     @include('partials.restaurant-brand')
 </head>
-<body class="min-h-full md:h-full bg-[#080C14] text-gray-100 font-sans antialiased flex flex-col md:overflow-hidden select-none selection:bg-brand-orange selection:text-white">
+<body class="min-h-full md:h-full bg-gray-50 dark:bg-[#080C14] text-gray-900 dark:text-gray-100 font-sans antialiased flex flex-col md:overflow-hidden select-none selection:bg-brand-orange selection:text-white">
     <!-- Barre KDS supérieure haute visibilité avec effet glassmorphism -->
-    <header class="bg-[#0B0F19] border-b border-gray-800/80 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shrink-0 shadow-lg z-20">
+    <header class="bg-white dark:bg-[#0B0F19] border-b border-gray-200 dark:border-gray-800/80 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shrink-0 shadow-lg z-20">
         <div class="flex items-center gap-3 min-w-0">
             <div class="flex items-center gap-2.5 min-w-0">
                 <span class="relative flex h-3 w-3">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-orange shadow-xs"></span>
                 </span>
-                <h1 class="text-lg font-black tracking-wide text-white flex items-center gap-2.5 min-w-0">
+                <h1 class="text-lg font-black tracking-wide text-gray-900 dark:text-white flex items-center gap-2.5 min-w-0">
                     <span class="whitespace-nowrap">Cuisine</span>
-                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#111827] border border-gray-700/80 text-brand-orange tracking-normal shadow-2xs truncate max-w-[40vw] sm:max-w-none">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-[#111827] border border-gray-300 dark:border-gray-700/80 text-brand-orange tracking-normal shadow-2xs truncate max-w-[40vw] sm:max-w-none">
                         {{ $restaurantName ?? 'Qreatery' }}
                     </span>
                 </h1>
             </div>
 
             <!-- Indicateur de flux temps réel / polling REC-13 -->
-            <div id="kds-connection-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900 border border-gray-700 text-gray-400 text-xs font-medium whitespace-nowrap shrink-0">
+            <div id="kds-connection-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-xs font-medium whitespace-nowrap shrink-0">
                 <span class="w-2 h-2 rounded-full bg-current"></span>
                 <span id="kds-connection-label">Connexion…</span>
             </div>
@@ -47,17 +47,17 @@
             </div>
         @else
             <div class="hidden lg:flex items-center gap-2.5 text-xs">
-                <div class="flex items-center gap-1.5 bg-[#111827] px-3 py-1 rounded-full border border-gray-800">
+                <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#111827] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-800">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span class="text-gray-400 font-medium">&lt; 15 min</span>
+                    <span class="text-gray-600 dark:text-gray-400 font-medium">&lt; 15 min</span>
                 </div>
-                <div class="flex items-center gap-1.5 bg-[#111827] px-3 py-1 rounded-full border border-gray-800">
+                <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#111827] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-800">
                     <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <span class="text-gray-400 font-medium">15 à 30 min</span>
+                    <span class="text-gray-600 dark:text-gray-400 font-medium">15 à 30 min</span>
                 </div>
-                <div class="flex items-center gap-1.5 bg-[#111827] px-3 py-1 rounded-full border border-gray-800">
+                <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#111827] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-800">
                     <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
-                    <span class="text-gray-400 font-medium">30 à 45 min</span>
+                    <span class="text-gray-600 dark:text-gray-400 font-medium">30 à 45 min</span>
                 </div>
                 <div class="flex items-center gap-1.5 bg-rose-950/50 px-3 py-1 rounded-full border border-rose-800/60">
                     <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
@@ -68,10 +68,11 @@
 
         <!-- Droite : Son et Horloge KDS haute visibilité -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            @include('partials.theme-toggle')
             <button
                 type="button"
                 id="kds-audio-toggle"
-                class="touch-target px-3 py-1.5 bg-[#111827] hover:bg-gray-800 border border-gray-700/80 rounded-brand text-xs font-semibold text-gray-200 flex items-center gap-2 transition-all active:scale-95 focus-ring shadow-xs"
+                class="touch-target px-3 py-1.5 bg-gray-100 dark:bg-[#111827] hover:bg-gray-200 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700/80 rounded-brand text-xs font-semibold text-gray-700 dark:text-gray-200 flex items-center gap-2 transition-all active:scale-95 focus-ring shadow-xs"
                 aria-label="Activer ou désactiver les alertes sonores"
             >
                 <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -80,14 +81,14 @@
                 <span id="kds-audio-label" class="hidden sm:inline">Son activé</span>
             </button>
 
-            <div id="kds-live-clock" class="hidden sm:block text-sm font-mono font-bold text-amber-400 bg-[#111827] px-3.5 py-1.5 rounded-brand border border-gray-700/80 shadow-xs tracking-wider">
+            <div id="kds-live-clock" class="hidden sm:block text-sm font-mono font-bold text-amber-400 bg-gray-100 dark:bg-[#111827] px-3.5 py-1.5 rounded-brand border border-gray-300 dark:border-gray-700/80 shadow-xs tracking-wider">
                 {{ now()->format('H:i:s') }}
             </div>
         </div>
     </header>
 
     <!-- Vue principale KDS (Grille fluide pour colonnes Kanban) -->
-    <main class="flex-1 md:min-h-0 md:overflow-hidden p-3 sm:p-4 bg-[#080C14]">
+    <main class="flex-1 md:min-h-0 md:overflow-hidden p-3 sm:p-4 bg-gray-50 dark:bg-[#080C14]">
         {{ $slot }}
     </main>
 

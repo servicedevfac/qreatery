@@ -97,6 +97,19 @@ class RestaurantPolicy
         return $this->authorizeCapability($user, $restaurant, RestaurantPermission::OrdersManage, 'gérer les commandes');
     }
 
+    public function releaseTables(User $user, Restaurant $restaurant): Response
+    {
+        $membership = $this->activeMembership($user, $restaurant);
+
+        if (! $membership instanceof RestaurantMembership) {
+            return Response::denyAsNotFound();
+        }
+
+        return in_array($membership->role, [RestaurantRole::Owner, RestaurantRole::Waiter, RestaurantRole::Staff], true)
+            ? Response::allow()
+            : Response::deny('Seul le propriétaire ou le serveur peut libérer une table.');
+    }
+
     public function managePayments(User $user, Restaurant $restaurant): Response
     {
         return $this->authorizeCapability($user, $restaurant, RestaurantPermission::PaymentsManage, 'gérer les paiements');

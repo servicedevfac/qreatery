@@ -41,7 +41,7 @@ class RestaurantTableSessionController extends Controller
         CloseRestaurantTableAction $closeTable,
     ): JsonResponse {
         abort_unless($restaurantTable->restaurant_id === $restaurant->id, 404);
-        Gate::authorize('manageOrders', $restaurant);
+        Gate::authorize('releaseTables', $restaurant);
 
         $request->validate(['force' => ['sometimes', 'boolean']]);
         $force = $request->boolean('force');

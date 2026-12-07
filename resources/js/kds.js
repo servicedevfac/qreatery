@@ -45,7 +45,7 @@ import { createRealtimeClient } from './realtime.js';
             return {
                 label: `${elapsedMinutes} min`,
                 badgeClass: 'bg-emerald-950/60 border-emerald-700/60 text-emerald-400',
-                cardBorder: 'border-brand-dark-border',
+                cardBorder: 'border-gray-200 dark:border-brand-dark-border',
                 isUrgent: false,
             };
         }
@@ -126,10 +126,10 @@ import { createRealtimeClient } from './realtime.js';
             btn.addEventListener('click', function () {
                 document.querySelectorAll('.kds-filter-mode').forEach(b => {
                     b.classList.remove('active', 'bg-brand-orange', 'text-white');
-                    b.classList.add('text-gray-400');
+                    b.classList.add('text-gray-600', 'dark:text-gray-400');
                 });
                 btn.classList.add('active', 'bg-brand-orange', 'text-white');
-                btn.classList.remove('text-gray-400');
+                btn.classList.remove('text-gray-600', 'dark:text-gray-400');
                 state.filterMode = btn.getAttribute('data-mode') || 'all';
                 renderBoard();
             });
@@ -302,7 +302,7 @@ import { createRealtimeClient } from './realtime.js';
                 connLabel.textContent = state.isDegraded ? 'Mise à jour auto' : 'En direct';
                 if (connBadge) {
                     connBadge.className = state.isDegraded
-                        ? 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-700 text-amber-300 text-xs font-semibold whitespace-nowrap'
+                        ? 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-700 text-amber-700 dark:text-amber-300 text-xs font-semibold whitespace-nowrap'
                         : 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-xs font-semibold whitespace-nowrap';
                 }
             }
@@ -422,7 +422,7 @@ import { createRealtimeClient } from './realtime.js';
         const delayInfo = getDelaySeverity(elapsed);
 
         const card = document.createElement('article');
-        card.className = `p-3.5 rounded-brand-xl bg-[#0F172A] border ${delayInfo.cardBorder} flex flex-col justify-between gap-3 transition-all hover:border-brand-orange/70 shadow-md hover:shadow-lg relative overflow-hidden`;
+        card.className = `p-3.5 rounded-brand-xl bg-white dark:bg-[#0F172A] border ${delayInfo.cardBorder} flex flex-col justify-between gap-3 transition-all hover:border-brand-orange/70 shadow-md hover:shadow-lg relative overflow-hidden`;
         card.setAttribute('data-order-id', order.id);
 
         const isTakeaway = order.mode === 'takeaway';
@@ -437,7 +437,7 @@ import { createRealtimeClient } from './realtime.js';
         const itemsHtml = (order.items || []).map(item => {
             const options = (item.options || []).map(o => escapeHtml(o.option_name || o.name)).join(', ');
             return `
-                <li class="py-1.5 border-b border-gray-800/80 last:border-0 text-xs">
+                <li class="py-1.5 border-b border-gray-200 dark:border-gray-800/80 last:border-0 text-xs">
                     <div class="flex items-start justify-between gap-2">
                         <span class="font-bold text-gray-100 text-[13px] leading-snug">
                             <span class="inline-flex items-center justify-center px-2 py-0.5 rounded bg-brand-orange/20 border border-brand-orange/40 text-brand-orange font-black text-xs min-w-[28px] mr-1.5 shadow-2xs font-mono">
@@ -447,7 +447,7 @@ import { createRealtimeClient } from './realtime.js';
                         </span>
                     </div>
                     ${item.variant_name ? `<span class="text-[13px] font-semibold text-brand-orange/90 block pl-8 mt-0.5">• ${escapeHtml(item.variant_name)}</span>` : ''}
-                    ${options ? `<span class="text-[13px] text-gray-400 block pl-8 leading-tight mt-0.5">+ ${options}</span>` : ''}
+                    ${options ? `<span class="text-[13px] text-gray-600 dark:text-gray-400 block pl-8 leading-tight mt-0.5">+ ${options}</span>` : ''}
                     ${item.instructions ? `<div class="bg-amber-950/60 border-l-2 border-amber-400 pl-2.5 py-1 text-[13px] text-amber-200 font-semibold italic rounded-r ml-8 mt-1">Note : ${escapeHtml(item.instructions)}</div>` : ''}
                 </li>
             `;
@@ -458,19 +458,19 @@ import { createRealtimeClient } from './realtime.js';
 
         card.innerHTML = `
             <!-- En-tête ticket -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800/80 pb-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 dark:border-gray-800/80 pb-2.5">
                 <div class="flex items-center gap-2 min-w-0">
-                    <h3 class="text-base font-black text-white font-mono tracking-tight whitespace-nowrap" title="${escapeHtml(order.number || order.id)}">
+                    <h3 class="text-base font-black text-gray-900 dark:text-white font-mono tracking-tight whitespace-nowrap" title="${escapeHtml(order.number || order.id)}">
                         #${escapeHtml(shortOrderNumber(order))}
                     </h3>
                     ${modeBadge}
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    ${timeReceived ? `<span class="text-[13px] text-gray-400 font-mono hidden xl:inline">${timeReceived}</span>` : ''}
+                    ${timeReceived ? `<span class="text-[13px] text-gray-600 dark:text-gray-400 font-mono hidden xl:inline">${timeReceived}</span>` : ''}
                     <span class="px-2 py-0.5 rounded-md text-xs font-black font-mono border whitespace-nowrap ${delayInfo.badgeClass} shadow-xs">
                         ${delayInfo.label}
                     </span>
-                    <button type="button" class="btn-order-detail p-1 rounded hover:bg-gray-800 text-gray-400 hover:text-white transition-colors" title="Voir le détail complet" aria-label="Détail commande #${order.id}">
+                    <button type="button" class="btn-order-detail p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" title="Voir le détail complet" aria-label="Détail commande #${order.id}">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </button>
                 </div>
@@ -489,7 +489,7 @@ import { createRealtimeClient } from './realtime.js';
             </ul>
 
             <!-- Barre d'actions tactiles KDS -->
-            <div class="pt-2.5 border-t border-gray-800/80 flex flex-wrap items-center gap-2">
+            <div class="pt-2.5 border-t border-gray-200 dark:border-gray-800/80 flex flex-wrap items-center gap-2">
                 ${actionsHtml}
             </div>
         `;
@@ -530,7 +530,7 @@ import { createRealtimeClient } from './realtime.js';
                 </button>
                 <button
                     type="button"
-                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-[#111827] hover:bg-rose-950 active:scale-95 border border-gray-700 hover:border-rose-800 text-gray-300 hover:text-rose-300 font-bold text-xs transition-all focus-ring"
+                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-gray-100 dark:bg-[#111827] hover:bg-rose-950 active:scale-95 border border-gray-300 dark:border-gray-700 hover:border-rose-800 text-gray-600 dark:text-gray-300 hover:text-rose-300 font-bold text-xs transition-all focus-ring"
                     data-transition-status="rejected"
                     title="Refuser la commande avec motif"
                 >
@@ -550,7 +550,7 @@ import { createRealtimeClient } from './realtime.js';
                 </button>
                 <button
                     type="button"
-                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-[#111827] hover:bg-rose-950 active:scale-95 text-gray-400 hover:text-rose-300 text-xs font-bold transition-all border border-gray-800 px-3"
+                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-gray-100 dark:bg-[#111827] hover:bg-rose-950 active:scale-95 text-gray-600 dark:text-gray-400 hover:text-rose-300 text-xs font-bold transition-all border border-gray-200 dark:border-gray-800 px-3"
                     data-transition-status="cancelled"
                     title="Annuler avec motif"
                 >
@@ -570,7 +570,7 @@ import { createRealtimeClient } from './realtime.js';
                 </button>
                 <button
                     type="button"
-                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-[#111827] hover:bg-rose-950 active:scale-95 text-gray-400 hover:text-rose-300 text-xs font-bold transition-all border border-gray-800 px-3"
+                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-gray-100 dark:bg-[#111827] hover:bg-rose-950 active:scale-95 text-gray-600 dark:text-gray-400 hover:text-rose-300 text-xs font-bold transition-all border border-gray-200 dark:border-gray-800 px-3"
                     data-transition-status="cancelled"
                     title="Annuler avec motif"
                 >
@@ -583,14 +583,14 @@ import { createRealtimeClient } from './realtime.js';
             return `
                 <button
                     type="button"
-                    class="flex-1 min-w-[8.5rem] touch-target min-h-[44px] py-2.5 px-2 inline-flex items-center justify-center text-center leading-tight whitespace-nowrap rounded-brand bg-[#111827] hover:bg-emerald-950 active:scale-95 border-2 border-emerald-500 text-emerald-300 font-black text-xs uppercase tracking-wide transition-all shadow-md focus-ring"
+                    class="flex-1 min-w-[8.5rem] touch-target min-h-[44px] py-2.5 px-2 inline-flex items-center justify-center text-center leading-tight whitespace-nowrap rounded-brand bg-gray-100 dark:bg-[#111827] hover:bg-emerald-950 active:scale-95 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-black text-xs uppercase tracking-wide transition-all shadow-md focus-ring"
                     data-transition-status="served"
                 >
                     Remise / Servie
                 </button>
                 <button
                     type="button"
-                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-gray-800 hover:bg-gray-700 active:scale-95 text-gray-300 font-bold text-xs transition-all"
+                    class="touch-target min-h-[44px] py-2.5 px-3 rounded-brand bg-gray-800 hover:bg-gray-700 active:scale-95 text-gray-600 dark:text-gray-300 font-bold text-xs transition-all"
                     data-transition-status="completed"
                     title="Clôturer la commande"
                 >
@@ -747,14 +747,14 @@ import { createRealtimeClient } from './realtime.js';
             itemsList.innerHTML = (order.items || []).map(item => {
                 const options = (item.options || []).map(o => escapeHtml(o.option_name || o.name)).join(', ');
                 return `
-                    <div class="p-2.5 rounded bg-brand-dark border border-brand-dark-border text-xs flex items-start justify-between gap-2">
+                    <div class="p-2.5 rounded bg-gray-50 dark:bg-brand-dark border border-gray-200 dark:border-brand-dark-border text-xs flex items-start justify-between gap-2">
                         <div>
-                            <span class="font-bold text-white">${item.quantity}x ${escapeHtml(item.product_name)}</span>
+                            <span class="font-bold text-gray-900 dark:text-white">${item.quantity}x ${escapeHtml(item.product_name)}</span>
                             ${item.variant_name ? `<span class="text-brand-orange block text-[13px]">${escapeHtml(item.variant_name)}</span>` : ''}
-                            ${options ? `<span class="text-gray-400 block text-[12px]">+ ${options}</span>` : ''}
-                            ${item.instructions ? `<span class="text-amber-300 block text-[12px] italic mt-0.5">Note: ${escapeHtml(item.instructions)}</span>` : ''}
+                            ${options ? `<span class="text-gray-600 dark:text-gray-400 block text-[12px]">+ ${options}</span>` : ''}
+                            ${item.instructions ? `<span class="text-amber-700 dark:text-amber-300 block text-[12px] italic mt-0.5">Note: ${escapeHtml(item.instructions)}</span>` : ''}
                         </div>
-                        <span class="font-bold text-gray-300">${formatMoney(item.line_total_minor, order.currency)}</span>
+                        <span class="font-bold text-gray-600 dark:text-gray-300">${formatMoney(item.line_total_minor, order.currency)}</span>
                     </div>
                 `;
             }).join('');
@@ -768,8 +768,8 @@ import { createRealtimeClient } from './realtime.js';
                 historyList.innerHTML = '<span class="text-gray-500 italic">Aucun historique d\'étape disponible</span>';
             } else {
                 historyList.innerHTML = histories.map(h => `
-                    <div class="flex items-center justify-between py-1 border-b border-gray-800 last:border-0">
-                        <span class="text-gray-300 font-semibold">${h.from_status || 'création'} → <span class="text-brand-orange">${h.to_status}</span></span>
+                    <div class="flex items-center justify-between py-1 border-b border-gray-200 dark:border-gray-800 last:border-0">
+                        <span class="text-gray-600 dark:text-gray-300 font-semibold">${h.from_status || 'création'} → <span class="text-brand-orange">${h.to_status}</span></span>
                         <span class="text-gray-500 text-[13px]">${h.created_at ? new Date(h.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</span>
                     </div>
                 `).join('');
@@ -917,7 +917,7 @@ import { createRealtimeClient } from './realtime.js';
         function setBadgeDegraded() {
             if (connLabel) connLabel.textContent = 'Mise à jour auto';
             if (connBadge) {
-                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-700 text-amber-300 text-xs font-semibold whitespace-nowrap';
+                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-700 text-amber-700 dark:text-amber-300 text-xs font-semibold whitespace-nowrap';
                 connBadge.title = 'Les commandes sont actualisées automatiquement toutes les 10 secondes.';
             }
         }
@@ -925,7 +925,7 @@ import { createRealtimeClient } from './realtime.js';
         function setBadgeConnecting() {
             if (connLabel) connLabel.textContent = 'Connexion…';
             if (connBadge) {
-                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-900 border border-gray-700 text-gray-400 text-xs font-medium whitespace-nowrap';
+                connBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-xs font-medium whitespace-nowrap';
                 connBadge.title = '';
             }
         }
@@ -1080,11 +1080,11 @@ import { createRealtimeClient } from './realtime.js';
 
     function renderEmptyColumnState(message) {
         return `
-            <div class="h-44 flex flex-col items-center justify-center text-center p-6 text-gray-500 border border-dashed border-gray-800/80 rounded-brand-xl bg-gray-950/20">
+            <div class="h-44 flex flex-col items-center justify-center text-center p-6 text-gray-500 border border-dashed border-gray-200 dark:border-gray-800/80 rounded-brand-xl bg-gray-950/20">
                 <div class="w-10 h-10 mb-2 rounded-full bg-gray-800/60 text-gray-500 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                 </div>
-                <p class="text-xs font-bold text-gray-400">${escapeHtml(message)}</p>
+                <p class="text-xs font-bold text-gray-600 dark:text-gray-400">${escapeHtml(message)}</p>
                 <p class="text-[13px] text-gray-600 mt-0.5">En attente de commandes...</p>
             </div>
         `;

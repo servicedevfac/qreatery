@@ -112,6 +112,7 @@ export function initRestaurantLiveUpdates(options = {}) {
             onOrderStatusUpdated(data || {});
         },
         'assistance.requested': scheduleRefresh,
+        'tables.released': scheduleRefresh,
     });
 
     // Onglet resté en arrière-plan : on se remet à jour dès qu'il redevient visible.

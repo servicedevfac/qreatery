@@ -768,7 +768,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     showToast(label + ' libérée avec succès !', 'success');
                     setTimeout(function () { window.location.reload(); }, 800);
                 } else {
-                    showToast('Impossible de libérer la table.', 'error');
+                    var data = await res.json();
+                    showToast(data.message || 'Impossible de libérer la table.', 'error');
                 }
             } catch (err) {
                 console.error('Erreur libération table:', err);

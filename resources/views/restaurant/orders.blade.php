@@ -4,6 +4,25 @@
 @endphp
 
 <div class="space-y-6">
+    @can('releaseTables', $restaurant)
+        @php
+            $occupiedTables = $panelData->getOccupiedTables($restaurant);
+        @endphp
+        <section data-live-region="occupied-tables" class="p-4 bg-white dark:bg-brand-dark-card rounded-brand-lg border border-gray-200 dark:border-brand-dark-border">
+            <h3 class="text-sm font-bold text-brand-text dark:text-white mb-3">Tables occupées</h3>
+            <div class="flex flex-wrap gap-3">
+                @forelse($occupiedTables as $occupiedTable)
+                    <div class="flex items-center gap-3 p-3 rounded-brand bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                        <span class="text-sm font-semibold text-amber-800 dark:text-amber-300">{{ \App\Models\RestaurantTable::displayName($occupiedTable->label) }} · Occupée</span>
+                        <button type="button" class="btn-close-table px-3 py-2 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold" data-id="{{ $occupiedTable->id }}" data-label="{{ $occupiedTable->label }}">Libérer la table</button>
+                    </div>
+                @empty
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Toutes les tables sont libres.</p>
+                @endforelse
+            </div>
+        </section>
+    @endcan
+
     <!-- Barre Supérieure : Titre & Compteurs -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-brand-dark-border">
         <div>

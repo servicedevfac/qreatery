@@ -3,11 +3,13 @@
 namespace App\Actions;
 
 use App\Events\OrderStatusUpdated;
+use App\Events\RestaurantTableReleased;
 use App\Models\Order;
 use App\Models\RestaurantTable;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CloseRestaurantTableAction
 {
@@ -17,6 +19,12 @@ class CloseRestaurantTableAction
     {
         /** @var Collection<int, array{order: Order, from_status: string}> $transitions */
         $transitions = DB::transaction(function () use ($restaurantTable, $actor, $forced): Collection {
+            $restaurantTable = RestaurantTable::query()->lockForUpdate()->findOrFail($restaurantTable->id);
+
+            if (! $forced && $restaurantTable->orders()->where('payment_status', '!=', 'paid')->whereNotIn('preparation_status', ['cancelled', 'rejected'])->exists()) {
+                throw ValidationException::withMessages(['table' => 'Impossible de libérer la table : des commandes ne sont pas encore réglées.']);
+            }
+
             $orders = $restaurantTable->orders()
                 ->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready', 'served'])
                 ->lockForUpdate()
@@ -58,6 +66,8 @@ class CloseRestaurantTableAction
                 ];
             });
 
+            $restaurantTable->update(['is_occupied' => false]);
+
             $restaurantTable->assistanceRequests()
                 ->whereIn('status', ['pending', 'in_progress'])
                 ->update([
@@ -84,6 +94,8 @@ class CloseRestaurantTableAction
         foreach ($transitions as $transition) {
             OrderStatusUpdated::dispatch($transition['order'], $transition['from_status']);
         }
+
+        RestaurantTableReleased::dispatch($restaurantTable->refresh());
 
         return $transitions->count();
     }

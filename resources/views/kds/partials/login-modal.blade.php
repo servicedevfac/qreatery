@@ -6,7 +6,7 @@
         </div>
 
         <div class="space-y-1">
-            <label for="kds-auth-email" class="text-xs font-bold text-gray-300 uppercase tracking-wider block">
+            <label for="kds-auth-email" class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider block">
                 Adresse email
             </label>
             <input
@@ -15,12 +15,12 @@
                 required
                 autocomplete="email"
                 placeholder="cuisine@restaurant.com"
-                class="w-full px-3 py-2 bg-brand-dark border border-brand-dark-border rounded-brand text-white text-sm focus-ring placeholder-gray-500"
+                class="w-full px-3 py-2 bg-gray-50 dark:bg-brand-dark border border-gray-200 dark:border-brand-dark-border rounded-brand text-white text-sm focus-ring placeholder-gray-500"
             >
         </div>
 
         <div class="space-y-1">
-            <label for="kds-auth-password" class="text-xs font-bold text-gray-300 uppercase tracking-wider block">
+            <label for="kds-auth-password" class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider block">
                 Mot de passe
             </label>
             <input
@@ -29,11 +29,11 @@
                 required
                 autocomplete="current-password"
                 placeholder="••••••••"
-                class="w-full px-3 py-2 bg-brand-dark border border-brand-dark-border rounded-brand text-white text-sm focus-ring placeholder-gray-500"
+                class="w-full px-3 py-2 bg-gray-50 dark:bg-brand-dark border border-gray-200 dark:border-brand-dark-border rounded-brand text-white text-sm focus-ring placeholder-gray-500"
             >
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-brand-dark-border">
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-200 dark:border-brand-dark-border">
             <x-button type="submit" id="btn-kds-login-submit" variant="primary" class="w-full">
                 Connexion KDS
             </x-button>

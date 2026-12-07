@@ -59,6 +59,7 @@ class PublicOrderControllerTest extends TestCase
             ->assertJsonPath('data.items.0.options.0.option_name', 'Frites');
 
         $trackingToken = $response->json('data.tracking_token');
+        $this->assertTrue($restaurantTable->fresh()->is_occupied);
         $this->assertSame(64, strlen($trackingToken));
         $this->assertDatabaseHas('orders', ['restaurant_id' => $restaurant->id, 'total_minor' => 14800]);
         $this->assertDatabaseHas('order_items', ['product_name' => 'Poulet braisé', 'unit_price_minor' => 6500, 'quantity' => 2]);
