@@ -4,7 +4,11 @@
         <div class="flex items-center gap-2.5 min-w-0">
             @php $initialRestaurantName = $clientRestaurant->name ?? null; @endphp
             <div id="client-restaurant-logo" class="w-10 h-10 rounded-brand bg-brand-orange text-white flex items-center justify-center font-black text-xl shadow-sm shrink-0 overflow-hidden">
-                <span id="client-restaurant-initial">{{ $initialRestaurantName ? mb_strtoupper(mb_substr($initialRestaurantName, 0, 1)) : 'Q' }}</span>
+                @if(($clientRestaurant ?? null)?->logo_path)
+                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($clientRestaurant->logo_path) }}" alt="{{ $initialRestaurantName }}" class="w-full h-full object-cover">
+                @else
+                    <span id="client-restaurant-initial">{{ $initialRestaurantName ? mb_strtoupper(mb_substr($initialRestaurantName, 0, 1)) : '' }}</span>
+                @endif
             </div>
             <div class="min-w-0">
                 <h1 id="client-restaurant-name" class="text-sm font-bold truncate leading-tight text-brand-text dark:text-white">

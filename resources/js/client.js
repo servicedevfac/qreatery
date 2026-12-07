@@ -92,6 +92,8 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         state.qrToken = urlParams.get('qr') || null;
         state.activeTrackingToken = urlParams.get('tracking') || null;
         const slugFromUrl = urlParams.get('restaurant') || null;
+        state.restaurant = window.QreateryClientRestaurant || null;
+        state.restaurantSlug = state.restaurant?.slug || slugFromUrl;
 
         bindEvents();
 
@@ -209,8 +211,9 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 const params = new URLSearchParams(window.location.search);
                 let saved = {};
                 try { saved = JSON.parse(localStorage.getItem('app_restaurant_menu_context') || '{}'); } catch (e) { saved = {}; }
-                const qr = params.get('qr') || saved.qr || null;
-                const slug = params.get('restaurant') || saved.slug || null;
+                const savedMatchesRestaurant = !state.restaurantSlug || saved.slug === state.restaurantSlug;
+                const qr = params.get('qr') || state.qrToken || (savedMatchesRestaurant ? saved.qr : null);
+                const slug = state.restaurantSlug || params.get('restaurant') || saved.slug || null;
 
                 // L'adresse garde le QR (ou le restaurant) : un rechargement réaffiche le même menu.
                 try {
@@ -353,7 +356,11 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         document.title = `Menu — ${state.restaurant.name} · Qreatery`;
 
         if (state.restaurant.logo_url && logoEl) {
-            logoEl.innerHTML = `<img src="${state.restaurant.logo_url}" alt="${state.restaurant.name}" class="w-full h-full object-cover">`;
+            const logo = document.createElement('img');
+            logo.src = state.restaurant.logo_url;
+            logo.alt = state.restaurant.name;
+            logo.className = 'w-full h-full object-cover';
+            logoEl.replaceChildren(logo);
         }
 
         const modeBadge = document.getElementById('client-mode-badge');

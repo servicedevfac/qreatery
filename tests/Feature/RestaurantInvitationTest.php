@@ -11,12 +11,69 @@ use Illuminate\Contracts\Notifications\Dispatcher as NotificationDispatcher;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
 
 class RestaurantInvitationTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_invitation_email_uses_each_restaurants_color_name_and_logo(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->create(['name' => 'Awa']);
+
+        foreach (['#2563EB', '#16A34A'] as $color) {
+            $restaurant = Restaurant::factory()->create([
+                'name' => 'Chez Awa', 'logo_path' => 'logos/awa.png', 'settings' => ['brand_color' => $color],
+            ]);
+            foreach (['invitation-token', null] as $token) {
+                $notification = new RestaurantInvitationNotification($restaurant, RestaurantRole::Waiter, 'Koffi', $token);
+                $message = $notification->toMail($user);
+                $html = (string) $message->render();
+
+                $this->assertStringContainsString('background-color:'.$color, $html);
+                $this->assertStringContainsString('Chez Awa', $html);
+                $this->assertStringContainsString(Storage::disk('public')->url('logos/awa.png'), $html);
+                $this->assertStringContainsString('Bonjour Awa', $html);
+                $this->assertStringContainsString($token === null ? 'Me connecter' : 'Créer mon compte', $html);
+                $this->assertStringContainsString($token === null ? url('/login') : 'invitation-token', $html);
+
+                $text = view('auth.invitation-email-text', $message->data())->render();
+                $this->assertStringContainsString('Chez Awa', $text);
+                $this->assertStringContainsString($message->actionUrl, $text);
+            }
+        }
+    }
+
+    public function test_invitation_page_uses_the_inviting_restaurant_when_collaborator_has_multiple_memberships(): void
+    {
+        $user = User::factory()->create();
+        $otherRestaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->for($otherRestaurant)->for($user)->create();
+        $restaurant = Restaurant::factory()->create([
+            'name' => 'Restaurant Bleu', 'logo_path' => 'logos/bleu.png', 'settings' => ['brand_color' => '#2563EB'],
+        ]);
+        RestaurantMembership::factory()->for($restaurant)->for($user)->create(['role' => RestaurantRole::Waiter]);
+        $token = Password::broker('invitations')->createToken($user);
+        $notification = new RestaurantInvitationNotification($restaurant, RestaurantRole::Waiter, 'Le propriétaire', $token);
+
+        $this->get($notification->invitationUrl($user))
+            ->assertOk()
+            ->assertSeeText('Restaurant Bleu')
+            ->assertSee('--color-brand-orange:#2563EB', false)
+            ->assertSee('logos/bleu.png', false)
+            ->assertSee('name="restaurant" value="'.$restaurant->slug.'"', false);
+
+        $this->post('/invitation', [
+            'token' => $token, 'restaurant' => $restaurant->slug, 'email' => $user->email,
+            'name' => $user->name, 'password' => 'Abcd1234', 'password_confirmation' => 'Abcd1234',
+        ])->assertRedirect(RestaurantRole::Waiter->homeUrl($restaurant->slug));
+
+        $this->assertAuthenticatedAs($user);
+    }
 
     public function test_invited_collaborator_creates_account_from_email_and_lands_in_own_space(): void
     {
