@@ -52,14 +52,25 @@ class RestaurantInvitationTest extends TestCase
             'token' => $token,
             'email' => 'koffi@gmail.com',
             'name' => 'Koffi Yao Kouamé',
-            'password' => 'NouveauPass2026',
-            'password_confirmation' => 'NouveauPass2026',
+            'password' => 'Abcd123',
+            'password_confirmation' => 'Abcd123',
+        ])->assertSessionHasErrors('password');
+
+        $this->assertGuest();
+        $this->assertFalse(Hash::check('Abcd123', $cook->fresh()->password));
+
+        $this->post('/invitation', [
+            'token' => $token,
+            'email' => 'koffi@gmail.com',
+            'name' => 'Koffi Yao Kouamé',
+            'password' => 'Abcd1234',
+            'password_confirmation' => 'Abcd1234',
         ])->assertRedirect('/?view=kds&restaurant=chez-awa');
 
         $this->assertAuthenticatedAs($cook, 'web');
         $cook->refresh();
         $this->assertSame('Koffi Yao Kouamé', $cook->name);
-        $this->assertTrue(Hash::check('NouveauPass2026', $cook->password));
+        $this->assertTrue(Hash::check('Abcd1234', $cook->password));
         $this->assertNotNull($cook->email_verified_at);
     }
 

@@ -72,7 +72,7 @@
                     <label for="invitation-password" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Mot de passe</label>
                     <input id="invitation-password" type="password" name="password" required autocomplete="new-password"
                         class="w-full px-3 py-2.5 text-base bg-white dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand focus:ring-1 focus:ring-brand-orange focus:border-brand-orange">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Au moins 12 caractères, avec majuscules, minuscules et chiffres.</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Au moins 8 caractères, avec majuscules, minuscules et chiffres.</p>
                 </div>
 
                 <div class="space-y-1.5">
