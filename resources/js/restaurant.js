@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var toast = document.createElement('div');
         toast.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-brand shadow-xl text-xs font-bold transition-all transform duration-300 flex items-center gap-2 ' +
-            (type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white');
+            (type === 'success' ? 'bg-emerald-600 text-white' : (type === 'warning' ? 'bg-amber-500 text-white' : 'bg-red-600 text-white'));
         toast.textContent = message;
         document.body.appendChild(toast);
 
@@ -1223,9 +1223,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
 
+                var created = await res.json().catch(function () { return {}; });
                 closeModal('modal-create-member');
-                showToast('Invitation envoyée à ' + email + ' : le collaborateur crée son compte depuis l\'e-mail reçu.', 'success');
-                setTimeout(function () { window.location.reload(); }, 800);
+                if (created.meta && created.meta.invitation_sent === false) {
+                    showToast('Membre ajouté, mais l\'e-mail d\'invitation n\'a pas pu être envoyé. Vérifiez la configuration des e-mails, puis utilisez « Renvoyer l\'invitation ».', 'warning');
+                    setTimeout(function () { window.location.reload(); }, 3500);
+                } else {
+                    showToast('Invitation envoyée à ' + email + ' : le collaborateur crée son compte depuis l\'e-mail reçu.', 'success');
+                    setTimeout(function () { window.location.reload(); }, 800);
+                }
             } catch (err) {
                 console.error('Erreur membre:', err);
             } finally {
@@ -1236,6 +1242,46 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    // Renvoi de l'e-mail d'invitation à un collaborateur qui n'a pas encore créé son compte
+    document.querySelectorAll('.btn-resend-invitation').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = this.getAttribute('data-id');
+            var email = this.getAttribute('data-email') || 'ce collaborateur';
+            var button = this;
+
+            requireAuth(async function () {
+                button.disabled = true;
+                try {
+                    var res = await fetch('/api/v1/restaurants/' + restaurantId + '/members/' + id + '/invitation', {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken
+                        },
+                        credentials: 'same-origin'
+                    });
+
+                    if (res.status === 401) {
+                        openModal('modal-owner-auth');
+                        return;
+                    }
+
+                    var data = await res.json().catch(function () { return {}; });
+                    if (res.ok) {
+                        showToast('Invitation renvoyée à ' + email + '.', 'success');
+                    } else {
+                        showToast(data.message || 'Impossible de renvoyer l\'invitation.', 'error');
+                    }
+                } catch (err) {
+                    console.error('Erreur renvoi invitation:', err);
+                    showToast('Erreur réseau : invitation non renvoyée.', 'error');
+                } finally {
+                    button.disabled = false;
+                }
+            });
+        });
+    });
 
     // Suppression de membre
     document.querySelectorAll('.btn-delete-member').forEach(function (btn) {

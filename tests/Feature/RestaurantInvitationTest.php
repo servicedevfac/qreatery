@@ -7,9 +7,11 @@ use App\Models\RestaurantMembership;
 use App\Models\User;
 use App\Notifications\RestaurantInvitationNotification;
 use App\RestaurantRole;
+use Illuminate\Contracts\Notifications\Dispatcher as NotificationDispatcher;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use RuntimeException;
 use Tests\TestCase;
 
 class RestaurantInvitationTest extends TestCase
@@ -177,6 +179,49 @@ class RestaurantInvitationTest extends TestCase
             ->assertSeeText('Équipe & Paramètres')
             ->assertSeeText('Caisse')
             ->assertSeeText('Écran cuisine');
+    }
+
+    public function test_member_is_added_even_when_the_invitation_email_cannot_be_sent(): void
+    {
+        [$owner, $restaurant] = $this->ownerContext();
+        $this->mock(NotificationDispatcher::class)
+            ->shouldReceive('send')
+            ->andThrow(new RuntimeException('Expected response code 250 but got code "550"'));
+
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/members", [
+                'name' => 'Ben K',
+                'email' => 'ben@gmail.com',
+                'role' => 'cashier',
+            ])
+            ->assertCreated()
+            ->assertJsonPath('meta.invitation_sent', false);
+
+        $this->assertTrue($restaurant->memberships()->whereHas('user', fn ($query) => $query->where('email', 'ben@gmail.com'))->exists());
+
+        $membership = $restaurant->memberships()->whereHas('user', fn ($query) => $query->where('email', 'ben@gmail.com'))->firstOrFail();
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/invitation")
+            ->assertStatus(503);
+    }
+
+    public function test_owner_can_resend_an_invitation(): void
+    {
+        Notification::fake();
+        [$owner, $restaurant] = $this->ownerContext('renvoi-resto');
+        $cashier = User::factory()->create(['email' => 'caisse@gmail.com', 'last_login_at' => null]);
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($cashier)->create(['role' => RestaurantRole::Cashier]);
+
+        $this->actingAs($owner)
+            ->get('/?view=restaurant&section=settings&restaurant=renvoi-resto')
+            ->assertOk()
+            ->assertSee('btn-resend-invitation', false);
+
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/invitation")
+            ->assertOk();
+
+        Notification::assertSentTo($cashier, RestaurantInvitationNotification::class, fn (RestaurantInvitationNotification $notification) => $notification->token !== null);
     }
 
     /** @return array{User, Restaurant} */
