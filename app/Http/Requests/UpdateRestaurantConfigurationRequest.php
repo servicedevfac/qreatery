@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Services\RestaurantBrandColor;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
@@ -42,6 +44,33 @@ class UpdateRestaurantConfigurationRequest extends FormRequest
             'qr_options.allow_waiter_call' => ['sometimes', 'boolean'],
             'qr_options.qr_color' => ['sometimes', 'string', 'max:20'],
             'qr_options.display_logo' => ['sometimes', 'boolean'],
+            'brand_color' => [
+                'sometimes',
+                'string',
+                'regex:/^#[0-9A-Fa-f]{6}$/',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (is_string($value) && ! app(RestaurantBrandColor::class)->isReadableWithWhiteText($value)) {
+                        $fail('Cette couleur est trop claire : le texte blanc des boutons ne serait plus lisible. Choisissez une couleur plus foncée.');
+                    }
+                },
+            ],
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'brand_color.regex' => 'La couleur doit être au format #RRGGBB.',
+        ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('brand_color'))) {
+            $this->merge(['brand_color' => strtoupper(trim($this->input('brand_color')))]);
+        }
     }
 }

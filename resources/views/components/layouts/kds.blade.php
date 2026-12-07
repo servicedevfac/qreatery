@@ -14,6 +14,7 @@
     <!-- Styles & Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+    @include('partials.restaurant-brand')
 </head>
 <body class="min-h-full md:h-full bg-[#080C14] text-gray-100 font-sans antialiased flex flex-col md:overflow-hidden select-none selection:bg-brand-orange selection:text-white">
     <!-- Barre KDS supérieure haute visibilité avec effet glassmorphism -->

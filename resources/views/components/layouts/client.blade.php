@@ -20,6 +20,7 @@
     <!-- Styles & Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+    @include('partials.restaurant-brand')
 </head>
 <body class="min-h-full bg-brand-light dark:bg-brand-dark text-brand-text dark:text-gray-100 font-sans antialiased flex flex-col selection:bg-brand-orange selection:text-white">
     <!-- Lien d'évitement accessible -->
