@@ -2064,6 +2064,130 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     /* ==========================================================
+     * 12 bis. COULEUR DES PAGES DE L'ÉTABLISSEMENT
+     * ========================================================== */
+    var brandColorCard = document.getElementById('brand-color-card');
+    if (brandColorCard) {
+        var savedBrandColor = brandColorCard.getAttribute('data-current-color');
+        var defaultBrandColor = brandColorCard.getAttribute('data-default-color');
+        var selectedBrandColor = savedBrandColor;
+        var brandColorInput = document.getElementById('brand-color-custom');
+        var brandColorValue = document.getElementById('brand-color-value');
+        var brandColorAlert = document.getElementById('brand-color-alert');
+        var btnSaveBrandColor = document.getElementById('btn-save-brand-color');
+
+        // Même calcul que RestaurantBrandColor::contrastWithWhite côté serveur.
+        function contrastWithWhite(hex) {
+            var channels = [1, 3, 5].map(function (i) {
+                var value = parseInt(hex.substr(i, 2), 16) / 255;
+                return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+            });
+            var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            return 1.05 / (luminance + 0.05);
+        }
+
+        function showBrandAlert(message, isError) {
+            if (!brandColorAlert) return;
+            brandColorAlert.textContent = message;
+            brandColorAlert.className = 'p-2.5 rounded text-xs ' + (isError
+                ? 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300'
+                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300');
+        }
+
+        // Aperçu immédiat sur toute la page, avant l'enregistrement.
+        function previewBrandColor(hex) {
+            selectedBrandColor = hex.toUpperCase();
+            var dark = 'color-mix(in srgb, ' + selectedBrandColor + ' 78%, black)';
+            var light = 'color-mix(in srgb, ' + selectedBrandColor + ' 9%, white)';
+            var root = document.documentElement.style;
+            root.setProperty('--color-brand-orange', selectedBrandColor);
+            root.setProperty('--color-brand-orange-dark', dark);
+            root.setProperty('--color-brand-light', light);
+            root.setProperty('--brand-orange', selectedBrandColor);
+            root.setProperty('--brand-orange-dark', dark);
+            root.setProperty('--brand-light', light);
+
+            if (brandColorInput) brandColorInput.value = selectedBrandColor.toLowerCase();
+            if (brandColorValue) brandColorValue.textContent = selectedBrandColor;
+            brandColorCard.querySelectorAll('.brand-color-preset').forEach(function (preset) {
+                var isSelected = preset.getAttribute('data-color') === selectedBrandColor;
+                preset.classList.toggle('ring-brand-text', isSelected);
+                preset.classList.toggle('dark:ring-white', isSelected);
+                preset.classList.toggle('ring-transparent', !isSelected);
+                preset.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            });
+
+            if (contrastWithWhite(selectedBrandColor) < 2.5) {
+                showBrandAlert('Cette couleur est trop claire : le texte blanc des boutons ne serait plus lisible. Choisissez une couleur plus foncée.', true);
+                if (btnSaveBrandColor) btnSaveBrandColor.disabled = true;
+            } else {
+                if (brandColorAlert) brandColorAlert.classList.add('hidden');
+                if (btnSaveBrandColor) btnSaveBrandColor.disabled = false;
+            }
+        }
+
+        brandColorCard.querySelectorAll('.brand-color-preset').forEach(function (preset) {
+            preset.addEventListener('click', function () {
+                previewBrandColor(this.getAttribute('data-color'));
+            });
+        });
+
+        if (brandColorInput) {
+            brandColorInput.addEventListener('input', function () {
+                previewBrandColor(this.value);
+            });
+        }
+
+        var btnResetBrandColor = document.getElementById('btn-reset-brand-color');
+        if (btnResetBrandColor) {
+            btnResetBrandColor.addEventListener('click', function () {
+                previewBrandColor(defaultBrandColor);
+            });
+        }
+
+        if (btnSaveBrandColor) {
+            btnSaveBrandColor.addEventListener('click', function () {
+                requireAuth(async function () {
+                    btnSaveBrandColor.disabled = true;
+                    try {
+                        var res = await fetch('/api/v1/restaurants/' + restaurantId + '/configuration', {
+                            method: 'PATCH',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken
+                            },
+                            credentials: 'same-origin',
+                            body: JSON.stringify({ brand_color: selectedBrandColor })
+                        });
+
+                        if (res.status === 401) {
+                            openModal('modal-owner-auth');
+                            return;
+                        }
+
+                        if (!res.ok) {
+                            var errData = await res.json().catch(function () { return {}; });
+                            var message = errData.errors && errData.errors.brand_color ? errData.errors.brand_color[0] : (errData.message || 'Impossible d\'enregistrer la couleur.');
+                            showBrandAlert(message, true);
+                            return;
+                        }
+
+                        savedBrandColor = selectedBrandColor;
+                        showBrandAlert('Couleur enregistrée : elle s\'applique maintenant à toutes les pages de votre établissement.', false);
+                        showToast('Couleur des pages enregistrée.', 'success');
+                    } catch (err) {
+                        console.error('Erreur couleur:', err);
+                        showBrandAlert('Erreur réseau : la couleur n\'a pas été enregistrée.', true);
+                    } finally {
+                        btnSaveBrandColor.disabled = false;
+                    }
+                });
+            });
+        }
+    }
+
+    /* ==========================================================
      * 13. MISES À JOUR EN DIRECT (commandes, statuts, tables)
      * ========================================================== */
     var liveUpdates = initRestaurantLiveUpdates({

@@ -18,6 +18,7 @@
     <!-- Styles & Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+    @include('partials.restaurant-brand')
 </head>
 <body class="h-full bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-gray-100 font-sans antialiased flex flex-col md:flex-row overflow-x-hidden selection:bg-brand-orange selection:text-white">
 @php

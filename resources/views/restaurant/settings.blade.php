@@ -239,6 +239,57 @@
                 </form>
             </div>
 
+            <!-- Couleur des pages de l'établissement -->
+            @can('update', $restaurant)
+                @php
+                    $brandColorService = app(\App\Services\RestaurantBrandColor::class);
+                    $currentBrandColor = $brandColorService->colorFor($restaurant) ?? \App\Services\RestaurantBrandColor::DefaultColor;
+                @endphp
+                <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-5 space-y-4" id="brand-color-card" data-current-color="{{ $currentBrandColor }}" data-default-color="{{ \App\Services\RestaurantBrandColor::DefaultColor }}">
+                    <div class="pb-3 border-b border-gray-100 dark:border-brand-dark-border">
+                        <h4 class="text-sm font-bold text-brand-text dark:text-white">Couleur de vos pages</h4>
+                        <p class="text-xs text-gray-500 mt-1">Appliquée au menu client, au suivi de commande, à l'espace gérant, à la caisse et à l'écran cuisine.</p>
+                    </div>
+
+                    <div id="brand-color-alert" class="hidden p-2.5 rounded text-xs"></div>
+
+                    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Couleurs proposées">
+                        @foreach(\App\Services\RestaurantBrandColor::Presets as $presetColor => $presetLabel)
+                            <button
+                                type="button"
+                                class="brand-color-preset w-9 h-9 rounded-full border-2 border-white dark:border-brand-dark-card shadow-sm ring-2 transition-transform hover:scale-110 {{ $presetColor === $currentBrandColor ? 'ring-brand-text dark:ring-white' : 'ring-transparent' }}"
+                                style="background-color: {{ $presetColor }}"
+                                data-color="{{ $presetColor }}"
+                                role="radio"
+                                aria-checked="{{ $presetColor === $currentBrandColor ? 'true' : 'false' }}"
+                                aria-label="{{ $presetLabel }}"
+                                title="{{ $presetLabel }}"
+                            ></button>
+                        @endforeach
+                    </div>
+
+                    <div class="flex items-center gap-3 text-xs">
+                        <label for="brand-color-custom" class="font-bold text-gray-700 dark:text-gray-300">Autre couleur :</label>
+                        <input type="color" id="brand-color-custom" value="{{ $currentBrandColor }}" class="w-12 h-9 p-0.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-white dark:bg-brand-dark cursor-pointer">
+                        <span id="brand-color-value" class="font-mono text-gray-500">{{ $currentBrandColor }}</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 p-3 rounded-brand bg-brand-light dark:bg-brand-orange/10 text-xs">
+                        <span class="px-3 py-1.5 bg-brand-orange text-white font-bold rounded-brand">Aperçu du bouton</span>
+                        <span class="font-bold text-brand-orange">Texte en couleur</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button type="button" id="btn-save-brand-color" class="flex-1 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-xs">
+                            Enregistrer la couleur
+                        </button>
+                        <button type="button" id="btn-reset-brand-color" class="py-2.5 px-3 text-xs font-bold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-brand-dark hover:bg-gray-200 dark:hover:bg-brand-dark-border rounded-brand transition-colors">
+                            Revenir à l'orange
+                        </button>
+                    </div>
+                </div>
+            @endcan
+
             <!-- Informations de l'établissement -->
             <div class="bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-5">
                 <h4 class="text-sm font-bold text-brand-text dark:text-white pb-3 border-b border-gray-100 dark:border-brand-dark-border">
