@@ -5,10 +5,12 @@ namespace Tests\Feature;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
 use App\Models\User;
+use App\Providers\AppServiceProvider;
 use App\RestaurantRole;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -16,6 +18,41 @@ use Tests\TestCase;
 class ProductionDataProtectionTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_production_rejects_demo_cleanup_without_deleting_users_or_memberships(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $user = User::query()->where('email', 'owner@repos.test')->firstOrFail();
+        $membership = $user->restaurantMemberships()->firstOrFail();
+        $this->app['env'] = 'production';
+
+        $this->artisan('qreatery:remove-demo-data', ['--force' => true])->assertFailed();
+
+        $this->assertModelExists($user);
+        $this->assertModelExists($membership);
+        $this->assertDatabaseHas('restaurants', ['slug' => 'restaurant-repos']);
+    }
+
+    public function test_production_blocks_destructive_commands_but_normal_migration_keeps_users(): void
+    {
+        $restaurant = $this->realRestaurant();
+        $user = User::query()->where('email', 'khaled@gmail.com')->firstOrFail();
+        $this->app['env'] = 'production';
+        (new AppServiceProvider($this->app))->boot();
+
+        try {
+            foreach (['migrate:fresh', 'migrate:refresh', 'migrate:reset', 'migrate:rollback', 'db:wipe'] as $command) {
+                $this->artisan($command, ['--force' => true])->assertFailed();
+                $this->assertModelExists($user);
+            }
+            $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+            $this->artisan('config:clear')->assertSuccessful();
+            $this->assertModelExists($user);
+            $this->assertModelExists($restaurant);
+        } finally {
+            DB::prohibitDestructiveCommands(false);
+        }
+    }
 
     private function realRestaurant(): Restaurant
     {

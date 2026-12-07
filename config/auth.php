@@ -103,7 +103,7 @@ return [
         // Lien d'invitation envoyé à un collaborateur pour créer son compte : valable 7 jours.
         'invitations' => [
             'provider' => 'users',
-            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'table' => 'invitation_tokens',
             'expire' => 10080,
             'throttle' => 0,
         ],

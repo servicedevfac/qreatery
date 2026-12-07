@@ -40,6 +40,12 @@ class RemoveDemoData extends Command
 
     public function handle(): int
     {
+        if (app()->isProduction()) {
+            $this->error('Suppression des données de démonstration interdite en production pour préserver les comptes et les établissements.');
+
+            return self::FAILURE;
+        }
+
         $restaurant = Restaurant::query()->where('slug', self::DEMO_RESTAURANT_SLUG)->first();
         [$usersToDelete, $usersKept] = $this->demoUsers($restaurant);
 
