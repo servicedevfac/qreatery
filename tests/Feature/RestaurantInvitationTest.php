@@ -20,6 +20,57 @@ class RestaurantInvitationTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_invitation_survives_password_reset_and_cleanup_until_seven_days(): void
+    {
+        $this->travelTo(now()->startOfSecond());
+        $sentAt = now();
+        $user = User::factory()->create(['last_login_at' => null]);
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->for($restaurant)->for($user)->create();
+        $token = Password::broker('invitations')->createToken($user);
+        $notification = new RestaurantInvitationNotification($restaurant, RestaurantRole::Waiter, 'Owner', $token);
+
+        Password::broker('users')->createToken($user);
+        $this->travel(2)->hours();
+        $this->artisan('auth:clear-resets')->assertSuccessful();
+
+        $this->travelTo($sentAt->copy()->addDays(7)->subMinute());
+        $this->get($notification->invitationUrl($user))->assertOk()->assertSeeText('Créer mon compte');
+
+        $this->travelTo($sentAt->copy()->addDays(7)->addMinute());
+        $this->get($notification->invitationUrl($user))->assertOk()->assertSeeText("Lien d'invitation expiré");
+        $this->assertModelExists($user);
+    }
+
+    public function test_failed_resend_does_not_invalidate_the_previous_invitation(): void
+    {
+        [$owner, $restaurant] = $this->ownerContext();
+        $user = User::factory()->create(['last_login_at' => null]);
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($user)->create();
+        $token = Password::broker('invitations')->createToken($user);
+        $this->mock(NotificationDispatcher::class)->shouldReceive('send')->andThrow(new RuntimeException('SMTP unavailable'));
+
+        $this->actingAs($owner)->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/invitation")
+            ->assertServiceUnavailable();
+
+        $this->assertTrue(Password::broker('invitations')->tokenExists($user, $token));
+        $this->assertModelExists($user);
+        $this->assertTrue($membership->fresh()->is_active);
+    }
+
+    public function test_migration_preserves_existing_pending_invitation_tokens(): void
+    {
+        $user = User::factory()->create(['last_login_at' => null]);
+        $token = Password::broker('users')->createToken($user);
+        $this->travel(2)->hours();
+        $migration = require database_path('migrations/2026_12_07_155651_create_invitation_tokens_table.php');
+        $migration->down();
+        $migration->up();
+
+        $this->assertTrue(Password::broker('invitations')->tokenExists($user, $token));
+        $this->assertModelExists($user);
+    }
+
     public function test_invitation_email_uses_each_restaurants_color_name_and_logo(): void
     {
         Storage::fake('public');

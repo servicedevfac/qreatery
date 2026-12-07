@@ -17,6 +17,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Password;
 use Throwable;
@@ -162,18 +163,20 @@ class RestaurantMemberController extends Controller
     private function sendInvitation(RestaurantMembership $membership, string $inviterName): bool
     {
         $user = $membership->user;
-        $token = $user->last_login_at === null
-            ? Password::broker('invitations')->createToken($user)
-            : null;
-
         // Un envoi d'e-mail en échec (service e-mail mal configuré) ne doit pas annuler l'ajout du membre.
         try {
-            $user->notify(new RestaurantInvitationNotification(
-                $membership->restaurant,
-                $membership->role,
-                $inviterName,
-                $token,
-            ));
+            DB::transaction(function () use ($user, $membership, $inviterName): void {
+                $token = $user->last_login_at === null
+                    ? Password::broker('invitations')->createToken($user)
+                    : null;
+
+                $user->notify(new RestaurantInvitationNotification(
+                    $membership->restaurant,
+                    $membership->role,
+                    $inviterName,
+                    $token,
+                ));
+            });
         } catch (Throwable $exception) {
             report($exception);
 
