@@ -23,12 +23,17 @@ class AcceptInvitationController extends Controller
         $email = mb_strtolower(trim((string) $request->query('email')));
         $user = User::query()->where('email', $email)->first();
         $isValid = $user !== null && Password::broker('invitations')->tokenExists($user, $token);
+        $membership = $isValid ? $user->restaurantMemberships()->where('is_active', true)
+            ->when($request->filled('restaurant'), fn ($query) => $query->whereHas('restaurant', fn ($restaurantQuery) => $restaurantQuery->where('slug', $request->query('restaurant'))))
+            ->with('restaurant')->first() : null;
+        $restaurant = $membership?->restaurant;
 
         return view('auth.invitation', [
             'token' => $token,
             'email' => $email,
             'name' => $user?->name,
-            'restaurantName' => $user?->restaurantMemberships()->where('is_active', true)->with('restaurant')->first()?->restaurant?->name,
+            'restaurantName' => $restaurant?->name,
+            'restaurant' => $restaurant,
             'isValid' => $isValid,
         ]);
     }
@@ -60,7 +65,9 @@ class AcceptInvitationController extends Controller
         $request->session()->regenerate();
         $user->forceFill(['last_login_at' => now()])->save();
 
-        $membership = $user->restaurantMemberships()->where('is_active', true)->with('restaurant')->first();
+        $membership = $user->restaurantMemberships()->where('is_active', true)
+            ->when($request->filled('restaurant'), fn ($query) => $query->whereHas('restaurant', fn ($restaurantQuery) => $restaurantQuery->where('slug', $request->validated('restaurant'))))
+            ->with('restaurant')->first();
         if ($membership?->restaurant === null) {
             return redirect('/login');
         }

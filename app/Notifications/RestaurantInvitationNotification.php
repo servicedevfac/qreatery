@@ -4,9 +4,11 @@ namespace App\Notifications;
 
 use App\Models\Restaurant;
 use App\RestaurantRole;
+use App\Services\RestaurantBrandColor;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * E-mail envoyé à un collaborateur ajouté à l'équipe d'un établissement.
@@ -36,6 +38,12 @@ class RestaurantInvitationNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $message = (new MailMessage)
+            ->view(['html' => 'auth.invitation-email', 'text' => 'auth.invitation-email-text'], [
+                'restaurantName' => $this->restaurant->name,
+                'restaurantInitial' => mb_strtoupper(mb_substr($this->restaurant->name, 0, 1)),
+                'restaurantLogoUrl' => $this->restaurant->logo_path === null ? null : url(Storage::disk('public')->url($this->restaurant->logo_path)),
+                'brandColor' => app(RestaurantBrandColor::class)->colorFor($this->restaurant) ?? RestaurantBrandColor::DefaultColor,
+            ])
             ->subject("Invitation à rejoindre {$this->restaurant->name} sur Qreatery")
             ->greeting("Bonjour {$notifiable->name},")
             ->line("{$this->inviterName} vous a ajouté à l'équipe de {$this->restaurant->name} avec le rôle « {$this->role->label()} ».");
@@ -57,6 +65,7 @@ class RestaurantInvitationNotification extends Notification
         return route('invitation.show', [
             'token' => $this->token,
             'email' => $notifiable->getEmailForPasswordReset(),
+            'restaurant' => $this->restaurant->slug,
         ]);
     }
 }

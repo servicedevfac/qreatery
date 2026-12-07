@@ -25,6 +25,7 @@ class AcceptInvitationRequest extends FormRequest
     {
         return [
             'token' => ['required', 'string'],
+            'restaurant' => ['sometimes', 'nullable', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->mixedCase()->numbers()],

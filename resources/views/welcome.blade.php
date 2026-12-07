@@ -35,9 +35,7 @@
 @elseif(request('view') === 'client' || request()->has('restaurant') || request()->has('qr') || request()->has('tracking') || request()->has('table'))
 @php
     // Nom du restaurant rendu côté serveur : l'en-tête et l'onglet sont corrects avant le chargement du menu.
-    $clientRestaurant = request()->filled('restaurant')
-        ? \App\Models\Restaurant::query()->where('slug', request('restaurant'))->first()
-        : null;
+    $clientRestaurant = app(\App\Services\RestaurantBrandColor::class)->restaurantFromRequest(request());
     if (! $clientRestaurant && ! request()->filled('qr') && ! request()->filled('tracking')) {
         $clientRestaurant = \App\Models\Restaurant::query()->where('slug', 'restaurant-repos')->first();
     }
@@ -120,6 +118,12 @@
 
     <!-- Modale d'assistance / Appel serveur -->
     @include('client.partials.assistance-modal')
+
+    @if($clientRestaurant)
+        <script>
+            window.QreateryClientRestaurant = @json(['name' => $clientRestaurant->name, 'slug' => $clientRestaurant->slug, 'logo_url' => $clientRestaurant->logo_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($clientRestaurant->logo_path) : null]);
+        </script>
+    @endif
 
     @if($initialMenu)
         <script>

@@ -2,15 +2,51 @@
 
 namespace Tests\Feature;
 
+use App\Models\Order;
+use App\Models\QrCode;
 use App\Models\Restaurant;
+use App\Models\RestaurantTable;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class NewRestaurantPublicMenuTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_menu_renders_restaurant_identity_before_javascript_for_slug_qr_and_tracking_links(): void
+    {
+        Storage::fake('public');
+        $restaurant = Restaurant::factory()->create([
+            'name' => 'MyDélices', 'logo_path' => 'logos/mydelices.png', 'settings' => ['brand_color' => '#2563EB'],
+        ]);
+        $table = RestaurantTable::factory()->for($restaurant)->create();
+        $qrCode = QrCode::factory()->for($restaurant)->create(['restaurant_table_id' => $table->id, 'type' => 'table']);
+        $order = Order::factory()->for($restaurant)->for($table)->create();
+
+        foreach (['restaurant='.$restaurant->slug, 'qr='.$qrCode->token, 'tracking='.$order->tracking_token] as $query) {
+            $this->get('/?'.$query)
+                ->assertOk()
+                ->assertSeeText('MyDélices')
+                ->assertSee('src="'.Storage::disk('public')->url('logos/mydelices.png').'"', false)
+                ->assertSee('--color-brand-orange:#2563EB', false)
+                ->assertSee('window.QreateryClientRestaurant', false)
+                ->assertDontSee('id="client-restaurant-initial">Q', false);
+        }
+    }
+
+    public function test_menu_without_logo_uses_restaurant_initial_instead_of_qreatery_initial(): void
+    {
+        $restaurant = Restaurant::factory()->create(['name' => 'Chez Awa', 'logo_path' => null]);
+        $qrCode = QrCode::factory()->for($restaurant)->create();
+
+        $this->get('/?qr='.$qrCode->token)
+            ->assertOk()
+            ->assertSee('id="client-restaurant-initial">C', false)
+            ->assertSeeText('Chez Awa');
+    }
 
     /**
      * Crée un restaurant comme le super admin, puis renvoie le gérant connecté et le restaurant.

@@ -7,18 +7,25 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#F97316">
 
-    <title>Créer mon compte · Qreatery</title>
+    <title>Créer mon compte{{ $restaurantName ? ' · '.$restaurantName : ' · Qreatery' }}</title>
 
     @fonts
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.restaurant-brand', ['brandRestaurant' => $restaurant])
 </head>
 <body class="min-h-full bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-gray-100 font-sans antialiased flex items-center justify-center p-6">
     <main class="w-full max-w-md bg-white dark:bg-brand-dark-card border border-gray-200 dark:border-brand-dark-border rounded-brand-lg shadow-sm p-8 space-y-6">
         <div class="text-center">
             <a href="/" class="inline-flex items-center gap-2.5 font-black text-lg tracking-tight text-brand-text dark:text-white">
-                <span class="w-10 h-10 rounded-brand bg-brand-orange text-white flex items-center justify-center text-lg shadow-sm">Q</span>
-                <span>QREATERY</span>
+                <span class="w-12 h-12 rounded-brand bg-brand-orange text-white flex items-center justify-center text-lg shadow-sm overflow-hidden">
+                    @if($restaurant?->logo_path)
+                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($restaurant->logo_path) }}" alt="{{ $restaurantName }}" class="w-full h-full object-cover">
+                    @else
+                        {{ $restaurantName ? mb_strtoupper(mb_substr($restaurantName, 0, 1)) : 'Q' }}
+                    @endif
+                </span>
+                <span>{{ $restaurantName ?? 'Qreatery' }}</span>
             </a>
         </div>
 
@@ -55,6 +62,9 @@
             <form method="POST" action="{{ route('invitation.store') }}" class="space-y-4">
                 @csrf
                 <input type="hidden" name="token" value="{{ $token }}">
+                @if($restaurant)
+                    <input type="hidden" name="restaurant" value="{{ $restaurant->slug }}">
+                @endif
 
                 <div class="space-y-1.5">
                     <label for="invitation-email" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Adresse e-mail</label>
