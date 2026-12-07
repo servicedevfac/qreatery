@@ -172,7 +172,15 @@ class EndToEndWorkflowSeedTest extends TestCase
             ?->options()
             ->first();
 
-        $qrCode = QrCode::query()->where('type', 'table')->first();
+        // Une table libre : sur une table qui a déjà une commande en cours, le client doit d'abord confirmer.
+        $qrCode = QrCode::query()
+            ->where('type', 'table')
+            ->where('status', 'active')
+            ->whereNotIn('restaurant_table_id', Order::query()
+                ->whereNotNull('restaurant_table_id')
+                ->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready'])
+                ->select('restaurant_table_id'))
+            ->first();
         $this->assertNotNull($qrCode);
 
         $response = $this->postJson('/api/v1/public/restaurants/restaurant-repos/orders', [

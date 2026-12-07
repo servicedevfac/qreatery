@@ -14,10 +14,12 @@ use App\Models\RestaurantMembership;
 use App\Notifications\RestaurantInvitationNotification;
 use App\RestaurantRole;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Password;
+use Throwable;
 
 class RestaurantMemberController extends Controller
 {
@@ -48,11 +50,30 @@ class RestaurantMemberController extends Controller
             'role' => $membership->role->value,
             'permissions' => $membership->permissions,
         ]);
-        $this->sendInvitation($membership, $request->user()->name);
+        $invitationSent = $this->sendInvitation($membership, $request->user()->name);
 
         return (new RestaurantMembershipResource($membership))
+            ->additional(['meta' => ['invitation_sent' => $invitationSent]])
             ->response()
             ->setStatusCode(201);
+    }
+
+    /**
+     * Renvoie l'e-mail d'invitation (e-mail perdu, lien expiré, envoi qui avait échoué).
+     */
+    public function resendInvitation(Request $request, Restaurant $restaurant, RestaurantMembership $membership): JsonResponse
+    {
+        $this->ensureBelongsToRestaurant($restaurant, $membership);
+        Gate::authorize('update', $membership);
+        abort_unless($membership->is_active, 404);
+
+        if (! $this->sendInvitation($membership->load('user', 'restaurant'), $request->user()->name)) {
+            return response()->json([
+                'message' => "L'e-mail d'invitation n'a pas pu être envoyé. Vérifiez la configuration e-mail du serveur (Brevo).",
+            ], 503);
+        }
+
+        return response()->json(['message' => 'Invitation renvoyée.']);
     }
 
     /**
@@ -138,19 +159,28 @@ class RestaurantMemberController extends Controller
      * Envoie l'e-mail d'invitation : un collaborateur qui ne s'est jamais connecté reçoit
      * un lien pour créer son mot de passe, les autres un simple lien de connexion.
      */
-    private function sendInvitation(RestaurantMembership $membership, string $inviterName): void
+    private function sendInvitation(RestaurantMembership $membership, string $inviterName): bool
     {
         $user = $membership->user;
         $token = $user->last_login_at === null
             ? Password::broker('invitations')->createToken($user)
             : null;
 
-        $user->notify(new RestaurantInvitationNotification(
-            $membership->restaurant,
-            $membership->role,
-            $inviterName,
-            $token,
-        ));
+        // Un envoi d'e-mail en échec (service e-mail mal configuré) ne doit pas annuler l'ajout du membre.
+        try {
+            $user->notify(new RestaurantInvitationNotification(
+                $membership->restaurant,
+                $membership->role,
+                $inviterName,
+                $token,
+            ));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return false;
+        }
+
+        return true;
     }
 
     private function ensureBelongsToRestaurant(Restaurant $restaurant, RestaurantMembership $membership): void

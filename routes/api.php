@@ -91,6 +91,9 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->name('api.v1.')->
 
     Route::post('restaurants/{restaurant}/members/{membership}/reactivation', [RestaurantMemberController::class, 'reactivate'])
         ->name('restaurants.members.reactivate');
+    Route::post('restaurants/{restaurant}/members/{membership}/invitation', [RestaurantMemberController::class, 'resendInvitation'])
+        ->middleware('throttle:6,1')
+        ->name('restaurants.members.invitation');
     Route::apiResource('restaurants.members', RestaurantMemberController::class)
         ->parameters(['members' => 'membership'])
         ->only(['index', 'store', 'show', 'update', 'destroy']);
