@@ -84,8 +84,8 @@ class ProductController extends Controller
     ): Response {
         $this->ensureBelongsToRestaurant($restaurant, $product);
         Gate::authorize('manageMenu', $restaurant);
-        $product->update(['status' => 'archived', 'is_available' => false]);
-        $recordAuditLog->handle($request->user(), 'product.archived', $product, $restaurant);
+        $product->update(['is_available' => false]);
+        $recordAuditLog->handle($request->user(), 'product.suspended', $product, $restaurant);
 
         return response()->noContent();
     }

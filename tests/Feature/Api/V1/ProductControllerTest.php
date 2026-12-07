@@ -15,6 +15,26 @@ class ProductControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_owner_can_only_disable_a_dish_and_reactivate_it_without_losing_its_data(): void
+    {
+        $restaurant = Restaurant::factory()->create();
+        $owner = User::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        $product = Product::factory()->for($restaurant)->create(['status' => 'active', 'is_available' => true]);
+        $variant = $product->variants()->create(['name' => 'Grand', 'price_delta_minor' => 500]);
+
+        $this->actingAs($owner)->deleteJson("/api/v1/restaurants/{$restaurant->id}/products/{$product->id}")->assertNoContent();
+        $this->assertModelExists($product);
+        $this->assertModelExists($variant);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'status' => 'active', 'is_available' => false]);
+        $this->get('/?view=restaurant&section=menu&restaurant='.$restaurant->slug)
+            ->assertOk()->assertSeeText($product->name)->assertSeeText('Désactivé')->assertDontSee('btn-delete-product', false);
+
+        $this->patchJson("/api/v1/restaurants/{$restaurant->id}/products/{$product->id}", ['is_available' => true])->assertOk();
+        $this->assertTrue($product->fresh()->is_available);
+        $this->assertModelExists($variant);
+    }
+
     public function test_owner_can_create_product_with_variants_and_option_groups(): void
     {
         $owner = User::factory()->create();

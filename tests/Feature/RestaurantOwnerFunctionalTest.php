@@ -100,7 +100,7 @@ class RestaurantOwnerFunctionalTest extends TestCase
         $deleteResponse->assertNoContent();
         $this->assertDatabaseHas('products', [
             'id' => $productId,
-            'status' => 'archived',
+            'status' => 'active',
             'is_available' => false,
         ]);
     }

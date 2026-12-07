@@ -62,6 +62,10 @@ class RestaurantInvitationNotification extends Notification
 
     public function invitationUrl(object $notifiable): string
     {
+        if ($this->token !== null && str_starts_with($this->token, 'invite_')) {
+            return route('invitation.show', ['token' => $this->token]);
+        }
+
         return route('invitation.show', [
             'token' => $this->token,
             'email' => $notifiable->getEmailForPasswordReset(),

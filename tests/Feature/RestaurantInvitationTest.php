@@ -7,6 +7,7 @@ use App\Models\RestaurantMembership;
 use App\Models\User;
 use App\Notifications\RestaurantInvitationNotification;
 use App\RestaurantRole;
+use App\Services\RestaurantInvitationLinks;
 use Illuminate\Contracts\Notifications\Dispatcher as NotificationDispatcher;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -19,6 +20,90 @@ use Tests\TestCase;
 class RestaurantInvitationTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_freshly_sent_invitation_opens_without_email_query_and_previous_link_survives_resend(): void
+    {
+        Notification::fake();
+        [$owner, $restaurant] = $this->ownerContext();
+        $user = User::factory()->create(['email' => 'Awa.Test@Example.com', 'last_login_at' => null]);
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($user)->create();
+        $urls = [];
+        foreach ([1, 2] as $attempt) {
+            $this->actingAs($owner)->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/invitation")->assertOk();
+            $notification = Notification::sent($user, RestaurantInvitationNotification::class)->last();
+            $urls[] = $notification->invitationUrl($user);
+        }
+        $this->app['auth']->forgetGuards();
+
+        foreach ($urls as $url) {
+            $this->assertNull(parse_url($url, PHP_URL_QUERY));
+            $this->get($url)->assertOk()->assertSeeText('Créer mon compte')->assertSee($user->email);
+            $this->get($url)->assertOk()->assertSeeText('Créer mon compte');
+        }
+        $this->assertDatabaseCount('restaurant_invitation_links', 2);
+        $this->assertDatabaseMissing('restaurant_invitation_links', ['token_hash' => basename(parse_url($urls[0], PHP_URL_PATH))]);
+    }
+
+    public function test_autonomous_invitation_is_valid_for_seven_days_and_cannot_be_reused_after_acceptance(): void
+    {
+        $this->travelTo(now()->startOfSecond());
+        $user = User::factory()->create(['last_login_at' => null]);
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->for($restaurant)->for($user)->create(['role' => RestaurantRole::Waiter]);
+        $links = app(RestaurantInvitationLinks::class);
+        $token = $links->create($user, $restaurant);
+        $secondToken = $links->create($user, $restaurant);
+        $this->travel(7 * 24 * 60 - 1)->minutes();
+        $this->get('/invitation/'.$token)->assertOk()->assertSeeText('Créer mon compte');
+
+        $this->post('/invitation', [
+            'token' => $token, 'email' => $user->email, 'name' => $user->name,
+            'password' => 'Abcd1234', 'password_confirmation' => 'Abcd1234',
+        ])->assertRedirect(RestaurantRole::Waiter->homeUrl($restaurant->slug));
+
+        $this->assertTrue(Hash::check('Abcd1234', $user->fresh()->password));
+        $this->get('/invitation/'.$token)->assertOk()->assertSeeText("Lien d'invitation expiré");
+        $this->get('/invitation/'.$secondToken)->assertOk()->assertSeeText("Lien d'invitation expiré");
+    }
+
+    public function test_autonomous_invitation_expires_and_rejects_a_suspended_member_or_wrong_email(): void
+    {
+        $user = User::factory()->create(['last_login_at' => null]);
+        $restaurant = Restaurant::factory()->create();
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($user)->create();
+        $token = app(RestaurantInvitationLinks::class)->create($user, $restaurant);
+
+        $this->post('/invitation', [
+            'token' => $token, 'email' => 'other@example.com', 'name' => 'Other user',
+            'password' => 'Abcd1234', 'password_confirmation' => 'Abcd1234',
+        ])->assertSessionHasErrors('email');
+        $this->assertFalse(Hash::check('Abcd1234', $user->fresh()->password));
+
+        $membership->update(['is_active' => false]);
+        $this->get('/invitation/'.$token)->assertOk()->assertSeeText("Lien d'invitation expiré");
+        $membership->update(['is_active' => true]);
+        $this->travel(7)->days();
+        $this->travel(1)->minutes();
+        $this->get('/invitation/'.$token)->assertOk()->assertSeeText("Lien d'invitation expiré");
+    }
+
+    public function test_owner_can_suspend_and_reactivate_a_collaborator_without_deleting_the_account(): void
+    {
+        [$owner, $restaurant] = $this->ownerContext();
+        $user = User::factory()->create();
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($user)->create(['role' => RestaurantRole::Waiter]);
+
+        $this->actingAs($owner)->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/suspension")->assertNoContent();
+        $this->assertModelExists($user);
+        $this->assertModelExists($membership);
+        $this->assertFalse($membership->fresh()->is_active);
+        $this->get('/?view=restaurant&section=settings&restaurant='.$restaurant->slug)
+            ->assertOk()->assertSee($user->email)->assertSeeText('Suspendu')->assertSeeText('Réactiver');
+
+        $this->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/reactivation")->assertOk();
+        $this->assertTrue($membership->fresh()->is_active);
+        $this->assertTrue($user->fresh()->is_active);
+    }
 
     public function test_invitation_survives_password_reset_and_cleanup_until_seven_days(): void
     {
@@ -47,15 +132,36 @@ class RestaurantInvitationTest extends TestCase
         [$owner, $restaurant] = $this->ownerContext();
         $user = User::factory()->create(['last_login_at' => null]);
         $membership = RestaurantMembership::factory()->for($restaurant)->for($user)->create();
-        $token = Password::broker('invitations')->createToken($user);
+        $links = app(RestaurantInvitationLinks::class);
+        $token = $links->create($user, $restaurant);
         $this->mock(NotificationDispatcher::class)->shouldReceive('send')->andThrow(new RuntimeException('SMTP unavailable'));
 
         $this->actingAs($owner)->postJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}/invitation")
             ->assertServiceUnavailable();
 
-        $this->assertTrue(Password::broker('invitations')->tokenExists($user, $token));
+        $this->assertSame($user->id, $links->resolve($token)?->user_id);
         $this->assertModelExists($user);
         $this->assertTrue($membership->fresh()->is_active);
+    }
+
+    public function test_legacy_invitation_cannot_reactivate_a_suspended_collaborator(): void
+    {
+        $user = User::factory()->create(['is_active' => false, 'last_login_at' => null]);
+        $restaurant = Restaurant::factory()->create();
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($user)->create(['is_active' => false]);
+        $token = Password::broker('invitations')->createToken($user);
+        $notification = new RestaurantInvitationNotification($restaurant, RestaurantRole::Waiter, 'Owner', $token);
+
+        $this->get($notification->invitationUrl($user))->assertOk()->assertSeeText("Lien d'invitation expiré");
+        $this->post('/invitation', [
+            'token' => $token, 'restaurant' => $restaurant->slug, 'email' => $user->email,
+            'name' => $user->name, 'password' => 'Abcd1234', 'password_confirmation' => 'Abcd1234',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+        $this->assertFalse($user->fresh()->is_active);
+        $this->assertFalse($membership->fresh()->is_active);
+        $this->assertFalse(Hash::check('Abcd1234', $user->fresh()->password));
     }
 
     public function test_migration_preserves_existing_pending_invitation_tokens(): void
@@ -221,7 +327,7 @@ class RestaurantInvitationTest extends TestCase
         Notification::assertSentTo($existing, RestaurantInvitationNotification::class, fn (RestaurantInvitationNotification $notification) => $notification->token === null);
     }
 
-    public function test_removed_collaborator_disappears_from_team_and_can_be_invited_again(): void
+    public function test_suspended_collaborator_stays_in_team_and_can_be_invited_again(): void
     {
         Notification::fake();
         [$owner, $restaurant] = $this->ownerContext('equipe-resto');
@@ -235,7 +341,7 @@ class RestaurantInvitationTest extends TestCase
         $this->actingAs($owner)
             ->get('/?view=restaurant&section=settings&restaurant=equipe-resto')
             ->assertOk()
-            ->assertDontSee('serveur@gmail.com');
+            ->assertSee('serveur@gmail.com')->assertSeeText('Suspendu')->assertSeeText('Réactiver');
 
         $this->actingAs($owner)
             ->postJson("/api/v1/restaurants/{$restaurant->id}/members", [
