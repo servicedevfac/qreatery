@@ -16,6 +16,25 @@ class KitchenAndWaiterRolesTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_each_role_can_access_the_theme_toggle_on_its_dashboard(): void
+    {
+        $restaurant = Restaurant::factory()->create();
+
+        foreach (RestaurantRole::cases() as $role) {
+            $user = User::factory()->create();
+            RestaurantMembership::factory()->for($restaurant)->for($user)->create([
+                'role' => $role,
+                'permissions' => $role->defaultPermissions(),
+            ]);
+
+            $this->actingAs($user)->get($role->homeUrl($restaurant->slug))
+                ->assertOk()
+                ->assertSee('data-theme-toggle', false)
+                ->assertSeeText('Blanc')
+                ->assertSeeText('Bleu nuit');
+        }
+    }
+
     public function test_kitchen_member_with_ordinary_email_is_redirected_to_kitchen_screen(): void
     {
         $cook = User::factory()->create(['email' => 'koffi@gmail.com', 'password' => 'SecretPass123!']);

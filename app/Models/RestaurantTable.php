@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['restaurant_id', 'label', 'capacity', 'is_active', 'archived_at'])]
+#[Fillable(['restaurant_id', 'label', 'capacity', 'is_active', 'is_occupied', 'archived_at'])]
 class RestaurantTable extends Model
 {
     /** @use HasFactory<RestaurantTableFactory> */
@@ -49,6 +49,7 @@ class RestaurantTable extends Model
     {
         return [
             'is_active' => 'boolean',
+            'is_occupied' => 'boolean',
             'archived_at' => 'datetime',
         ];
     }

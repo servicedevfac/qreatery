@@ -41,8 +41,6 @@ class RestaurantPanelDataService
     {
         $ordersToday = $restaurant->orders()->with(['restaurantTable'])->whereDate('created_at', today())->get();
 
-        // Les commandes non clôturées occupent une table quel que soit leur jour de création,
-        // comme sur la page « Tables & QR codes ».
         $activeOrders = $restaurant->orders()
             ->with(['restaurantTable'])
             ->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready'])
@@ -57,7 +55,7 @@ class RestaurantPanelDataService
         $paidOrdersTodayCount = (int) (clone $todaysCharges)->whereNotNull('order_id')->distinct()->count('order_id');
 
         $tables = $restaurant->restaurantTables()->where('is_active', true)->whereNull('archived_at')->get();
-        $occupiedTables = $activeOrders->whereNotNull('restaurant_table_id')->pluck('restaurant_table_id')->unique()->count();
+        $occupiedTables = $tables->where('is_occupied', true)->count();
 
         $pendingAssistance = $restaurant->assistanceRequests()->where('status', 'pending')->with('restaurantTable')->latest()->take(5)->get();
         $lateOrders = $activeOrders->filter(function ($order) {
@@ -77,7 +75,7 @@ class RestaurantPanelDataService
             'lateOrders' => $lateOrders,
             'recentOrders' => $recentOrders,
             'tables' => $tables,
-            'occupiedTableIds' => $activeOrders->whereNotNull('restaurant_table_id')->pluck('restaurant_table_id')->unique()->toArray(),
+            'occupiedTableIds' => $tables->where('is_occupied', true)->pluck('id')->toArray(),
         ];
     }
 
@@ -86,6 +84,15 @@ class RestaurantPanelDataService
         return $restaurant->orders()
             ->with(['restaurantTable', 'items.options', 'payments', 'statusHistories'])
             ->latest('id')
+            ->get();
+    }
+
+    public function getOccupiedTables(Restaurant $restaurant): Collection
+    {
+        return $restaurant->restaurantTables()
+            ->where('is_occupied', true)
+            ->whereNull('archived_at')
+            ->orderBy('label')
             ->get();
     }
 

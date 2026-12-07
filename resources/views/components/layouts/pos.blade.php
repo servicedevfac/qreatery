@@ -18,7 +18,7 @@
 </head>
 <body class="min-h-full md:h-full bg-gray-100 dark:bg-[#080C14] text-brand-text dark:text-gray-100 font-sans antialiased flex flex-col md:overflow-hidden selection:bg-brand-orange selection:text-white">
     <!-- Barre supérieure Caisse POS -->
-    <header class="bg-[#0B0F19] border-b border-gray-800/80 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 shrink-0 select-none shadow-md z-20">
+    <header class="bg-white dark:bg-[#0B0F19] border-b border-gray-200 dark:border-gray-800/80 text-gray-900 dark:text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 shrink-0 select-none shadow-md z-20">
         <div class="flex items-center gap-3 min-w-0">
             <div class="shrink-0 w-10 h-10 rounded-brand-lg bg-gradient-to-br from-brand-orange to-brand-orange-dark text-white font-black text-lg shadow-md ring-1 ring-white/10 flex items-center justify-center">
                 {{ substr($restaurantName ?? 'Qreatery', 0, 1) }}
@@ -34,7 +34,7 @@
                         <span>En ligne</span>
                     </span>
                     <span class="hidden sm:inline">•</span>
-                    <span class="hidden sm:inline">Opérateur : <strong class="text-gray-200">{{ $operatorName ?? 'Caisse Principale' }}</strong></span>
+                    <span class="hidden sm:inline">Opérateur : <strong class="text-gray-700 dark:text-gray-200">{{ $operatorName ?? 'Caisse Principale' }}</strong></span>
                 </p>
             </div>
         </div>
@@ -48,11 +48,12 @@
 
         <!-- Droite : Actions rapides & Horloge -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            @include('partials.theme-toggle')
             @if(isset($headerActions))
                 {{ $headerActions }}
             @endif
 
-            <div id="pos-live-clock" class="text-right text-xs text-amber-400 font-mono font-bold bg-[#111827] px-3 py-1 rounded-brand border border-gray-700/80 shadow-xs hidden md:block">
+            <div id="pos-live-clock" class="text-right text-xs text-amber-400 font-mono font-bold bg-gray-100 dark:bg-[#111827] px-3 py-1 rounded-brand border border-gray-300 dark:border-gray-700/80 shadow-xs hidden md:block">
                 {{ now()->format('H:i') }}
             </div>
         </div>

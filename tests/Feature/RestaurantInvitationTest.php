@@ -182,7 +182,7 @@ class RestaurantInvitationTest extends TestCase
             '/?view=pos&restaurant=tout-voir',
             '/?view=kds&restaurant=tout-voir',
         ] as $url) {
-            $this->actingAs($owner)->get($url)->assertOk();
+            $this->actingAs($owner)->get($url)->assertOk()->assertSee('data-theme-toggle', false);
         }
 
         $this->actingAs($owner)

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api\V1;
 
 use App\Events\OrderStatusUpdated;
+use App\Events\RestaurantTableReleased;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -11,6 +12,8 @@ use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
 use App\Models\RestaurantTable;
 use App\Models\User;
+use App\RestaurantRole;
+use App\Services\RestaurantPanelDataService;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
@@ -119,7 +122,7 @@ class OperationalFeaturesTest extends TestCase
         $owner = User::factory()->create();
         $restaurant = Restaurant::factory()->create();
         RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
-        $table = RestaurantTable::factory()->for($restaurant)->create(['label' => 'Table 5']);
+        $table = RestaurantTable::factory()->for($restaurant)->create(['label' => 'Table 5', 'is_occupied' => true]);
 
         $order = Order::factory()->for($restaurant)->for($table)->create([
             'preparation_status' => 'served',
@@ -140,6 +143,7 @@ class OperationalFeaturesTest extends TestCase
 
         $closeResponse->assertOk()
             ->assertJsonPath('orders_completed', 1);
+        $this->assertFalse($table->fresh()->is_occupied);
 
         $this->assertDatabaseHas('orders', [
             'id' => $order->id,
@@ -166,7 +170,7 @@ class OperationalFeaturesTest extends TestCase
         $owner = User::factory()->create();
         $restaurant = Restaurant::factory()->create();
         RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
-        $table = RestaurantTable::factory()->for($restaurant)->create(['label' => 'Table 8']);
+        $table = RestaurantTable::factory()->for($restaurant)->create(['label' => 'Table 8', 'is_occupied' => true]);
 
         Order::factory()->for($restaurant)->for($table)->create([
             'preparation_status' => 'served',
@@ -178,11 +182,101 @@ class OperationalFeaturesTest extends TestCase
             ->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close")
             ->assertStatus(422)
             ->assertJsonPath('unpaid_orders_count', 1);
+        $this->assertTrue($table->fresh()->is_occupied);
 
         // Succeed with force
         $this->actingAs($owner)
             ->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close", ['force' => true])
             ->assertOk()
             ->assertJsonPath('orders_completed', 1);
+        $this->assertFalse($table->fresh()->is_occupied);
+    }
+
+    public function test_completed_paid_order_keeps_table_occupied_until_waiter_releases_it(): void
+    {
+        Event::fake([OrderStatusUpdated::class, RestaurantTableReleased::class]);
+        $restaurant = Restaurant::factory()->create();
+        $waiter = User::factory()->create();
+        RestaurantMembership::factory()->for($restaurant)->for($waiter)->create([
+            'role' => RestaurantRole::Waiter,
+            'permissions' => RestaurantRole::Waiter->defaultPermissions(),
+        ]);
+        $table = RestaurantTable::factory()->for($restaurant)->create(['is_occupied' => true]);
+        $order = Order::factory()->for($restaurant)->for($table)->create([
+            'preparation_status' => 'served', 'payment_status' => 'paid',
+        ]);
+
+        $this->actingAs($waiter)
+            ->patchJson("/api/v1/restaurants/{$restaurant->id}/orders/{$order->id}/status", ['status' => 'completed'])
+            ->assertOk();
+
+        $this->assertTrue($table->fresh()->is_occupied);
+        $dashboard = app(RestaurantPanelDataService::class)->getDashboardData($restaurant);
+        $this->assertSame(1, $dashboard['occupiedTables']);
+        $this->assertSame([$table->id], $dashboard['occupiedTableIds']);
+
+        $this->get('/?view=restaurant&section=orders&restaurant='.$restaurant->slug)
+            ->assertOk()->assertSeeText('Libérer la table')->assertSee('data-theme-toggle', false);
+
+        $this->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close")
+            ->assertOk()->assertJsonPath('orders_completed', 0);
+
+        $this->assertFalse($table->fresh()->is_occupied);
+        Event::assertDispatched(RestaurantTableReleased::class, fn (RestaurantTableReleased $event): bool => $event->restaurantTable->id === $table->id);
+    }
+
+    public function test_other_roles_cannot_release_a_table_even_with_order_permissions(): void
+    {
+        $restaurant = Restaurant::factory()->create();
+        $table = RestaurantTable::factory()->for($restaurant)->create(['is_occupied' => true]);
+
+        foreach ([RestaurantRole::Admin, RestaurantRole::Manager, RestaurantRole::Kitchen, RestaurantRole::Cashier] as $role) {
+            $user = User::factory()->create();
+            RestaurantMembership::factory()->for($restaurant)->for($user)->create([
+                'role' => $role, 'permissions' => $role->defaultPermissions(),
+            ]);
+            $this->actingAs($user)
+                ->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close", ['force' => true])
+                ->assertForbidden();
+        }
+
+        $this->assertTrue($table->fresh()->is_occupied);
+    }
+
+    public function test_release_rejects_a_table_from_another_restaurant(): void
+    {
+        $restaurant = Restaurant::factory()->create();
+        $owner = User::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        $table = RestaurantTable::factory()->create(['is_occupied' => true]);
+
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close")
+            ->assertNotFound();
+
+        $this->assertTrue($table->fresh()->is_occupied);
+    }
+
+    public function test_occupancy_migration_preserves_tables_still_in_service(): void
+    {
+        $restaurant = Restaurant::factory()->create();
+        $tables = [];
+        foreach (['pending', 'served', 'completed', 'completed_unpaid'] as $status) {
+            $table = RestaurantTable::factory()->for($restaurant)->create();
+            Order::factory()->for($restaurant)->for($table)->create([
+                'preparation_status' => $status === 'completed_unpaid' ? 'completed' : $status,
+                'payment_status' => $status === 'completed_unpaid' ? 'unpaid' : 'paid',
+            ]);
+            $tables[$status] = $table;
+        }
+
+        $migration = require database_path('migrations/2026_12_07_153115_add_is_occupied_to_restaurant_tables_table.php');
+        $migration->down();
+        $migration->up();
+
+        $this->assertTrue($tables['pending']->fresh()->is_occupied);
+        $this->assertTrue($tables['served']->fresh()->is_occupied);
+        $this->assertFalse($tables['completed']->fresh()->is_occupied);
+        $this->assertTrue($tables['completed_unpaid']->fresh()->is_occupied);
     }
 }
