@@ -82,6 +82,20 @@ class BroadcastingTest extends TestCase
         $response->assertForbidden();
     }
 
+    public function test_platform_admin_can_authorize_on_private_restaurant_channel(): void
+    {
+        $admin = User::factory()->platformAdmin()->create();
+        $restaurant = Restaurant::factory()->create();
+
+        $response = $this->actingAs($admin)->post('/broadcasting/auth', [
+            'channel_name' => 'private-restaurants.'.$restaurant->id,
+            'socket_id' => '1234.5678',
+        ]);
+
+        $response->assertOk();
+        $response->assertJsonStructure(['auth']);
+    }
+
     public function test_guest_cannot_authorize_on_private_restaurant_channel(): void
     {
         $restaurant = Restaurant::factory()->create();

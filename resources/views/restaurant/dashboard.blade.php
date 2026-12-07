@@ -15,7 +15,7 @@
     $occupiedTableIds = $dashData['occupiedTableIds'];
 @endphp
 
-<div class="space-y-6">
+<div class="space-y-6" data-live-region="dashboard">
     <!-- Bandeau Alertes Opérationnelles Urgentes (Retards > 45min ou Demandes d'assistance) -->
     @if($lateOrders->isNotEmpty() || $pendingAssistance->isNotEmpty())
         <div class="space-y-3">

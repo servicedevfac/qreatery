@@ -116,7 +116,7 @@
     </div>
 
     <!-- Grille des Tables du Restaurant -->
-    <div>
+    <div data-live-region="tables-grid">
         <div class="flex items-center justify-between mb-4">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">
                 Tables en Salle &amp; Terrasses ({{ $tables->count() }})

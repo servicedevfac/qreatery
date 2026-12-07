@@ -30,6 +30,7 @@ import { productVisualHtml } from './product-visual.js';
         isSubmitting: false,
         realtimeClient: null,
         realtimeSub: null,
+        ordersPollingInterval: null,
         handledAssistanceIds: new Set(),
     };
 
@@ -1686,7 +1687,16 @@ import { productVisualHtml } from './product-visual.js';
             state.realtimeClient = null;
         }
 
-        state.realtimeClient = createRealtimeClient();
+        // Comme le suivi client : si le WebSocket tombe, on interroge le serveur régulièrement (REC-13).
+        state.realtimeClient = createRealtimeClient({
+            onDegraded(isDegraded) {
+                clearInterval(state.ordersPollingInterval);
+                state.ordersPollingInterval = isDegraded ? setInterval(fetchOrdersHistory, 5000) : null;
+            },
+            onReconnect() {
+                fetchOrdersHistory();
+            },
+        });
 
         // Souscription au canal privé du restaurant
         const channelName = `private-restaurants.${state.restaurantId}`;
