@@ -3,6 +3,8 @@
  * JavaScript natif complet pour interactions, modales, CRUD RESTful et gestion opérationnelle en direct.
  */
 
+import { initRestaurantLiveUpdates } from './restaurant-live.js';
+
 document.addEventListener('DOMContentLoaded', function () {
     var ctx = window.QreateryContext || {};
     var restaurantId = ctx.restaurantId || 1;
@@ -31,6 +33,17 @@ document.addEventListener('DOMContentLoaded', function () {
             modal.classList.add('hidden');
             document.body.classList.remove('overflow-hidden');
         }
+    }
+
+    /**
+     * Clic délégué au document : continue de fonctionner sur les éléments
+     * remplacés par les mises à jour en direct (data-live-region).
+     */
+    function onClickDelegated(selector, handler) {
+        document.addEventListener('click', function (e) {
+            var target = e.target.closest(selector);
+            if (target) handler.call(target, e);
+        });
     }
 
     document.querySelectorAll('.btn-close-modal').forEach(function (btn) {
@@ -726,85 +739,81 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Libérer une table occupée (Fermer la session)
-    document.querySelectorAll('.btn-close-table').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = this.getAttribute('data-id');
-            var label = this.getAttribute('data-label') || 'cette table';
-            var card = this.closest('.table-card');
+    onClickDelegated('.btn-close-table', function () {
+        var id = this.getAttribute('data-id');
+        var label = this.getAttribute('data-label') || 'cette table';
+        var card = this.closest('.table-card');
 
-            requireAuth(async function () {
-                if (!confirm('Voulez-vous libérer la ' + label + ' ? Les commandes actives de cette table seront clôturées.')) {
+        requireAuth(async function () {
+            if (!confirm('Voulez-vous libérer la ' + label + ' ? Les commandes actives de cette table seront clôturées.')) {
+                return;
+            }
+
+            try {
+                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables/' + id + '/close', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    credentials: 'same-origin'
+                });
+
+                if (res.status === 401) {
+                    openModal('modal-owner-auth');
                     return;
                 }
 
-                try {
-                    var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables/' + id + '/close', {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken
-                        },
-                        credentials: 'same-origin'
-                    });
-
-                    if (res.status === 401) {
-                        openModal('modal-owner-auth');
-                        return;
-                    }
-
-                    if (res.ok) {
-                        showToast(label + ' libérée avec succès !', 'success');
-                        setTimeout(function () { window.location.reload(); }, 800);
-                    } else {
-                        showToast('Impossible de libérer la table.', 'error');
-                    }
-                } catch (err) {
-                    console.error('Erreur libération table:', err);
+                if (res.ok) {
+                    showToast(label + ' libérée avec succès !', 'success');
+                    setTimeout(function () { window.location.reload(); }, 800);
+                } else {
+                    showToast('Impossible de libérer la table.', 'error');
                 }
-            });
+            } catch (err) {
+                console.error('Erreur libération table:', err);
+            }
         });
     });
 
     // Supprimer une table
-    document.querySelectorAll('.btn-delete-table').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = this.getAttribute('data-id');
-            var label = this.getAttribute('data-label') || 'cette table';
-            var card = this.closest('.table-card');
+    onClickDelegated('.btn-delete-table', function () {
+        var id = this.getAttribute('data-id');
+        var label = this.getAttribute('data-label') || 'cette table';
+        var card = this.closest('.table-card');
 
-            requireAuth(async function () {
-                if (!confirm('Voulez-vous supprimer définitivement la ' + label + ' ?')) {
+        requireAuth(async function () {
+            if (!confirm('Voulez-vous supprimer définitivement la ' + label + ' ?')) {
+                return;
+            }
+
+            try {
+                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables/' + id, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    credentials: 'same-origin'
+                });
+
+                if (res.status === 401) {
+                    openModal('modal-owner-auth');
                     return;
                 }
 
-                try {
-                    var res = await fetch('/api/v1/restaurants/' + restaurantId + '/tables/' + id, {
-                        method: 'DELETE',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken
-                        },
-                        credentials: 'same-origin'
-                    });
-
-                    if (res.status === 401) {
-                        openModal('modal-owner-auth');
-                        return;
+                if (res.ok) {
+                    showToast(label + ' supprimée.', 'success');
+                    if (card) {
+                        card.style.opacity = '0';
+                        setTimeout(function () { card.remove(); }, 300);
                     }
-
-                    if (res.ok) {
-                        showToast(label + ' supprimée.', 'success');
-                        if (card) {
-                            card.style.opacity = '0';
-                            setTimeout(function () { card.remove(); }, 300);
-                        }
-                    } else {
-                        showToast('Impossible de supprimer cette table.', 'error');
-                    }
-                } catch (err) {
-                    console.error('Erreur suppression table:', err);
+                } else {
+                    showToast('Impossible de supprimer cette table.', 'error');
                 }
-            });
+            } catch (err) {
+                console.error('Erreur suppression table:', err);
+            }
         });
     });
 
@@ -814,14 +823,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var orderSearchInput = document.getElementById('order-search-input');
     var filterModeBtns = document.querySelectorAll('.filter-mode-btn');
     var filterStatusBtns = document.querySelectorAll('.filter-status-btn');
-    var orderRows = document.querySelectorAll('.order-row');
 
     var currentOrderMode = '';
     var currentOrderStatus = '';
     var currentOrderSearch = '';
 
     function filterOrders() {
-        orderRows.forEach(function (row) {
+        document.querySelectorAll('.order-row').forEach(function (row) {
             var num = row.getAttribute('data-number') || '';
             var customer = row.getAttribute('data-customer') || '';
             var mode = row.getAttribute('data-mode') || '';
@@ -913,168 +921,181 @@ document.addEventListener('DOMContentLoaded', function () {
     var btnCloseModal = document.getElementById('btn-close-order-modal');
     var btnCloseModalFooter = document.getElementById('btn-close-order-modal-footer');
 
+    var openedOrderId = null;
+
     function closeOrderModal() {
         if (modalOrder) modalOrder.classList.add('hidden');
+        openedOrderId = null;
     }
 
     if (btnCloseModal) btnCloseModal.addEventListener('click', closeOrderModal);
     if (btnCloseModalFooter) btnCloseModalFooter.addEventListener('click', closeOrderModal);
 
-    document.querySelectorAll('.btn-view-order').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-            var orderId = this.getAttribute('data-id');
-            if (!modalOrder || !modalOrderContent) return;
+    onClickDelegated('.btn-view-order', function () {
+        loadOrderDetail(this.getAttribute('data-id'), false);
+    });
 
-            modalOrder.classList.remove('hidden');
+    /**
+     * Charge le détail d'une commande dans la modale. En rechargement silencieux
+     * (changement de statut reçu en direct), le contenu actuel reste affiché pendant le chargement.
+     */
+    async function loadOrderDetail(orderId, isSilentReload) {
+        if (!modalOrder || !modalOrderContent) return;
+
+        openedOrderId = String(orderId);
+        modalOrder.classList.remove('hidden');
+        if (!isSilentReload) {
             modalOrderContent.innerHTML = '<div class="py-8 text-center text-gray-400 animate-pulse">Chargement des détails de la commande...</div>';
+        }
 
-            try {
-                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/orders/' + orderId, {
-                    headers: { 'Accept': 'application/json' },
-                    credentials: 'same-origin'
-                });
+        try {
+            var res = await fetch('/api/v1/restaurants/' + restaurantId + '/orders/' + orderId, {
+                headers: { 'Accept': 'application/json' },
+                credentials: 'same-origin'
+            });
 
-                if (!res.ok) {
-                    modalOrderContent.innerHTML = '<div class="p-4 bg-red-50 text-red-700 rounded">Impossible de charger la commande.</div>';
-                    return;
-                }
+            if (!res.ok) {
+                modalOrderContent.innerHTML = '<div class="p-4 bg-red-50 text-red-700 rounded">Impossible de charger la commande.</div>';
+                return;
+            }
 
-                var data = await res.json();
-                var order = data.data;
+            var data = await res.json();
+            var order = data.data;
 
-                if (modalOrderNumber) modalOrderNumber.textContent = 'Commande #' + String(order.number || order.id).slice(-4);
-                if (modalOrderDate) {
-                    var tableLabel = String(order.table?.label || '').trim();
-                    if (/^\d+$/.test(tableLabel)) tableLabel = 'Table ' + tableLabel;
-                    modalOrderDate.textContent = (order.mode === 'dine_in' ? 'Sur place' + (tableLabel ? ' (' + tableLabel + ')' : '') : 'À emporter') +
-                        ' • ' + (order.customer_name || 'Client sans nom');
-                }
-                var prepLabels = { pending: 'En attente', accepted: 'Acceptée', preparing: 'En cuisine', ready: 'Prête', served: 'Servie', completed: 'Terminée', cancelled: 'Annulée', rejected: 'Refusée' };
-                var paymentLabels = { paid: 'Payée', partially_paid: 'Paiement partiel', refunded: 'Remboursée', partially_refunded: 'Remboursement partiel' };
+            if (modalOrderNumber) modalOrderNumber.textContent = 'Commande #' + String(order.number || order.id).slice(-4);
+            if (modalOrderDate) {
+                var tableLabel = String(order.table?.label || '').trim();
+                if (/^\d+$/.test(tableLabel)) tableLabel = 'Table ' + tableLabel;
+                modalOrderDate.textContent = (order.mode === 'dine_in' ? 'Sur place' + (tableLabel ? ' (' + tableLabel + ')' : '') : 'À emporter') +
+                    ' • ' + (order.customer_name || 'Client sans nom');
+            }
+            var prepLabels = { pending: 'En attente', accepted: 'Acceptée', preparing: 'En cuisine', ready: 'Prête', served: 'Servie', completed: 'Terminée', cancelled: 'Annulée', rejected: 'Refusée' };
+            var paymentLabels = { paid: 'Payée', partially_paid: 'Paiement partiel', refunded: 'Remboursée', partially_refunded: 'Remboursement partiel' };
 
-                var itemsHtml = '';
-                if (order.items && order.items.length) {
-                    itemsHtml = order.items.map(function (item) {
-                        var optionsText = '';
-                        if (item.options && item.options.length) {
-                            optionsText = '<div class="text-[13px] text-gray-400 mt-0.5">' + item.options.map(function (o) { return o.name; }).join(', ') + '</div>';
-                        }
-                        return '<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-brand-dark-border">' +
-                            '<div><span class="font-bold">' + item.quantity + 'x</span> ' + item.product_name + optionsText + '</div>' +
-                            '<div class="font-bold">' + ((item.line_total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + currencyLabel() + '</div>' +
-                            '</div>';
-                    }).join('');
-                }
+            var itemsHtml = '';
+            if (order.items && order.items.length) {
+                itemsHtml = order.items.map(function (item) {
+                    var optionsText = '';
+                    if (item.options && item.options.length) {
+                        optionsText = '<div class="text-[13px] text-gray-400 mt-0.5">' + item.options.map(function (o) { return o.name; }).join(', ') + '</div>';
+                    }
+                    return '<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-brand-dark-border">' +
+                        '<div><span class="font-bold">' + item.quantity + 'x</span> ' + item.product_name + optionsText + '</div>' +
+                        '<div class="font-bold">' + ((item.line_total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + currencyLabel() + '</div>' +
+                        '</div>';
+                }).join('');
+            }
 
-                // Génération des boutons d'actions selon le statut
-                var statusActionsHtml = '<div class="pt-3 border-t border-gray-200 dark:border-brand-dark-border flex flex-wrap items-center gap-2">';
-                var prepStatus = order.preparation_status;
+            // Génération des boutons d'actions selon le statut
+            var statusActionsHtml = '<div class="pt-3 border-t border-gray-200 dark:border-brand-dark-border flex flex-wrap items-center gap-2">';
+            var prepStatus = order.preparation_status;
 
-                if (prepStatus === 'pending') {
-                    statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="accepted">Accepter la commande</button>';
-                    statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="cancelled">Refuser la commande</button>';
-                } else if (prepStatus === 'accepted') {
-                    statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="preparing">Passer en préparation (Cuisine)</button>';
-                } else if (prepStatus === 'preparing') {
-                    statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="ready">Marquer comme prête</button>';
-                } else if (prepStatus === 'ready') {
-                    statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-gray-800 hover:bg-black text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="served">Marquer comme servie</button>';
-                }
+            if (prepStatus === 'pending') {
+                statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="accepted">Accepter la commande</button>';
+                statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="cancelled">Refuser la commande</button>';
+            } else if (prepStatus === 'accepted') {
+                statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="preparing">Passer en préparation (Cuisine)</button>';
+            } else if (prepStatus === 'preparing') {
+                statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="ready">Marquer comme prête</button>';
+            } else if (prepStatus === 'ready') {
+                statusActionsHtml += '<button type="button" class="btn-change-order-status px-3 py-1.5 bg-gray-800 hover:bg-black text-white font-bold rounded-brand text-xs shadow-xs" data-id="' + order.id + '" data-status="served">Marquer comme servie</button>';
+            }
 
-                statusActionsHtml += '<a href="/api/v1/restaurants/' + restaurantId + '/orders/' + order.id + '/kitchen-ticket" target="_blank" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-brand-dark text-gray-700 dark:text-gray-200 font-bold rounded-brand text-xs border border-gray-200 dark:border-brand-dark-border transition-colors">Ticket Cuisine</a>';
-                statusActionsHtml += '</div>';
+            statusActionsHtml += '<a href="/api/v1/restaurants/' + restaurantId + '/orders/' + order.id + '/kitchen-ticket" target="_blank" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-brand-dark text-gray-700 dark:text-gray-200 font-bold rounded-brand text-xs border border-gray-200 dark:border-brand-dark-border transition-colors">Ticket Cuisine</a>';
+            statusActionsHtml += '</div>';
 
-                modalOrderContent.innerHTML =
-                    '<div class="space-y-4">' +
-                    '<div class="bg-gray-50 dark:bg-brand-dark p-3.5 rounded-brand space-y-2">' +
-                    '<div class="flex items-center justify-between text-xs text-gray-500"><span>Statut actuel :</span><span class="font-bold text-brand-orange">' + (prepLabels[order.preparation_status] || 'Inconnu') + '</span></div>' +
-                    '<div class="flex items-center justify-between text-xs text-gray-500"><span>Paiement :</span><span class="font-bold ' + (order.payment_status === 'paid' ? 'text-emerald-600' : 'text-amber-600') + '">' + (paymentLabels[order.payment_status] || 'En attente') + '</span></div>' +
-                    (order.notes ? '<div class="text-xs text-gray-500 bg-white dark:bg-brand-dark-card p-2 rounded border border-gray-200 dark:border-brand-dark-border"><strong>Remarque client :</strong> ' + order.notes + '</div>' : '') +
-                    '</div>' +
-                    '<div class="bg-gray-50 dark:bg-brand-dark p-3 rounded-brand">' +
-                    '<div class="flex items-center justify-between mb-2 font-bold text-xs uppercase tracking-wider text-gray-500"><span>Articles commandés</span><span>Sous-total</span></div>' +
-                    itemsHtml +
-                    '<div class="flex items-center justify-between pt-3 font-bold text-sm"><span>Total</span><span class="text-brand-orange text-base">' + ((order.total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + currencyLabel() + '</span></div>' +
-                    '</div>' +
-                    statusActionsHtml +
-                    '</div>';
+            modalOrderContent.innerHTML =
+                '<div class="space-y-4">' +
+                '<div class="bg-gray-50 dark:bg-brand-dark p-3.5 rounded-brand space-y-2">' +
+                '<div class="flex items-center justify-between text-xs text-gray-500"><span>Statut actuel :</span><span class="font-bold text-brand-orange">' + (prepLabels[order.preparation_status] || 'Inconnu') + '</span></div>' +
+                '<div class="flex items-center justify-between text-xs text-gray-500"><span>Paiement :</span><span class="font-bold ' + (order.payment_status === 'paid' ? 'text-emerald-600' : 'text-amber-600') + '">' + (paymentLabels[order.payment_status] || 'En attente') + '</span></div>' +
+                (order.notes ? '<div class="text-xs text-gray-500 bg-white dark:bg-brand-dark-card p-2 rounded border border-gray-200 dark:border-brand-dark-border"><strong>Remarque client :</strong> ' + order.notes + '</div>' : '') +
+                '</div>' +
+                '<div class="bg-gray-50 dark:bg-brand-dark p-3 rounded-brand">' +
+                '<div class="flex items-center justify-between mb-2 font-bold text-xs uppercase tracking-wider text-gray-500"><span>Articles commandés</span><span>Sous-total</span></div>' +
+                itemsHtml +
+                '<div class="flex items-center justify-between pt-3 font-bold text-sm"><span>Total</span><span class="text-brand-orange text-base">' + ((order.total_minor || 0) / 100).toLocaleString('fr-FR') + ' ' + currencyLabel() + '</span></div>' +
+                '</div>' +
+                statusActionsHtml +
+                '</div>';
 
-                // Gestionnaire d'action de statut
-                modalOrderContent.querySelectorAll('.btn-change-order-status').forEach(function (statusBtn) {
-                    statusBtn.addEventListener('click', async function () {
-                        var oId = this.getAttribute('data-id');
-                        var nextStatus = this.getAttribute('data-status');
+            // Gestionnaire d'action de statut
+            modalOrderContent.querySelectorAll('.btn-change-order-status').forEach(function (statusBtn) {
+                statusBtn.addEventListener('click', async function () {
+                    var oId = this.getAttribute('data-id');
+                    var nextStatus = this.getAttribute('data-status');
 
-                        requireAuth(async function () {
-                            try {
-                                var sRes = await fetch('/api/v1/restaurants/' + restaurantId + '/orders/' + oId + '/status', {
-                                    method: 'PATCH',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'Accept': 'application/json',
-                                        'X-CSRF-TOKEN': csrfToken
-                                    },
-                                    credentials: 'same-origin',
-                                    body: JSON.stringify({ status: nextStatus })
-                                });
+                    requireAuth(async function () {
+                        try {
+                            var sRes = await fetch('/api/v1/restaurants/' + restaurantId + '/orders/' + oId + '/status', {
+                                method: 'PATCH',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json',
+                                    'X-CSRF-TOKEN': csrfToken
+                                },
+                                credentials: 'same-origin',
+                                body: JSON.stringify({ status: nextStatus })
+                            });
 
-                                if (sRes.status === 401) {
-                                    closeOrderModal();
-                                    openModal('modal-owner-auth');
-                                    return;
-                                }
-
-                                if (sRes.ok) {
-                                    showToast('Commande mise à jour : ' + (prepLabels[nextStatus] || nextStatus).toLowerCase(), 'success');
-                                    closeOrderModal();
-                                    setTimeout(function () { window.location.reload(); }, 600);
-                                } else {
-                                    showToast('Impossible de changer le statut de la commande.', 'error');
-                                }
-                            } catch (err) {
-                                console.error('Erreur transition:', err);
+                            if (sRes.status === 401) {
+                                closeOrderModal();
+                                openModal('modal-owner-auth');
+                                return;
                             }
-                        });
+
+                            if (sRes.ok) {
+                                showToast('Commande mise à jour : ' + (prepLabels[nextStatus] || nextStatus).toLowerCase(), 'success');
+                                closeOrderModal();
+                                if (liveUpdates) {
+                                    liveUpdates.refresh();
+                                } else {
+                                    setTimeout(function () { window.location.reload(); }, 600);
+                                }
+                            } else {
+                                showToast('Impossible de changer le statut de la commande.', 'error');
+                            }
+                        } catch (err) {
+                            console.error('Erreur transition:', err);
+                        }
                     });
                 });
+            });
 
-            } catch (err) {
-                console.error('Erreur chargement commande:', err);
-                modalOrderContent.innerHTML = '<div class="p-4 bg-red-50 text-red-700 rounded">Erreur lors de la communication serveur.</div>';
-            }
-        });
-    });
+        } catch (err) {
+            console.error('Erreur chargement commande:', err);
+            modalOrderContent.innerHTML = '<div class="p-4 bg-red-50 text-red-700 rounded">Erreur lors de la communication serveur.</div>';
+        }
+    }
 
     /* ==========================================================
      * 8. ACQUITTEMENT DES APPELS D'ASSISTANCE
      * ========================================================== */
-    document.querySelectorAll('.btn-acknowledge-assistance').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-            var id = this.getAttribute('data-id');
-            var container = this.closest('.bg-amber-500\\/10');
+    onClickDelegated('.btn-acknowledge-assistance', async function () {
+        var id = this.getAttribute('data-id');
+        var container = this.closest('.bg-amber-500\\/10');
 
-            try {
-                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/assistance-requests/' + id, {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    credentials: 'same-origin',
-                    body: JSON.stringify({ status: 'acknowledged' })
-                });
+        try {
+            var res = await fetch('/api/v1/restaurants/' + restaurantId + '/assistance-requests/' + id, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({ status: 'acknowledged' })
+            });
 
-                if (res.ok && container) {
-                    showToast('Appel acquitté', 'success');
-                    container.style.opacity = '0';
-                    container.style.transition = 'opacity 0.3s ease';
-                    setTimeout(function () { container.remove(); }, 300);
-                }
-            } catch (err) {
-                console.error('Erreur acquittement:', err);
+            if (res.ok && container) {
+                showToast('Appel acquitté', 'success');
+                container.style.opacity = '0';
+                container.style.transition = 'opacity 0.3s ease';
+                setTimeout(function () { container.remove(); }, 300);
             }
-        });
+        } catch (err) {
+            console.error('Erreur acquittement:', err);
+        }
     });
 
     /* ==========================================================
@@ -1398,49 +1419,47 @@ document.addEventListener('DOMContentLoaded', function () {
         qrToken: null
     };
 
-    document.querySelectorAll('.btn-config-table-qr').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var tableId = this.getAttribute('data-table-id');
-            var tableLabel = this.getAttribute('data-table-label') || ('Table #' + tableId);
-            var qrId = this.getAttribute('data-qr-id');
-            var qrToken = this.getAttribute('data-qr-token') || '';
+    onClickDelegated('.btn-config-table-qr', function () {
+        var tableId = this.getAttribute('data-table-id');
+        var tableLabel = this.getAttribute('data-table-label') || ('Table #' + tableId);
+        var qrId = this.getAttribute('data-qr-id');
+        var qrToken = this.getAttribute('data-qr-token') || '';
 
-            activeQrDetailState = {
-                tableId: tableId,
-                qrId: qrId,
-                qrToken: qrToken
-            };
+        activeQrDetailState = {
+            tableId: tableId,
+            qrId: qrId,
+            qrToken: qrToken
+        };
 
-            var titleEl = document.getElementById('modal-table-qr-title');
-            if (titleEl) titleEl.textContent = tableLabel;
+        var titleEl = document.getElementById('modal-table-qr-title');
+        if (titleEl) titleEl.textContent = tableLabel;
 
-            var tokenEl = document.getElementById('modal-qr-token-display');
-            if (tokenEl) tokenEl.textContent = qrToken || 'Aucun';
+        var tokenEl = document.getElementById('modal-qr-token-display');
+        if (tokenEl) tokenEl.textContent = qrToken || 'Aucun';
 
-            var fullUrl = window.location.origin + '/?qr=' + encodeURIComponent(qrToken);
-            var urlInput = document.getElementById('modal-qr-url-input');
-            if (urlInput) urlInput.value = fullUrl;
+        var fullUrl = window.location.origin + '/?qr=' + encodeURIComponent(qrToken);
+        var urlInput = document.getElementById('modal-qr-url-input');
+        if (urlInput) urlInput.value = fullUrl;
 
-            var testLink = document.getElementById('modal-qr-test-link');
-            if (testLink) testLink.href = '/?qr=' + encodeURIComponent(qrToken);
+        var testLink = document.getElementById('modal-qr-test-link');
+        if (testLink) testLink.href = '/?qr=' + encodeURIComponent(qrToken);
 
-            var svgLink = document.getElementById('modal-qr-download-svg');
-            if (svgLink) {
-                svgLink.href = '/api/v1/restaurants/' + restaurantId + '/qr-codes/' + qrId + '/download?format=svg';
-            }
+        var svgLink = document.getElementById('modal-qr-download-svg');
+        if (svgLink) {
+            svgLink.href = '/api/v1/restaurants/' + restaurantId + '/qr-codes/' + qrId + '/download?format=svg';
+        }
 
-            var pdfLink = document.getElementById('modal-qr-download-pdf');
-            if (pdfLink) {
-                pdfLink.href = '/api/v1/restaurants/' + restaurantId + '/qr-codes/' + qrId + '/download?format=pdf';
-            }
+        var pdfLink = document.getElementById('modal-qr-download-pdf');
+        if (pdfLink) {
+            pdfLink.href = '/api/v1/restaurants/' + restaurantId + '/qr-codes/' + qrId + '/download?format=pdf';
+        }
 
-            var previewImg = document.getElementById('modal-qr-preview-img');
-            if (previewImg && qrId) {
-                previewImg.src = '/api/v1/restaurants/' + restaurantId + '/qr-codes/' + qrId + '/download?format=svg&inline=1';
-            }
+        var previewImg = document.getElementById('modal-qr-preview-img');
+        if (previewImg && qrId) {
+            previewImg.src = '/api/v1/restaurants/' + restaurantId + '/qr-codes/' + qrId + '/download?format=svg&inline=1';
+        }
 
-            openModal('modal-table-qr-detail');
-        });
+        openModal('modal-table-qr-detail');
     });
 
     // 11.8 Copier l'URL du QR Code
@@ -1507,41 +1526,39 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // 11.10 Générer un QR pour une table qui n'en a pas
-    document.querySelectorAll('.btn-create-table-qr').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-            var tableId = this.getAttribute('data-table-id');
-            try {
-                var res = await fetch('/api/v1/restaurants/' + restaurantId + '/qr-codes', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    credentials: 'same-origin',
-                    body: JSON.stringify({
-                        type: 'table',
-                        restaurant_table_id: tableId
-                    })
-                });
+    onClickDelegated('.btn-create-table-qr', async function () {
+        var tableId = this.getAttribute('data-table-id');
+        try {
+            var res = await fetch('/api/v1/restaurants/' + restaurantId + '/qr-codes', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    type: 'table',
+                    restaurant_table_id: tableId
+                })
+            });
 
-                if (res.status === 401) {
-                    openModal('modal-owner-auth');
-                    return;
-                }
-
-                if (res.ok) {
-                    showToast('QR Code créé !', 'success');
-                    setTimeout(function () { window.location.reload(); }, 500);
-                } else {
-                    var errData = await res.json().catch(function () { return {}; });
-                    showToast(errData.message || 'Erreur lors de la génération.', 'error');
-                }
-            } catch (e) {
-                console.error(e);
-                showToast('Erreur réseau lors de la génération.', 'error');
+            if (res.status === 401) {
+                openModal('modal-owner-auth');
+                return;
             }
-        });
+
+            if (res.ok) {
+                showToast('QR Code créé !', 'success');
+                setTimeout(function () { window.location.reload(); }, 500);
+            } else {
+                var errData = await res.json().catch(function () { return {}; });
+                showToast(errData.message || 'Erreur lors de la génération.', 'error');
+            }
+        } catch (e) {
+            console.error(e);
+            showToast('Erreur réseau lors de la génération.', 'error');
+        }
     });
 
     // Bascule du thème clair / sombre : gérée pour toute l'application dans partials/theme.blade.php.
@@ -1632,15 +1649,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // 12.1 Tables
-    document.querySelectorAll('.btn-edit-table').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var data = this.dataset;
-            openEditModal('modal-edit-table', 'edit-table-error', function () {
-                setValue('edit-table-id', data.id);
-                setValue('edit-table-label', data.label);
-                setValue('edit-table-capacity', data.capacity);
-                setValue('edit-table-is-active', data.active === '1');
-            });
+    onClickDelegated('.btn-edit-table', function () {
+        var data = this.dataset;
+        openEditModal('modal-edit-table', 'edit-table-error', function () {
+            setValue('edit-table-id', data.id);
+            setValue('edit-table-label', data.label);
+            setValue('edit-table-capacity', data.capacity);
+            setValue('edit-table-is-active', data.active === '1');
         });
     });
 
@@ -2046,5 +2061,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
         });
+    });
+
+    /* ==========================================================
+     * 13. MISES À JOUR EN DIRECT (commandes, statuts, tables)
+     * ========================================================== */
+    var liveUpdates = initRestaurantLiveUpdates({
+        restaurantId: restaurantId,
+        onRefreshed: function () {
+            // Les lignes de commandes ont été remplacées : on réapplique la recherche et les filtres en cours.
+            filterOrders();
+        },
+        onOrderStatusUpdated: function (data) {
+            // La modale de détail affiche cette commande : on met à jour son statut et ses actions.
+            if (openedOrderId && data.id && String(data.id) === openedOrderId && modalOrder && !modalOrder.classList.contains('hidden')) {
+                loadOrderDetail(openedOrderId, true);
+            }
+        }
     });
 });

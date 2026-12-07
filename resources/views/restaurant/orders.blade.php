@@ -10,7 +10,7 @@
             <h3 class="text-sm font-bold text-brand-text dark:text-white">Gestion des Commandes</h3>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2" data-live-region="orders-count">
             <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-light dark:bg-brand-orange/15 text-brand-orange">
                 {{ $orders->count() }} {{ $orders->count() > 1 ? 'commandes' : 'commande' }} au total
             </span>
@@ -87,7 +87,7 @@
                         <th class="p-3.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-brand-dark-border" id="orders-table-body">
+                <tbody class="divide-y divide-gray-100 dark:divide-brand-dark-border" id="orders-table-body" data-live-region="orders-table">
                     @forelse($orders as $order)
                         @php
                             $minutesAgo = $order->created_at ? $order->created_at->diffInMinutes(now()) : 0;
