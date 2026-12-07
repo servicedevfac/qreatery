@@ -13,7 +13,7 @@
             <svg class="w-5 h-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
             <div>
                 <p class="font-bold text-sm">Vos clients ne voient encore aucun plat</p>
-                <p class="mt-0.5">Vérifiez que vos plats sont « En stock » et que leur catégorie est « Visible sur la carte » (onglet Catégories).</p>
+                <p class="mt-0.5">Vérifiez que vos plats sont « Actifs » et que leur catégorie est « Visible sur la carte » (onglet Catégories).</p>
             </div>
         </div>
     @endif
@@ -130,7 +130,7 @@
                             <input type="checkbox" class="sr-only peer toggle-product-availability" data-id="{{ $prod->id }}" {{ $prod->is_available ? 'checked' : '' }}>
                             <div class="relative w-9 h-5 bg-gray-300 dark:bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-orange after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow after:transition-all peer-checked:after:translate-x-4"></div>
                             <span class="ml-2 text-xs font-semibold availability-label {{ $prod->is_available ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400' }}">
-                                {{ $prod->is_available ? 'En stock' : 'Rupture' }}
+                                {{ $prod->is_available ? 'Actif' : 'Désactivé' }}
                             </span>
                         </label>
 
@@ -148,15 +148,6 @@
                                 title="Modifier"
                             >
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-delete-product p-1.5 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
-                                data-id="{{ $prod->id }}"
-                                data-name="{{ $prod->name }}"
-                                title="Supprimer le plat"
-                            >
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </div>
                     </div>

@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var label = this.closest('label').querySelector('.availability-label');
 
             if (label) {
-                label.textContent = isAvailable ? 'En stock' : 'Rupture';
+                label.textContent = isAvailable ? 'Actif' : 'Désactivé';
                 if (isAvailable) {
                     label.classList.add('text-emerald-600', 'dark:text-emerald-400');
                     label.classList.remove('text-gray-400');
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         'X-CSRF-TOKEN': csrfToken
                     },
                     credentials: 'same-origin',
-                    body: JSON.stringify({ is_available: isAvailable })
+                    body: JSON.stringify({ is_available: isAvailable, ...(isAvailable ? { status: 'active' } : {}) })
                 });
 
                 if (res.status === 401) {
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!res.ok) {
                     showToast('Erreur lors du changement de disponibilité', 'error');
                 } else {
-                    showToast(isAvailable ? 'Plat remis en stock' : 'Plat marqué en rupture', 'success');
+                    showToast(isAvailable ? 'Plat réactivé' : 'Plat désactivé : sa fiche est conservée', 'success');
                 }
             } catch (err) {
                 console.error('Erreur disponibilité:', err);
@@ -497,51 +497,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-
-    // Suppression d'un plat
-    document.querySelectorAll('.btn-delete-product').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = this.getAttribute('data-id');
-            var name = this.getAttribute('data-name') || 'ce plat';
-            var card = this.closest('.product-card');
-
-            requireAuth(async function () {
-                if (!confirm('Voulez-vous vraiment supprimer le plat "' + name + '" du menu ?')) {
-                    return;
-                }
-
-                try {
-                    var res = await fetch('/api/v1/restaurants/' + restaurantId + '/products/' + id, {
-                        method: 'DELETE',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken
-                        },
-                        credentials: 'same-origin'
-                    });
-
-                    if (res.status === 401) {
-                        openModal('modal-owner-auth');
-                        return;
-                    }
-
-                    if (res.ok) {
-                        showToast('Plat "' + name + '" supprimé.', 'success');
-                        if (card) {
-                            card.style.opacity = '0';
-                            card.style.transform = 'scale(0.95)';
-                            card.style.transition = 'all 0.3s ease';
-                            setTimeout(function () { card.remove(); }, 300);
-                        }
-                    } else {
-                        showToast('Impossible de supprimer ce plat.', 'error');
-                    }
-                } catch (err) {
-                    console.error('Erreur suppression produit:', err);
-                }
-            });
-        });
-    });
 
     /* ==========================================================
      * 5. GESTION DES CATÉGORIES
@@ -1284,44 +1239,29 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Suppression de membre
-    document.querySelectorAll('.btn-delete-member').forEach(function (btn) {
+    // Suspension ou réactivation : le compte et sa fiche restent conservés.
+    document.querySelectorAll('.btn-toggle-member-status').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var id = this.getAttribute('data-id');
             var name = this.getAttribute('data-name') || 'ce membre';
-            var row = document.querySelector('[data-member-row="' + id + '"]');
-
+            var active = this.getAttribute('data-active') === '1';
             requireAuth(async function () {
-                if (!confirm('Retirer "' + name + '" de l\'équipe ? Ses accès seront révoqués.')) {
-                    return;
-                }
-
+                if (!confirm((active ? 'Suspendre les accès de ' : 'Réactiver les accès de ') + name + ' ? Le compte sera conservé.')) return;
                 try {
-                    var res = await fetch('/api/v1/restaurants/' + restaurantId + '/members/' + id, {
-                        method: 'DELETE',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken
-                        },
+                    var res = await fetch('/api/v1/restaurants/' + restaurantId + '/members/' + id + (active ? '/suspension' : '/reactivation'), {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
                         credentials: 'same-origin'
                     });
-
-                    if (res.status === 401) {
-                        openModal('modal-owner-auth');
-                        return;
-                    }
-
                     if (res.ok) {
-                        showToast('"' + name + '" a été retiré de l\'équipe.', 'success');
-                        if (row) {
-                            row.style.opacity = '0';
-                            setTimeout(function () { row.remove(); }, 300);
-                        }
+                        showToast(active ? 'Collaborateur suspendu, compte conservé.' : 'Collaborateur réactivé.', 'success');
+                        setTimeout(function () { window.location.reload(); }, 600);
                     } else {
-                        showToast('Impossible de révoquer ce membre.', 'error');
+                        var data = await res.json();
+                        showToast(data.message || 'Impossible de modifier les accès.', 'error');
                     }
                 } catch (err) {
-                    console.error('Erreur révocation membre:', err);
+                    showToast('Erreur réseau : accès inchangés.', 'error');
                 }
             });
         });

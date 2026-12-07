@@ -90,7 +90,7 @@
                         </span>
 
                         @if($roleVal !== 'owner')
-                            @if($membership->user?->last_login_at === null)
+                            @if($membership->is_active && $membership->user?->last_login_at === null)
                                 <button
                                     type="button"
                                     class="btn-resend-invitation inline-flex items-center justify-center p-1 text-gray-400 hover:text-brand-orange rounded hover:bg-brand-light dark:hover:bg-brand-orange/15 transition-colors"
@@ -115,12 +115,13 @@
                             </button>
                             <button
                                 type="button"
-                                class="btn-delete-member inline-flex items-center justify-center p-1 text-gray-400 hover:text-red-600 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                                class="btn-toggle-member-status inline-flex items-center justify-center px-2 py-1 text-xs font-semibold text-brand-orange rounded hover:bg-brand-light dark:hover:bg-brand-orange/15 transition-colors"
                                 data-id="{{ $membership->id }}"
                                 data-name="{{ $membership->user?->name }}"
-                                title="Révoquer l'accès"
+                                data-active="{{ $membership->is_active ? '1' : '0' }}"
+                                title="{{ $membership->is_active ? 'Suspendre les accès sans supprimer le compte' : 'Réactiver les accès' }}"
                             >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                {{ $membership->is_active ? 'Suspendre' : 'Réactiver' }}
                             </button>
                         @endif
                     </div>
