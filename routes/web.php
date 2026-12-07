@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\Admin\RestaurantController as AdminRestaurantController;
 use App\Http\Controllers\Api\V1\Admin\SubscriptionController as AdminSubscriptionController;
+use App\Http\Controllers\Auth\AcceptInvitationController;
 use App\Http\Controllers\Auth\AuthenticatedUserController;
 use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
@@ -56,6 +57,12 @@ Route::get('/reset-password/{token}', function (Request $request, string $token)
     ]));
 })->middleware('guest')->name('password.reset');
 
+// Invitation d'un collaborateur : il crée son mot de passe à partir du lien reçu par e-mail.
+Route::get('/invitation/{token}', [AcceptInvitationController::class, 'show'])->name('invitation.show');
+Route::post('/invitation', [AcceptInvitationController::class, 'store'])
+    ->middleware('throttle:password-recovery')
+    ->name('invitation.store');
+
 Route::get('/', function (Request $request) {
     if ($request->query('view') === 'admin' || $request->has('admin')) {
         if (! Auth::check()) {
@@ -98,6 +105,15 @@ Route::get('/', function (Request $request) {
                 $query['restaurant'] = $memberships->first()->restaurant->slug;
 
                 return redirect('/?'.http_build_query($query));
+            }
+
+            // Chaque collaborateur reste dans son espace (caisse, écran cuisine, commandes) ;
+            // le propriétaire, l'administrateur et le gérant ont accès à tous les tableaux de bord.
+            $membership = $memberships->first(fn ($membership) => $membership->restaurant->slug === $requestedSlug);
+            $section = (string) $request->query('section', 'dashboard');
+            if (! $membership->role->canOpenView($staffView)
+                || ($staffView === 'restaurant' && ! $membership->role->canOpenSection($section))) {
+                return redirect($membership->role->homeUrl($membership->restaurant->slug));
             }
         }
     }

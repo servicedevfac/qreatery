@@ -45,7 +45,7 @@ class StoreRestaurantMemberRequest extends FormRequest
             $restaurant = $this->route('restaurant');
             $email = (string) $this->input('email');
 
-            if ($restaurant->memberships()->whereHas('user', fn ($query) => $query->where('email', $email))->exists()) {
+            if ($restaurant->memberships()->where('is_active', true)->whereHas('user', fn ($query) => $query->where('email', $email))->exists()) {
                 $validator->errors()->add('email', 'Cette personne appartient déjà au restaurant.');
             }
 

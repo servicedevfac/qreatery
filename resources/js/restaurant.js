@@ -1224,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 closeModal('modal-create-member');
-                showToast('Membre "' + name + '" ajouté avec succès !', 'success');
+                showToast('Invitation envoyée à ' + email + ' : le collaborateur crée son compte depuis l\'e-mail reçu.', 'success');
                 setTimeout(function () { window.location.reload(); }, 800);
             } catch (err) {
                 console.error('Erreur membre:', err);
@@ -1245,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var row = document.querySelector('[data-member-row="' + id + '"]');
 
             requireAuth(async function () {
-                if (!confirm('Voulez-vous vraiment révoquer les accès de "' + name + '" ?')) {
+                if (!confirm('Retirer "' + name + '" de l\'équipe ? Ses accès seront révoqués.')) {
                     return;
                 }
 
@@ -1265,7 +1265,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (res.ok) {
-                        showToast('Accès de "' + name + '" révoqué.', 'success');
+                        showToast('"' + name + '" a été retiré de l\'équipe.', 'success');
                         if (row) {
                             row.style.opacity = '0';
                             setTimeout(function () { row.remove(); }, 300);

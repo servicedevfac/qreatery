@@ -59,6 +59,42 @@ enum RestaurantRole: string
     }
 
     /**
+     * Le propriétaire, l'administrateur et le gérant ont accès à tous les espaces de l'établissement.
+     */
+    public function canOpenAllSpaces(): bool
+    {
+        return in_array($this, [self::Owner, self::Admin, self::Manager], true);
+    }
+
+    /**
+     * Espace (gestion, caisse, écran cuisine) que ce rôle peut ouvrir.
+     */
+    public function canOpenView(string $view): bool
+    {
+        if ($this->canOpenAllSpaces()) {
+            return true;
+        }
+
+        return match ($this) {
+            self::Cashier => $view === 'pos',
+            self::Kitchen => $view === 'kds',
+            default => $view === 'restaurant',
+        };
+    }
+
+    /**
+     * Rubrique de l'espace gestion que ce rôle peut ouvrir.
+     */
+    public function canOpenSection(string $section): bool
+    {
+        if ($this->canOpenAllSpaces()) {
+            return true;
+        }
+
+        return in_array($this, [self::Waiter, self::Staff], true) && $section === 'orders';
+    }
+
+    /**
      * Page d'arrivée après connexion.
      */
     public function homeUrl(string $restaurantSlug): string

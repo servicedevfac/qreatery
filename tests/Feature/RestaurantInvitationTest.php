@@ -1,0 +1,202 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Restaurant;
+use App\Models\RestaurantMembership;
+use App\Models\User;
+use App\Notifications\RestaurantInvitationNotification;
+use App\RestaurantRole;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
+use Tests\TestCase;
+
+class RestaurantInvitationTest extends TestCase
+{
+    use LazilyRefreshDatabase;
+
+    public function test_invited_collaborator_creates_account_from_email_and_lands_in_own_space(): void
+    {
+        Notification::fake();
+        [$owner, $restaurant] = $this->ownerContext('chez-awa');
+
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/members", [
+                'name' => 'Koffi Yao',
+                'email' => 'koffi@gmail.com',
+                'role' => 'kitchen',
+            ])
+            ->assertCreated();
+
+        $cook = User::query()->where('email', 'koffi@gmail.com')->firstOrFail();
+        $invitationUrl = null;
+        Notification::assertSentTo($cook, RestaurantInvitationNotification::class, function (RestaurantInvitationNotification $notification) use ($cook, &$invitationUrl): bool {
+            $invitationUrl = $notification->invitationUrl($cook);
+
+            return $notification->token !== null
+                && str_contains($notification->toMail($cook)->subject, $notification->restaurant->name);
+        });
+
+        $this->app['auth']->forgetGuards();
+
+        $this->get($invitationUrl)
+            ->assertOk()
+            ->assertSeeText('Créer mon compte')
+            ->assertSee('koffi@gmail.com');
+
+        $token = basename(parse_url($invitationUrl, PHP_URL_PATH));
+        $this->post('/invitation', [
+            'token' => $token,
+            'email' => 'koffi@gmail.com',
+            'name' => 'Koffi Yao Kouamé',
+            'password' => 'NouveauPass2026',
+            'password_confirmation' => 'NouveauPass2026',
+        ])->assertRedirect('/?view=kds&restaurant=chez-awa');
+
+        $this->assertAuthenticatedAs($cook, 'web');
+        $cook->refresh();
+        $this->assertSame('Koffi Yao Kouamé', $cook->name);
+        $this->assertTrue(Hash::check('NouveauPass2026', $cook->password));
+        $this->assertNotNull($cook->email_verified_at);
+    }
+
+    public function test_invalid_invitation_token_is_rejected(): void
+    {
+        $user = User::factory()->create(['email' => 'awa@gmail.com', 'last_login_at' => null]);
+
+        $this->get('/invitation/jeton-invalide?email=awa@gmail.com')
+            ->assertOk()
+            ->assertSeeText("Lien d'invitation expiré");
+
+        $this->from('/invitation/jeton-invalide?email=awa@gmail.com')
+            ->post('/invitation', [
+                'token' => 'jeton-invalide',
+                'email' => 'awa@gmail.com',
+                'name' => 'Awa',
+                'password' => 'NouveauPass2026',
+                'password_confirmation' => 'NouveauPass2026',
+            ])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+        $this->assertFalse(Hash::check('NouveauPass2026', $user->fresh()->password));
+    }
+
+    public function test_collaborator_who_already_has_an_account_receives_a_login_link(): void
+    {
+        Notification::fake();
+        [$owner, $restaurant] = $this->ownerContext();
+        $existing = User::factory()->create(['email' => 'deja@gmail.com', 'last_login_at' => now()]);
+
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/members", [
+                'name' => 'Déjà Inscrit',
+                'email' => 'deja@gmail.com',
+                'role' => 'cashier',
+            ])
+            ->assertCreated();
+
+        Notification::assertSentTo($existing, RestaurantInvitationNotification::class, fn (RestaurantInvitationNotification $notification) => $notification->token === null);
+    }
+
+    public function test_removed_collaborator_disappears_from_team_and_can_be_invited_again(): void
+    {
+        Notification::fake();
+        [$owner, $restaurant] = $this->ownerContext('equipe-resto');
+        $waiter = User::factory()->create(['name' => 'Serveur Retiré', 'email' => 'serveur@gmail.com']);
+        $membership = RestaurantMembership::factory()->for($restaurant)->for($waiter)->create(['role' => RestaurantRole::Waiter]);
+
+        $this->actingAs($owner)
+            ->deleteJson("/api/v1/restaurants/{$restaurant->id}/members/{$membership->id}")
+            ->assertNoContent();
+
+        $this->actingAs($owner)
+            ->get('/?view=restaurant&section=settings&restaurant=equipe-resto')
+            ->assertOk()
+            ->assertDontSee('serveur@gmail.com');
+
+        $this->actingAs($owner)
+            ->postJson("/api/v1/restaurants/{$restaurant->id}/members", [
+                'name' => 'Serveur Retiré',
+                'email' => 'serveur@gmail.com',
+                'role' => 'cashier',
+            ])
+            ->assertCreated()
+            ->assertJsonPath('data.role', 'cashier');
+
+        $this->assertSame(1, $restaurant->memberships()->where('user_id', $waiter->id)->count());
+        $this->assertTrue($membership->fresh()->is_active);
+        $this->assertTrue($waiter->fresh()->is_active);
+    }
+
+    public function test_collaborators_are_kept_in_their_own_space(): void
+    {
+        [, $restaurant] = $this->ownerContext('espaces-resto');
+        $cashier = $this->memberWithRole($restaurant, RestaurantRole::Cashier);
+        $cook = $this->memberWithRole($restaurant, RestaurantRole::Kitchen);
+        $waiter = $this->memberWithRole($restaurant, RestaurantRole::Waiter);
+
+        $this->actingAs($cashier)
+            ->get('/?view=restaurant&restaurant=espaces-resto')
+            ->assertRedirect('/?view=pos&restaurant=espaces-resto');
+        $this->actingAs($cashier)
+            ->get('/?view=kds&restaurant=espaces-resto')
+            ->assertRedirect('/?view=pos&restaurant=espaces-resto');
+
+        $this->actingAs($cook)
+            ->get('/?view=pos&restaurant=espaces-resto')
+            ->assertRedirect('/?view=kds&restaurant=espaces-resto');
+
+        $this->actingAs($waiter)
+            ->get('/?view=restaurant&section=settings&restaurant=espaces-resto')
+            ->assertRedirect('/?view=restaurant&section=orders&restaurant=espaces-resto');
+        $this->actingAs($waiter)
+            ->get('/?view=restaurant&section=orders&restaurant=espaces-resto')
+            ->assertOk()
+            ->assertDontSeeText('Équipe & Paramètres')
+            ->assertDontSeeText('Rapports & Ventes');
+    }
+
+    public function test_owner_can_open_every_dashboard(): void
+    {
+        [$owner] = $this->ownerContext('tout-voir');
+
+        foreach ([
+            '/?view=restaurant&restaurant=tout-voir',
+            '/?view=restaurant&section=settings&restaurant=tout-voir',
+            '/?view=restaurant&section=reports&restaurant=tout-voir',
+            '/?view=pos&restaurant=tout-voir',
+            '/?view=kds&restaurant=tout-voir',
+        ] as $url) {
+            $this->actingAs($owner)->get($url)->assertOk();
+        }
+
+        $this->actingAs($owner)
+            ->get('/?view=restaurant&restaurant=tout-voir')
+            ->assertSeeText('Équipe & Paramètres')
+            ->assertSeeText('Caisse')
+            ->assertSeeText('Écran cuisine');
+    }
+
+    /** @return array{User, Restaurant} */
+    private function ownerContext(string $slug = 'mon-resto'): array
+    {
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create(['slug' => $slug]);
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+
+        return [$owner, $restaurant];
+    }
+
+    private function memberWithRole(Restaurant $restaurant, RestaurantRole $role): User
+    {
+        $user = User::factory()->create();
+        RestaurantMembership::factory()->for($restaurant)->for($user)->create([
+            'role' => $role,
+            'permissions' => $role->defaultPermissions(),
+        ]);
+
+        return $user;
+    }
+}

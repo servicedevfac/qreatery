@@ -30,16 +30,24 @@
         if ($user->is_platform_admin) {
             $userRoleLabel = 'Super-Admin';
         } else {
-            $membership = $user->restaurantMemberships()->where('is_active', true)->first();
+            $membership = $user->restaurantMemberships()
+                ->where('is_active', true)
+                ->whereHas('restaurant', fn ($query) => $query->where('slug', $currentRestaurantSlug))
+                ->first()
+                ?? $user->restaurantMemberships()->where('is_active', true)->first();
             $userRoleLabel = $membership?->role?->label() ?? \App\RestaurantRole::Owner->label();
         }
     }
+    // Rubriques et postes visibles selon le rôle : le propriétaire voit tout, un collaborateur seulement son espace.
+    $memberRole = isset($membership) ? $membership?->role : null;
+    $canOpenSection = fn (string $section): bool => $memberRole === null || $memberRole->canOpenSection($section);
+    $canOpenView = fn (string $view): bool => $memberRole === null || $memberRole->canOpenView($view);
 @endphp
     <!-- Barre latérale / Sidebar -->
     <aside id="admin-sidebar" class="w-64 bg-white dark:bg-brand-dark-card border-r border-gray-200 dark:border-brand-dark-border flex flex-col shrink-0 transition-transform duration-200 z-30 fixed inset-y-0 left-0 -translate-x-full md:relative md:translate-x-0">
         <!-- Logo / Marque -->
         <div class="h-16 px-5 border-b border-gray-200 dark:border-brand-dark-border flex items-center justify-between">
-            <a href="{{ $queryResto }}&section=dashboard" class="flex items-center gap-2.5 font-bold text-lg text-brand-text dark:text-white">
+            <a href="{{ $queryResto }}&section={{ $canOpenSection('dashboard') ? 'dashboard' : 'orders' }}" class="flex items-center gap-2.5 font-bold text-lg text-brand-text dark:text-white">
                 <span class="w-8 h-8 rounded-brand bg-brand-orange text-white flex items-center justify-center font-black text-base shadow-sm">
                     Q
                 </span>
@@ -62,54 +70,71 @@
                 Activité
             </div>
 
+            @if($canOpenSection('dashboard'))
             <!-- Tableau de bord -->
             <a href="{{ $queryResto }}&section=dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-semibold transition-colors {{ $activeSection === 'dashboard' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'dashboard' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 <span>Tableau de bord</span>
             </a>
+            @endif
 
+            @if($canOpenSection('orders'))
             <!-- Commandes -->
             <a href="{{ $queryResto }}&section=orders" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'orders' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'orders' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
                 <span>Commandes</span>
             </a>
+            @endif
 
+            @if($canOpenSection('reports'))
             <!-- Rapports & Ventes -->
             <a href="{{ $queryResto }}&section=reports" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'reports' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'reports' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 <span>Rapports &amp; Ventes</span>
             </a>
+            @endif
 
+            @if($canOpenSection('menu'))
             <div class="pt-4 pb-1 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Carte
             </div>
+            @endif
 
+            @if($canOpenSection('menu'))
             <!-- Menu & Produits -->
             <a href="{{ $queryResto }}&section=menu" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'menu' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'menu' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                 <span>Menu &amp; Produits</span>
             </a>
+            @endif
 
+            @if($canOpenSection('tables') || $canOpenSection('settings'))
             <div class="pt-4 pb-1 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Établissement
             </div>
+            @endif
 
+            @if($canOpenSection('tables'))
             <!-- Tables & QR Codes -->
             <a href="{{ $queryResto }}&section=tables" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'tables' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'tables' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                 <span>Tables &amp; QR Codes</span>
             </a>
+            @endif
 
+            @if($canOpenSection('settings'))
             <!-- Équipe & Paramètres -->
             <a href="{{ $queryResto }}&section=settings" class="flex items-center gap-3 px-3 py-2.5 rounded-brand text-sm font-medium transition-colors {{ $activeSection === 'settings' ? 'text-brand-orange bg-brand-light dark:bg-brand-orange/10 font-bold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark' }}">
                 <svg class="w-5 h-5 {{ $activeSection === 'settings' ? 'text-brand-orange' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 <span>Équipe &amp; Paramètres</span>
             </a>
+            @endif
 
             <div class="pt-4 pb-1 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Postes Opérationnels
             </div>
 
+            @if($canOpenView('pos'))
             <!-- Caisse POS -->
             <a href="/?view=pos&restaurant={{ $currentRestaurantSlug }}" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-brand text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark transition-colors group">
                 <div class="flex items-center gap-3">
@@ -118,7 +143,9 @@
                 </div>
                 <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>
+            @endif
 
+            @if($canOpenView('kds'))
             <!-- Écran Cuisine KDS -->
             <a href="/?view=kds&restaurant={{ $currentRestaurantSlug }}" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-brand text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark transition-colors group">
                 <div class="flex items-center gap-3">
@@ -127,6 +154,7 @@
                 </div>
                 <span class="text-[12px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 font-mono">↗</span>
             </a>
+            @endif
 
             <!-- Menu Public Client -->
             <a href="/?restaurant={{ $currentRestaurantSlug }}" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-brand text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-brand-dark transition-colors group">
