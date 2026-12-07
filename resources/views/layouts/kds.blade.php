@@ -95,6 +95,7 @@
         <!-- Droite : Son et Horloge KDS -->
         <div class="flex items-center gap-3">
             @include('partials.theme-toggle')
+            @include('partials.logout-button')
             <button
                 type="button"
                 id="kds-audio-toggle"

@@ -80,6 +80,7 @@
         <!-- Droite : Actions rapides & Horloge -->
         <div class="flex items-center gap-3">
             @include('partials.theme-toggle')
+            @include('partials.logout-button')
             @if(isset($headerActions))
                 {{ $headerActions }}
             @endif
