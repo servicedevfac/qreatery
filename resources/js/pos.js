@@ -1183,7 +1183,7 @@ import { productVisualHtml } from './product-visual.js';
 
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-            const res = await fetch(`/api/v1/public/restaurants/${encodeURIComponent(state.restaurantSlug)}/orders`, {
+            const sendOrder = () => fetch(`/api/v1/public/restaurants/${encodeURIComponent(state.restaurantSlug)}/orders`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1193,7 +1193,22 @@ import { productVisualHtml } from './product-visual.js';
                 body: JSON.stringify(payload),
             });
 
-            const data = await res.json();
+            let res = await sendOrder();
+            let data = await res.json();
+
+            // Table déjà occupée par une commande en cours : le caissier confirme avant d'en ajouter une autre.
+            if (res.status === 409 && data.code === 'table_has_active_order') {
+                const tableLabel = state.tables.find(table => table.qrToken === state.selectedTableQrToken)?.label;
+                const tableName = tableLabel && /^\d+$/.test(String(tableLabel)) ? `Table ${tableLabel}` : tableLabel;
+                const question = (tableName ? `${tableName} : ` : '') + data.message;
+                if (!window.confirm(question)) {
+                    window.showToast('Commande non envoyée : la table a déjà une commande en cours.', 'warning', 4000);
+                    return null;
+                }
+                payload.confirm_shared_table = true;
+                res = await sendOrder();
+                data = await res.json();
+            }
 
             if (!res.ok) {
                 let errorMsg = data.message || 'Impossible de créer la commande.';

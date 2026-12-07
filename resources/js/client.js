@@ -1031,7 +1031,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 `;
             }
 
-            const response = await fetch(`/api/v1/public/restaurants/${encodeURIComponent(state.restaurantSlug)}/orders`, {
+            const sendOrder = () => fetch(`/api/v1/public/restaurants/${encodeURIComponent(state.restaurantSlug)}/orders`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1041,7 +1041,22 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 body: JSON.stringify(payload),
             });
 
-            const data = await response.json();
+            let response = await sendOrder();
+            let data = await response.json();
+
+            // Une commande est déjà en cours sur cette table : on demande confirmation avant d'en ajouter une autre.
+            if (response.status === 409 && data.code === 'table_has_active_order') {
+                if (!window.confirm(data.message)) {
+                    if (errorBox) {
+                        errorBox.innerHTML = 'Commande non envoyée : une commande est déjà en cours sur cette table. Votre panier est conservé.';
+                        errorBox.classList.remove('hidden');
+                    }
+                    return;
+                }
+                payload.confirm_shared_table = true;
+                response = await sendOrder();
+                data = await response.json();
+            }
 
             if (!response.ok) {
                 let errorMessage = 'Une erreur est survenue lors de la validation.';

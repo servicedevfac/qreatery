@@ -116,4 +116,61 @@ class PublicOrderControllerTest extends TestCase
             'items' => [['product_id' => $product->id, 'quantity' => 1]],
         ])->assertCreated();
     }
+
+    public function test_second_order_on_a_table_with_an_active_order_asks_for_confirmation(): void
+    {
+        Event::fake([OrderCreated::class]);
+        [$qrCode, $product] = $this->tableContext('table-occupee');
+        $order = fn (array $extra = []) => $this->postJson('/api/v1/public/restaurants/table-occupee/orders', [
+            'mode' => 'dine_in',
+            'qr_token' => $qrCode->token,
+            'items' => [['product_id' => $product->id, 'quantity' => 1]],
+            ...$extra,
+        ]);
+
+        $order()->assertCreated();
+
+        $order()
+            ->assertStatus(409)
+            ->assertJsonPath('code', 'table_has_active_order')
+            ->assertJsonPath('active_orders_count', 1)
+            ->assertJsonPath('message', 'Cette table a déjà une commande en cours. Voulez-vous passer une nouvelle commande en plus ?');
+        $this->assertSame(1, $qrCode->restaurant->orders()->count());
+
+        $order(['confirm_shared_table' => true])->assertCreated();
+        $this->assertSame(2, $qrCode->restaurant->orders()->count());
+    }
+
+    public function test_table_whose_orders_are_finished_takes_a_new_order_without_warning(): void
+    {
+        Event::fake([OrderCreated::class]);
+        [$qrCode, $product] = $this->tableContext('table-liberee');
+        $payload = [
+            'mode' => 'dine_in',
+            'qr_token' => $qrCode->token,
+            'items' => [['product_id' => $product->id, 'quantity' => 1]],
+        ];
+
+        $this->postJson('/api/v1/public/restaurants/table-liberee/orders', $payload)->assertCreated();
+        $qrCode->restaurant->orders()->update(['preparation_status' => 'completed']);
+
+        $this->postJson('/api/v1/public/restaurants/table-liberee/orders', $payload)->assertCreated();
+    }
+
+    /** @return array{QrCode, Product} */
+    private function tableContext(string $slug): array
+    {
+        $restaurant = Restaurant::factory()->create([
+            'slug' => $slug,
+            'settings' => ['order_modes' => ['dine_in', 'takeaway']],
+        ]);
+        $table = RestaurantTable::factory()->for($restaurant)->create();
+        $qrCode = QrCode::factory()->for($restaurant)->create([
+            'restaurant_table_id' => $table->id,
+            'type' => 'table',
+        ]);
+        $product = Product::factory()->for($restaurant)->create(['price_minor' => 1000]);
+
+        return [$qrCode, $product];
+    }
 }

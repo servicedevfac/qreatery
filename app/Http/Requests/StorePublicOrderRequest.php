@@ -36,6 +36,7 @@ class StorePublicOrderRequest extends FormRequest
             'items.*.option_ids' => ['sometimes', 'array', 'max:50'],
             'items.*.option_ids.*' => ['integer', 'distinct'],
             'items.*.instructions' => ['nullable', 'string', 'max:1000'],
+            'confirm_shared_table' => ['sometimes', 'boolean'],
         ];
     }
 }

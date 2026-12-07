@@ -39,17 +39,34 @@ class ProductionDataProtectionTest extends TestCase
         $this->assertDatabaseMissing('users', ['email' => 'owner@repos.test']);
     }
 
-    public function test_seeding_with_flag_adds_demo_but_never_deletes_real_restaurants(): void
+    public function test_seeding_locally_adds_demo_but_never_deletes_real_restaurants(): void
     {
         $restaurant = $this->realRestaurant();
-        $this->app['env'] = 'production';
-        config(['qreatery.seed_demo' => true]);
+        $this->app['env'] = 'local';
 
         $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
 
         $this->assertModelExists($restaurant);
         $this->assertDatabaseHas('restaurant_memberships', ['restaurant_id' => $restaurant->id, 'role' => 'owner']);
         $this->assertDatabaseHas('restaurants', ['slug' => 'restaurant-repos']);
+    }
+
+    public function test_production_seeding_never_restores_deleted_demo_data_even_with_legacy_flag(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $restaurant = $this->realRestaurant();
+        $this->artisan('qreatery:remove-demo-data', ['--force' => true])->assertSuccessful();
+        $this->assertDatabaseMissing('restaurants', ['slug' => 'restaurant-repos']);
+
+        $this->app['env'] = 'production';
+        config(['qreatery.seed_demo' => true]);
+
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $this->assertModelExists($restaurant);
+        $this->assertDatabaseMissing('restaurants', ['slug' => 'restaurant-repos']);
+        $this->assertDatabaseHas('restaurant_memberships', ['restaurant_id' => $restaurant->id, 'role' => 'owner']);
     }
 
     public function test_remove_demo_data_deletes_only_demo_restaurant_and_accounts(): void
