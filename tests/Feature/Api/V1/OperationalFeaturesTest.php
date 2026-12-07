@@ -165,7 +165,7 @@ class OperationalFeaturesTest extends TestCase
             && $event->fromStatus === 'served');
     }
 
-    public function test_cannot_close_table_with_unpaid_orders_unless_forced(): void
+    public function test_cannot_close_table_with_unpaid_orders_even_when_forced(): void
     {
         $owner = User::factory()->create();
         $restaurant = Restaurant::factory()->create();
@@ -184,12 +184,40 @@ class OperationalFeaturesTest extends TestCase
             ->assertJsonPath('unpaid_orders_count', 1);
         $this->assertTrue($table->fresh()->is_occupied);
 
-        // Succeed with force
+        // Une confirmation ne permet pas de contourner un impayé.
         $this->actingAs($owner)
             ->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close", ['force' => true])
-            ->assertOk()
-            ->assertJsonPath('orders_completed', 1);
-        $this->assertFalse($table->fresh()->is_occupied);
+            ->assertUnprocessable()
+            ->assertJsonPath('unpaid_orders_count', 1);
+        $this->assertTrue($table->fresh()->is_occupied);
+    }
+
+    public function test_full_payment_allows_releasing_a_table_without_waiting_for_preparation(): void
+    {
+        Event::fake([OrderStatusUpdated::class, RestaurantTableReleased::class]);
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+
+        foreach (['pending', 'preparing'] as $status) {
+            $table = RestaurantTable::factory()->for($restaurant)->create(['is_occupied' => true]);
+            $order = Order::factory()->for($restaurant)->for($table)->create([
+                'preparation_status' => $status, 'payment_status' => 'unpaid', 'total_minor' => 5000, 'subtotal_minor' => 5000,
+            ]);
+            $this->actingAs($owner)->postJson("/api/v1/restaurants/{$restaurant->id}/orders/{$order->id}/payments", [
+                'amount_minor' => 2000, 'method' => 'cash', 'idempotency_key' => 'release-partial-'.$order->id,
+            ])->assertCreated();
+            $this->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close")->assertUnprocessable();
+            $this->assertTrue($table->fresh()->is_occupied);
+
+            $this->postJson("/api/v1/restaurants/{$restaurant->id}/orders/{$order->id}/payments", [
+                'amount_minor' => 3000, 'method' => 'cash', 'idempotency_key' => 'release-balance-'.$order->id,
+            ])->assertCreated();
+            $this->assertSame($status, $order->fresh()->preparation_status);
+            $this->postJson("/api/v1/restaurants/{$restaurant->id}/tables/{$table->id}/close")->assertOk();
+            $this->assertFalse($table->fresh()->is_occupied);
+            $this->assertSame('paid', $order->fresh()->payment_status);
+        }
     }
 
     public function test_completed_paid_order_keeps_table_occupied_until_waiter_releases_it(): void

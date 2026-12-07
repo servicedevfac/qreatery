@@ -44,22 +44,21 @@ class RestaurantTableSessionController extends Controller
         Gate::authorize('releaseTables', $restaurant);
 
         $request->validate(['force' => ['sometimes', 'boolean']]);
-        $force = $request->boolean('force');
 
         $unpaidOrders = $restaurantTable->orders()
             ->where('payment_status', '!=', 'paid')
             ->whereNotIn('preparation_status', ['cancelled', 'rejected'])
             ->get();
 
-        if ($unpaidOrders->isNotEmpty() && ! $force) {
+        if ($unpaidOrders->isNotEmpty()) {
             return response()->json([
-                'message' => 'Impossible de clôturer la table : des commandes ne sont pas encore réglées.',
+                'message' => 'Réglez les commandes '.$unpaidOrders->pluck('number')->implode(', ').' avant de libérer cette table. Leur préparation ne bloque pas la libération après paiement.',
                 'unpaid_orders_count' => $unpaidOrders->count(),
                 'unpaid_orders' => $unpaidOrders->pluck('number'),
             ], 422);
         }
 
-        $closedCount = $closeTable->handle($restaurantTable, $request->user(), $force);
+        $closedCount = $closeTable->handle($restaurantTable, $request->user());
 
         return response()->json([
             'message' => 'Table '.$restaurantTable->label.' clôturée avec succès.',

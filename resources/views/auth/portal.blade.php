@@ -103,9 +103,6 @@
                         <label for="portal-password" class="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                             Mot de passe
                         </label>
-                        <button type="button" id="btn-toggle-password" class="text-[13px] text-brand-orange hover:underline">
-                            Afficher
-                        </button>
                     </div>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-xs">
@@ -118,8 +115,9 @@
                             required
                             autocomplete="current-password"
                             placeholder="••••••••"
-                            class="w-full pl-9 pr-3.5 py-2.5 bg-gray-50 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand text-brand-text dark:text-white text-sm focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition-colors"
+                            class="w-full pl-9 py-2.5 bg-gray-50 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand text-brand-text dark:text-white text-sm focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition-colors pr-12"
                         >
+                        <x-password-toggle target="portal-password" />
                     </div>
                 </div>
 
@@ -163,16 +161,6 @@
             const submitBtn = document.getElementById('btn-portal-submit');
             const submitText = document.getElementById('portal-submit-text');
             const alertBox = document.getElementById('portal-ajax-alert');
-            const togglePasswordBtn = document.getElementById('btn-toggle-password');
-
-            // Basculer l'affichage du mot de passe
-            if (togglePasswordBtn && passwordInput) {
-                togglePasswordBtn.addEventListener('click', function () {
-                    const isPassword = passwordInput.getAttribute('type') === 'password';
-                    passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-                    togglePasswordBtn.textContent = isPassword ? 'Masquer' : 'Afficher';
-                });
-            }
 
             // Soumission asynchrone pour feedback et routage ultra-rapide
             if (form) {

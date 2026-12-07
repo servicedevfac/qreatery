@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api\V1;
 
+use App\Actions\CreateOrderAction;
 use App\Events\OrderCreated;
 use App\Models\Option;
 use App\Models\OptionGroup;
@@ -12,6 +13,7 @@ use App\Models\Restaurant;
 use App\Models\RestaurantTable;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class PublicOrderControllerTest extends TestCase
@@ -130,6 +132,7 @@ class PublicOrderControllerTest extends TestCase
         ]);
 
         $order()->assertCreated();
+        $qrCode->restaurant->orders()->update(['payment_status' => 'paid']);
 
         $order()
             ->assertStatus(409)
@@ -153,9 +156,41 @@ class PublicOrderControllerTest extends TestCase
         ];
 
         $this->postJson('/api/v1/public/restaurants/table-liberee/orders', $payload)->assertCreated();
-        $qrCode->restaurant->orders()->update(['preparation_status' => 'completed']);
+        $qrCode->restaurant->orders()->update(['preparation_status' => 'completed', 'payment_status' => 'paid']);
 
         $this->postJson('/api/v1/public/restaurants/table-liberee/orders', $payload)->assertCreated();
+    }
+
+    public function test_unpaid_or_partially_paid_order_blocks_new_orders_even_when_confirmed_or_completed(): void
+    {
+        Event::fake([OrderCreated::class]);
+        [$qrCode, $product] = $this->tableContext('table-impayee');
+        $payload = ['mode' => 'dine_in', 'qr_token' => $qrCode->token, 'items' => [['product_id' => $product->id, 'quantity' => 1]]];
+        $this->postJson('/api/v1/public/restaurants/table-impayee/orders', $payload)->assertCreated();
+
+        foreach (['unpaid', 'partially_paid'] as $paymentStatus) {
+            $qrCode->restaurant->orders()->update(['payment_status' => $paymentStatus, 'preparation_status' => 'completed']);
+            $this->postJson('/api/v1/public/restaurants/table-impayee/orders', [...$payload, 'confirm_shared_table' => true])
+                ->assertConflict()->assertJsonPath('code', 'table_has_unpaid_order')->assertJsonPath('unpaid_orders_count', 1);
+            $this->assertSame(1, $qrCode->restaurant->orders()->count());
+        }
+    }
+
+    public function test_order_creation_itself_rechecks_unpaid_orders_under_the_table_lock(): void
+    {
+        Event::fake([OrderCreated::class]);
+        [$qrCode, $product] = $this->tableContext('table-verrouillee');
+        $payload = ['mode' => 'dine_in', 'qr_token' => $qrCode->token, 'items' => [['product_id' => $product->id, 'quantity' => 1]]];
+        $action = app(CreateOrderAction::class);
+        $action->handle($qrCode->restaurant, $payload);
+
+        try {
+            $action->handle($qrCode->restaurant, $payload);
+            $this->fail('Une seconde commande impayée ne doit pas être créée.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('qr_token', $exception->errors());
+        }
+        $this->assertSame(1, $qrCode->restaurant->orders()->count());
     }
 
     /** @return array{QrCode, Product} */

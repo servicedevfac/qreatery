@@ -55,6 +55,8 @@ class RestaurantInvitationTest extends TestCase
         $secondToken = $links->create($user, $restaurant);
         $this->travel(7 * 24 * 60 - 1)->minutes();
         $this->get('/invitation/'.$token)->assertOk()->assertSeeText('Créer mon compte');
+        $this->get('/invitation/'.$token)->assertSee('aria-controls="invitation-password"', false)
+            ->assertSee('aria-controls="invitation-password-confirmation"', false);
 
         $this->post('/invitation', [
             'token' => $token, 'email' => $user->email, 'name' => $user->name,

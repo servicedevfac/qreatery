@@ -36,6 +36,9 @@ class CreateOrderAction
         $order = DB::transaction(function () use ($restaurant, $data, $restaurantTableId, $preparedItems, $subtotalMinor, $taxMinor, $serviceFeeMinor): Order {
             if ($restaurantTableId !== null) {
                 $table = $restaurant->restaurantTables()->lockForUpdate()->findOrFail($restaurantTableId);
+                if ($table->orders()->where('payment_status', '!=', 'paid')->whereNotIn('preparation_status', ['cancelled', 'rejected'])->exists()) {
+                    throw ValidationException::withMessages(['qr_token' => 'Cette table a une commande impayée. Réglez-la avant de passer une nouvelle commande.']);
+                }
                 $table->update(['is_occupied' => true]);
             }
 
