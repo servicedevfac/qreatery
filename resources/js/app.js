@@ -90,6 +90,21 @@ window.closeModal = window.closeModal || function(id) {
 };
 
 document.addEventListener('click', function(e) {
+    var passwordToggle = e.target.closest('[data-password-toggle]');
+    if (passwordToggle) {
+        var input = document.getElementById(passwordToggle.getAttribute('aria-controls'));
+        if (!input) return;
+        var showPassword = input.type === 'password';
+        input.type = showPassword ? 'text' : 'password';
+        var label = showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe';
+        passwordToggle.setAttribute('aria-pressed', String(showPassword));
+        passwordToggle.setAttribute('aria-label', label);
+        passwordToggle.title = label;
+        passwordToggle.querySelector('[data-eye-show]').classList.toggle('hidden', showPassword);
+        passwordToggle.querySelector('[data-eye-hide]').classList.toggle('hidden', !showPassword);
+        return;
+    }
+
     var targetClose = e.target.closest('[data-modal-close]');
     if (targetClose) {
         var modalId = targetClose.getAttribute('data-modal-close');

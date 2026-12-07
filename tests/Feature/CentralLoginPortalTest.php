@@ -21,7 +21,9 @@ class CentralLoginPortalTest extends TestCase
             ->assertSee('Connexion à votre espace')
             ->assertSee('Adresse Email')
             ->assertSee('Mot de passe')
-            ->assertSee('Se connecter');
+            ->assertSee('Se connecter')
+            ->assertSee('data-password-toggle', false)
+            ->assertSee('aria-controls="portal-password"', false);
     }
 
     public function test_super_admin_is_redirected_to_super_admin_portal(): void

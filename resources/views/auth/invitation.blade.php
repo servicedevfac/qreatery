@@ -80,15 +80,21 @@
 
                 <div class="space-y-1.5">
                     <label for="invitation-password" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Mot de passe</label>
-                    <input id="invitation-password" type="password" name="password" required autocomplete="new-password"
-                        class="w-full px-3 py-2.5 text-base bg-white dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand focus:ring-1 focus:ring-brand-orange focus:border-brand-orange">
+                    <div class="relative">
+                        <input id="invitation-password" type="password" name="password" required autocomplete="new-password"
+                            class="w-full px-3 py-2.5 text-base bg-white dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand focus:ring-1 focus:ring-brand-orange focus:border-brand-orange pr-12">
+                        <x-password-toggle target="invitation-password" />
+                    </div>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Au moins 8 caractères, avec majuscules, minuscules et chiffres.</p>
                 </div>
 
                 <div class="space-y-1.5">
                     <label for="invitation-password-confirmation" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Confirmer le mot de passe</label>
-                    <input id="invitation-password-confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
-                        class="w-full px-3 py-2.5 text-base bg-white dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand focus:ring-1 focus:ring-brand-orange focus:border-brand-orange">
+                    <div class="relative">
+                        <input id="invitation-password-confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                            class="w-full px-3 py-2.5 text-base bg-white dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand focus:ring-1 focus:ring-brand-orange focus:border-brand-orange pr-12">
+                        <x-password-toggle target="invitation-password-confirmation" />
+                    </div>
                 </div>
 
                 <button type="submit" class="w-full inline-flex items-center justify-center min-h-11 px-4 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-base font-bold rounded-brand transition-colors shadow-sm">

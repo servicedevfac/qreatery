@@ -39,13 +39,16 @@
                     <label for="owner-password" class="text-xs font-bold text-gray-700 dark:text-gray-300 block mb-1">
                         Mot de passe
                     </label>
-                    <input
-                        type="password"
-                        id="owner-password"
-                        placeholder="••••••••"
-                        required
-                        class="w-full text-xs p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange"
-                    />
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="owner-password"
+                            placeholder="••••••••"
+                            required
+                            class="w-full text-xs p-2.5 rounded-brand border border-gray-300 dark:border-brand-dark-border bg-gray-50 dark:bg-brand-dark text-brand-text dark:text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange pr-12"
+                            />
+                        <x-password-toggle target="owner-password" />
+                    </div>
                 </div>
 
                 <button

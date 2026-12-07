@@ -23,14 +23,17 @@
             <label for="pos-auth-password" class="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider block">
                 Mot de passe
             </label>
-            <input
-                type="password"
-                id="pos-auth-password"
-                required
-                autocomplete="current-password"
-                placeholder="••••••••"
-                class="w-full px-3 py-2 bg-gray-50 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand text-brand-text dark:text-white text-sm focus-ring placeholder-gray-500"
-            >
+            <div class="relative">
+                <input
+                    type="password"
+                    id="pos-auth-password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="••••••••"
+                    class="w-full px-3 py-2 bg-gray-50 dark:bg-brand-dark border border-gray-300 dark:border-brand-dark-border rounded-brand text-brand-text dark:text-white text-sm focus-ring placeholder-gray-500 pr-12"
+                    >
+                <x-password-toggle target="pos-auth-password" />
+            </div>
         </div>
 
         <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-200 dark:border-brand-dark-border">
