@@ -11,6 +11,7 @@ use App\Http\Requests\UpdateRestaurantMemberRequest;
 use App\Http\Resources\RestaurantMembershipResource;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
+use App\Notifications\RestaurantInvitationNotification;
 use App\RestaurantRole;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -47,7 +48,7 @@ class RestaurantMemberController extends Controller
             'role' => $membership->role->value,
             'permissions' => $membership->permissions,
         ]);
-        Password::sendResetLink(['email' => $membership->user->email]);
+        $this->sendInvitation($membership, $request->user()->name);
 
         return (new RestaurantMembershipResource($membership))
             ->response()
@@ -131,6 +132,25 @@ class RestaurantMemberController extends Controller
         ]);
 
         return new RestaurantMembershipResource($membership->refresh()->load('user'));
+    }
+
+    /**
+     * Envoie l'e-mail d'invitation : un collaborateur qui ne s'est jamais connecté reçoit
+     * un lien pour créer son mot de passe, les autres un simple lien de connexion.
+     */
+    private function sendInvitation(RestaurantMembership $membership, string $inviterName): void
+    {
+        $user = $membership->user;
+        $token = $user->last_login_at === null
+            ? Password::broker('invitations')->createToken($user)
+            : null;
+
+        $user->notify(new RestaurantInvitationNotification(
+            $membership->restaurant,
+            $membership->role,
+            $inviterName,
+            $token,
+        ));
     }
 
     private function ensureBelongsToRestaurant(Restaurant $restaurant, RestaurantMembership $membership): void

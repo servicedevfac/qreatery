@@ -103,7 +103,8 @@ class RestaurantPanelDataService
     public function getSettingsData(Restaurant $restaurant): array
     {
         return [
-            'memberships' => $restaurant->memberships()->with('user')->get(),
+            // Un membre retiré de l'équipe (accès révoqués) n'est plus affiché.
+            'memberships' => $restaurant->memberships()->where('is_active', true)->with('user')->get(),
             'openingHours' => $restaurant->openingHours()->orderBy('day_of_week')->get(),
             'subscription' => $restaurant->subscriptions()->latest('id')->with('plan')->first(),
             'displayEmail' => $restaurant->email,

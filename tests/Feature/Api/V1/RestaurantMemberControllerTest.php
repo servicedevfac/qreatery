@@ -5,8 +5,8 @@ namespace Tests\Feature\Api\V1;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
 use App\Models\User;
+use App\Notifications\RestaurantInvitationNotification;
 use App\RestaurantRole;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -29,7 +29,7 @@ class RestaurantMemberControllerTest extends TestCase
 
         $create->assertCreated()->assertJsonPath('data.user.email', 'moussa@example.com');
         $member = RestaurantMembership::findOrFail($create->json('data.id'));
-        Notification::assertSentTo($member->user, ResetPassword::class);
+        Notification::assertSentTo($member->user, RestaurantInvitationNotification::class, fn (RestaurantInvitationNotification $notification) => $notification->token !== null);
 
         $this->actingAs($owner)->patchJson("/api/v1/restaurants/{$restaurant->id}/members/{$member->id}", [
             'role' => RestaurantRole::Cashier->value,

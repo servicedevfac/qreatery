@@ -26,13 +26,16 @@ class CreateRestaurantMemberAction
 
             $role = RestaurantRole::from($data['role']);
 
-            return $restaurant->memberships()->create([
-                'user_id' => $user->id,
+            // Un ancien membre retiré de l'équipe puis réinvité retrouve sa fiche, avec son nouveau rôle.
+            $membership = $restaurant->memberships()->firstOrNew(['user_id' => $user->id]);
+            $membership->fill([
                 'role' => $role,
                 // Sans droits précisés, le membre reçoit ceux de son rôle (ex. Cuisine : voir et traiter les commandes).
                 'permissions' => ($data['permissions'] ?? []) ?: $role->defaultPermissions(),
                 'is_active' => true,
-            ])->load('user');
+            ])->save();
+
+            return $membership->load('user');
         });
     }
 }
