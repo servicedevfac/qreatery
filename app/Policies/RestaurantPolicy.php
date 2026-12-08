@@ -110,6 +110,20 @@ class RestaurantPolicy
             : Response::deny('Seul le propriétaire ou le serveur peut libérer une table.');
     }
 
+    public function transitionOrderStatus(User $user, Restaurant $restaurant, string $status): Response
+    {
+        $permission = $this->manageOrders($user, $restaurant);
+        if ($permission->denied()) {
+            return $permission;
+        }
+
+        $membership = $this->activeMembership($user, $restaurant);
+
+        return in_array($status, $membership?->role->allowedOrderStatuses() ?? [], true)
+            ? Response::allow()
+            : Response::deny('Votre rôle ne permet pas cette étape de la commande.');
+    }
+
     public function managePayments(User $user, Restaurant $restaurant): Response
     {
         return $this->authorizeCapability($user, $restaurant, RestaurantPermission::PaymentsManage, 'gérer les paiements');

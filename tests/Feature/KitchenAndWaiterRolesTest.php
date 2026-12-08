@@ -30,8 +30,7 @@ class KitchenAndWaiterRolesTest extends TestCase
             $this->actingAs($user)->get($role->homeUrl($restaurant->slug))
                 ->assertOk()
                 ->assertSee('data-theme-toggle', false)
-                ->assertSeeText('Blanc')
-                ->assertSeeText('Bleu nuit')
+                ->assertSee('aria-label="Changer le thème entre blanc et bleu nuit"', false)
                 ->assertSeeText('Déconnexion')
                 ->assertSee('method="POST" action="'.route('logout').'"', false);
 

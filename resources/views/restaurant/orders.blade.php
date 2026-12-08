@@ -214,6 +214,7 @@
 
                             <!-- Actions -->
                             <td class="p-3.5 text-right whitespace-nowrap">
+                                @include('restaurant.partials.order-step', ['order' => $order])
                                 <button type="button" class="btn-view-order px-2.5 py-1 text-xs font-semibold text-brand-orange hover:bg-brand-orange/10 rounded transition-colors" data-id="{{ $order->id }}">
                                     Détails →
                                 </button>

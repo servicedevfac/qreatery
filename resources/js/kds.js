@@ -1,4 +1,5 @@
 import { createRealtimeClient } from './realtime.js';
+import { allowedOrderStatuses } from './order-actions.js';
 
 (function () {
     'use strict';
@@ -517,6 +518,20 @@ import { createRealtimeClient } from './realtime.js';
 
     // Rendu des boutons d'action KDS selon la colonne
     function renderOrderActions(order) {
+        const template = document.createElement('template');
+        template.innerHTML = renderAllOrderActions(order);
+        template.content.querySelectorAll('[data-transition-status]').forEach(button => {
+            const status = button.dataset.transitionStatus;
+            if (!allowedOrderStatuses(state.restaurantId).includes(status)) {
+                button.remove();
+            } else if (!['rejected', 'cancelled'].includes(status)) {
+                button.classList.add('order-step-alarm');
+            }
+        });
+        return template.innerHTML;
+    }
+
+    function renderAllOrderActions(order) {
         const s = order.preparation_status;
 
         if (s === 'pending') {
@@ -819,7 +834,7 @@ import { createRealtimeClient } from './realtime.js';
             window.showToast('Connexion réussie', 'success', 2000);
 
             // Relancer l'init KDS
-            await initKds();
+            window.location.reload();
         } catch (error) {
             if (errorBox) {
                 errorBox.textContent = 'Erreur réseau lors de la tentative de connexion.';

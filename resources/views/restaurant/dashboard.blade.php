@@ -166,7 +166,8 @@
 
             <div class="divide-y divide-gray-100 dark:divide-brand-dark-border">
                 @forelse($recentOrders as $order)
-                    <a href="?view=restaurant&section=orders&restaurant={{ $restaurant->slug }}&order={{ $order->id }}" aria-label="Ouvrir la commande {{ $order->number }}" class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 focus-visible:outline-2 focus-visible:outline-brand-orange focus-visible:outline-offset-[-2px] transition-colors">
+                    <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-gray-50 dark:hover:bg-brand-dark/50 transition-colors">
+                    <a href="?view=restaurant&section=orders&restaurant={{ $restaurant->slug }}&order={{ $order->id }}" aria-label="Ouvrir la commande {{ $order->number }}" class="flex flex-1 items-center justify-between gap-4 min-w-0 focus-visible:outline-2 focus-visible:outline-brand-orange">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="w-9 h-9 rounded-brand bg-gray-100 dark:bg-brand-dark text-gray-700 dark:text-gray-300 flex items-center justify-center font-mono text-xs font-bold shrink-0">
                                 #{{ substr($order->number, -4) }}
@@ -219,6 +220,8 @@
                             </span>
                         </div>
                     </a>
+                    @include('restaurant.partials.order-step', ['order' => $order])
+                    </div>
                 @empty
                     <div class="p-8 text-center text-gray-400 text-sm">
                         Aucune commande enregistrée aujourd'hui.

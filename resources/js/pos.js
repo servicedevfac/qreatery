@@ -1,5 +1,6 @@
 import { createRealtimeClient } from './realtime.js';
 import { productVisualHtml } from './product-visual.js';
+import { advanceOrder, renderOrderStep } from './order-actions.js';
 
 (function () {
     'use strict';
@@ -1643,6 +1644,7 @@ import { productVisualHtml } from './product-visual.js';
                     </span>
                 </td>
                 <td class="p-3 text-right space-x-1">
+                    ${renderOrderStep(order, state.restaurantId)}
                     ${isUnpaid ? `
                         <button type="button" class="btn-pos-pay-row px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs focus-ring">
                             Encaisser
@@ -1656,6 +1658,18 @@ import { productVisualHtml } from './product-visual.js';
             `;
 
             const payBtn = tr.querySelector('.btn-pos-pay-row');
+            const stepBtn = tr.querySelector('.btn-advance-order');
+            if (stepBtn) {
+                stepBtn.addEventListener('click', async () => {
+                    try {
+                        if (await advanceOrder(stepBtn, state.restaurantId, document.querySelector('meta[name="csrf-token"]')?.content || '')) {
+                            await fetchOrdersHistory();
+                        }
+                    } catch (error) {
+                        window.showToast(error.message, 'error');
+                    }
+                });
+            }
             if (payBtn) {
                 payBtn.addEventListener('click', () => openCheckoutModal(order));
             }
@@ -1714,7 +1728,7 @@ import { productVisualHtml } from './product-visual.js';
 
             window.closeModal('pos-login-modal');
             window.showToast('Connexion caisse réussie', 'success', 2000);
-            await initPos();
+            window.location.reload();
         } catch (e) {
             if (errorBox) {
                 errorBox.textContent = 'Erreur réseau lors de la connexion.';

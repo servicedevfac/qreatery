@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateOrderStatusRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Models\Restaurant;
+use Illuminate\Support\Facades\Gate;
 
 class OrderStatusController extends Controller
 {
@@ -15,6 +16,7 @@ class OrderStatusController extends Controller
     {
         abort_unless($order->restaurant_id === $restaurant->id, 404);
         $data = $request->validated();
+        Gate::authorize('transitionOrderStatus', [$restaurant, $data['status']]);
         $order = $transitionOrderStatus->handle($order, $request->user(), $data['status'], $data['reason'] ?? null);
 
         return new OrderResource($order);
