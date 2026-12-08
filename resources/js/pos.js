@@ -296,6 +296,7 @@ import { productVisualHtml } from './product-visual.js';
                             span, div, p, h3 { overflow-wrap: anywhere; word-break: break-word; }
                             h3 { margin: 0; font-size: 16px; }
                             p { margin: 0; }
+                            #printed-receipt { display: flow-root; }
                             .text-center { text-align: center; }
                             .font-bold { font-weight: bold; }
                             .font-black { font-weight: 900; }
@@ -333,7 +334,7 @@ import { productVisualHtml } from './product-visual.js';
                         </style>
                     </head>
                     <body>
-                        ${receiptEl.innerHTML}
+                        <div id="printed-receipt">${receiptEl.innerHTML}</div>
                     </body>
                     </html>
                 `);
@@ -342,7 +343,10 @@ import { productVisualHtml } from './product-visual.js';
                 setTimeout(function () {
                     try {
                         // Hauteur de page = hauteur réelle du ticket (« 80mm auto » n'est pas reconnu par les navigateurs).
-                        const heightMm = Math.ceil(doc.body.scrollHeight * 25.4 / 96) + 4;
+                        const bodyStyle = printIframe.contentWindow.getComputedStyle(doc.body);
+                        const receiptHeight = doc.getElementById('printed-receipt').getBoundingClientRect().height;
+                        const paddingHeight = parseFloat(bodyStyle.paddingTop) + parseFloat(bodyStyle.paddingBottom);
+                        const heightMm = Math.ceil((receiptHeight + paddingHeight) * 25.4 / 96) + 4;
                         const pageStyle = doc.createElement('style');
                         pageStyle.textContent = '@page { size: 80mm ' + heightMm + 'mm; margin: 0; }';
                         doc.head.appendChild(pageStyle);
