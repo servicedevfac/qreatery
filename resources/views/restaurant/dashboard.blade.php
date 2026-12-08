@@ -24,7 +24,7 @@
                     <div class="flex items-center gap-3">
                         <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                         <div>
-                            <p class="text-sm font-bold">Commande #{{ substr($lateOrder->number, -4) }} en retard (plus de 45 min)</p>
+                            <a href="?view=restaurant&section=orders&restaurant={{ $restaurant->slug }}&order={{ $lateOrder->id }}" class="text-sm font-bold hover:underline">Commande #{{ substr($lateOrder->number, -4) }} en retard (plus de 45 min)</a>
                             <p class="text-xs text-red-600/80 dark:text-red-400/80">
                                 Lancée {{ $lateOrder->created_at->locale('fr')->diffForHumans() }} • {{ $lateOrder->mode === 'dine_in' ? ($lateOrder->restaurantTable ? \App\Models\RestaurantTable::displayName($lateOrder->restaurantTable->label) : 'Sur place') : 'À emporter' }}
                             </p>
@@ -166,7 +166,7 @@
 
             <div class="divide-y divide-gray-100 dark:divide-brand-dark-border">
                 @forelse($recentOrders as $order)
-                    <div class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 transition-colors">
+                    <a href="?view=restaurant&section=orders&restaurant={{ $restaurant->slug }}&order={{ $order->id }}" aria-label="Ouvrir la commande {{ $order->number }}" class="p-4 flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-brand-dark/50 focus-visible:outline-2 focus-visible:outline-brand-orange focus-visible:outline-offset-[-2px] transition-colors">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="w-9 h-9 rounded-brand bg-gray-100 dark:bg-brand-dark text-gray-700 dark:text-gray-300 flex items-center justify-center font-mono text-xs font-bold shrink-0">
                                 #{{ substr($order->number, -4) }}
@@ -218,7 +218,7 @@
                                 {{ number_format($order->total_minor / 100, 0, ',', ' ') }} <span class="text-[12px] text-gray-500 font-normal">{{ $restaurant->currency_label }}</span>
                             </span>
                         </div>
-                    </div>
+                    </a>
                 @empty
                     <div class="p-8 text-center text-gray-400 text-sm">
                         Aucune commande enregistrée aujourd'hui.
