@@ -29,8 +29,11 @@ class QrCodeControllerTest extends TestCase
         $this->assertDatabaseHas('qr_codes', ['id' => $id, 'restaurant_id' => $restaurant->id, 'restaurant_table_id' => null, 'type' => 'takeaway', 'status' => 'active']);
         $this->assertDatabaseHas('qr_codes', ['id' => $tableQr->id, 'status' => 'active']);
         $this->get($url)->assertOk()->assertDontSeeText('Générer le QR code à emporter')
+            ->assertSee('alt="QR code du menu à emporter à scanner"', false)
             ->assertSee("/qr-codes/{$id}/download?format=svg", false)
             ->assertSee("/qr-codes/{$id}/download?format=pdf", false);
+        $this->get("/api/v1/restaurants/{$restaurant->id}/qr-codes/{$id}/download?format=svg&inline=1")
+            ->assertOk()->assertHeader('Content-Type', 'image/svg+xml')->assertHeader('Content-Disposition', 'inline')->assertSee('<svg', false);
         $this->getJson('/api/v1/public/qr-codes/'.$response->json('data.token'))
             ->assertOk()->assertJsonPath('data.type', 'takeaway')->assertJsonPath('data.table', null);
     }
