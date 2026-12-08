@@ -4,6 +4,7 @@
  */
 
 import { initRestaurantLiveUpdates } from './restaurant-live.js';
+import { advanceOrder, allowedOrderStatuses } from './order-actions.js';
 
 document.addEventListener('DOMContentLoaded', function () {
     var ctx = window.QreateryContext || {};
@@ -894,6 +895,18 @@ document.addEventListener('DOMContentLoaded', function () {
         loadOrderDetail(this.getAttribute('data-id'), false);
     });
 
+    onClickDelegated('.btn-advance-order', async function () {
+        try {
+            if (await advanceOrder(this, restaurantId, csrfToken)) {
+                showToast('Étape de la commande mise à jour.', 'success');
+                if (liveUpdates) liveUpdates.refresh();
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+            if (liveUpdates) liveUpdates.refresh();
+        }
+    });
+
     var linkedOrderId = new URLSearchParams(window.location.search).get('order');
     if (modalOrder && linkedOrderId && /^[1-9]\d*$/.test(linkedOrderId)) {
         loadOrderDetail(linkedOrderId, false);
@@ -985,6 +998,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Gestionnaire d'action de statut
             modalOrderContent.querySelectorAll('.btn-change-order-status').forEach(function (statusBtn) {
+                if (!allowedOrderStatuses(restaurantId).includes(statusBtn.dataset.status)) {
+                    statusBtn.remove();
+                    return;
+                }
                 statusBtn.addEventListener('click', async function () {
                     var oId = this.getAttribute('data-id');
                     var nextStatus = this.getAttribute('data-status');

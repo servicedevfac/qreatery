@@ -1,4 +1,5 @@
 <x-layouts.pos :restaurant-name="$restaurantName ?? 'Caisse'" :operator-name="$operatorName ?? 'Caissier'">
+    @include('partials.order-actions-context')
     <!-- En-tête central : Bascule Caisse / Historique & Sélecteur Restaurant -->
     <x-slot name="headerCenter">
         <div class="inline-flex rounded-brand p-1 bg-[#111827] border border-gray-700/80 text-xs font-semibold shadow-inner">

@@ -1,4 +1,5 @@
 <x-layouts.kds :restaurant-name="$restaurantName ?? 'Cuisine'">
+    @include('partials.order-actions-context')
     <!-- En-tête KDS spécifique avec métriques en direct -->
     <x-slot name="headerMetrics">
         <div class="flex items-center gap-2 whitespace-nowrap">

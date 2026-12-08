@@ -5,6 +5,10 @@
         ?? \App\Models\Restaurant::query()->first();
 
     $panelData = app(\App\Services\RestaurantPanelDataService::class);
+    $orderMembership = auth()->user()?->restaurantMemberships()->where('restaurant_id', $restaurant?->id)->where('is_active', true)->first();
+    $allowedOrderStatuses = $orderMembership && auth()->user()->can('manageOrders', $restaurant)
+        ? $orderMembership->role->allowedOrderStatuses()
+        : [];
     $allRestaurants = $panelData->getAccessibleRestaurants(auth()->user());
 
     $activeSection = request('section', 'dashboard');
@@ -97,6 +101,7 @@
         @include('restaurant.partials.edit-modals')
     @endpush
 
+    @include('partials.order-actions-context')
     <!-- Données de contexte pour les scripts front -->
     <script>
         window.QreateryContext = {

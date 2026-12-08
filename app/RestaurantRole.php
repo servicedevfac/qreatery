@@ -66,6 +66,17 @@ enum RestaurantRole: string
         return in_array($this, [self::Owner, self::Admin, self::Manager], true);
     }
 
+    /** @return list<string> */
+    public function allowedOrderStatuses(): array
+    {
+        return match ($this) {
+            self::Owner, self::Admin, self::Manager => ['accepted', 'preparing', 'ready', 'served', 'completed', 'rejected', 'cancelled'],
+            self::Kitchen => ['accepted', 'preparing', 'ready', 'rejected', 'cancelled'],
+            self::Waiter, self::Staff => ['served', 'completed'],
+            self::Cashier => [],
+        };
+    }
+
     /**
      * Espace (gestion, caisse, écran cuisine) que ce rôle peut ouvrir.
      */
