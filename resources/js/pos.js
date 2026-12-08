@@ -181,10 +181,10 @@ import { productVisualHtml } from './product-visual.js';
             btn.addEventListener('click', function () {
                 document.querySelectorAll('.pos-orders-filter').forEach(b => {
                     b.classList.remove('active', 'bg-brand-orange', 'text-white');
-                    b.classList.add('text-gray-600', 'dark:text-gray-400');
+                    b.classList.add('text-gray-600', 'dark:text-gray-400', 'hover:text-brand-orange', 'hover:bg-brand-orange/10', 'focus-visible:text-brand-orange', 'focus-visible:bg-brand-orange/10');
                 });
                 btn.classList.add('active', 'bg-brand-orange', 'text-white');
-                btn.classList.remove('text-gray-600', 'dark:text-gray-400');
+                btn.classList.remove('text-gray-600', 'dark:text-gray-400', 'hover:text-brand-orange', 'hover:bg-brand-orange/10', 'focus-visible:text-brand-orange', 'focus-visible:bg-brand-orange/10');
                 state.ordersFilter = btn.getAttribute('data-filter') || 'all';
                 renderOrdersTable();
             });

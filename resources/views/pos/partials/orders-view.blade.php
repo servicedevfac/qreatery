@@ -7,10 +7,10 @@
                 <button type="button" class="pos-orders-filter active px-3.5 py-1.5 rounded-sm bg-brand-orange text-white shadow-xs font-bold" data-filter="all">
                     Toutes (<span id="pos-filter-count-all" class="font-mono">0</span>)
                 </button>
-                <button type="button" class="pos-orders-filter px-3.5 py-1.5 rounded-sm text-gray-600 dark:text-gray-400 hover:text-white font-medium transition-all" data-filter="unpaid">
+                <button type="button" class="pos-orders-filter px-3.5 py-1.5 rounded-sm text-gray-600 dark:text-gray-400 hover:text-brand-orange hover:bg-brand-orange/10 focus-visible:text-brand-orange focus-visible:bg-brand-orange/10 font-medium transition-all" data-filter="unpaid">
                     <span class="w-2 h-2 rounded-full bg-rose-500 inline-block mr-1"></span> Impayées (<span id="pos-filter-count-unpaid" class="font-mono">0</span>)
                 </button>
-                <button type="button" class="pos-orders-filter px-3.5 py-1.5 rounded-sm text-gray-600 dark:text-gray-400 hover:text-white font-medium transition-all" data-filter="paid">
+                <button type="button" class="pos-orders-filter px-3.5 py-1.5 rounded-sm text-gray-600 dark:text-gray-400 hover:text-brand-orange hover:bg-brand-orange/10 focus-visible:text-brand-orange focus-visible:bg-brand-orange/10 font-medium transition-all" data-filter="paid">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block mr-1"></span> Encaissées (<span id="pos-filter-count-paid" class="font-mono">0</span>)
                 </button>
             </div>
