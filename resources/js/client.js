@@ -27,6 +27,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         activeCategory: 'all',
         searchTerm: '',
         qrToken: null,
+        qrType: null,
         table: null,
         orderMode: 'dine_in',
         cart: [],
@@ -68,7 +69,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                 state.cart = JSON.parse(savedCart) || [];
             }
             const savedMode = localStorage.getItem(`app_restaurant_mode_${state.restaurantSlug}`);
-            if (savedMode && ['dine_in', 'takeaway'].includes(savedMode)) {
+            if (state.qrType !== 'takeaway' && savedMode && ['dine_in', 'takeaway'].includes(savedMode)) {
                 state.orderMode = savedMode;
             }
         } catch (e) {
@@ -109,7 +110,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
             showLoading(true);
             const qrSuccess = await resolveQrCode(state.qrToken);
             if (qrSuccess) {
-                setOrderMode('dine_in');
+                setOrderMode(state.orderMode);
                 await loadMenu(state.restaurantSlug);
             }
             return;
@@ -227,7 +228,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
                     state.qrToken = qr;
                     showLoading(true);
                     if (await resolveQrCode(qr)) {
-                        setOrderMode('dine_in');
+                        setOrderMode(state.orderMode);
                         await loadMenu(state.restaurantSlug);
                     }
                 } else if (slug) {
@@ -274,6 +275,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
 
             state.restaurantSlug = qrData.restaurant?.slug;
             state.table = qrData.table;
+            state.qrType = qrData.type;
             state.orderMode = (qrData.type === 'table' || qrData.type === 'dine_in') ? 'dine_in' : 'takeaway';
 
             // Affichage du badge de table dans le header
@@ -331,6 +333,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
 
             // Chargement du panier sauvegardé pour ce restaurant
             loadSavedCart();
+            setOrderMode(state.orderMode);
             updateCartUi();
 
             // Rendu des catégories et des produits
@@ -948,9 +951,14 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
 
     // Basculement de mode de commande
     function setOrderMode(mode) {
+        if (state.qrType === 'takeaway') mode = 'takeaway';
         state.orderMode = mode;
         const btnDineIn = document.getElementById('btn-mode-dine-in');
         const btnTakeaway = document.getElementById('btn-mode-takeaway');
+        if (btnDineIn) {
+            btnDineIn.disabled = state.qrType === 'takeaway';
+            btnDineIn.title = state.qrType === 'takeaway' ? 'Scannez le QR code de votre table pour commander sur place.' : '';
+        }
         const noteEl = document.getElementById('cart-mode-note');
 
         if (mode === 'dine_in') {
@@ -996,7 +1004,7 @@ import { isDrinkCategory, productVisualHtml } from './product-visual.js';
         }
 
         // Garde-fou commande sur place sans QR code de table (EF-Client-02 / Backend 422)
-        if (state.orderMode === 'dine_in' && !state.qrToken) {
+        if (state.orderMode === 'dine_in' && (!state.qrToken || !state.table)) {
             if (errorBox) {
                 errorBox.innerHTML = `
                     <div class="space-y-1">

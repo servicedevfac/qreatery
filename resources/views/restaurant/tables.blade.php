@@ -81,19 +81,27 @@
 
     <!-- Carte Spéciale : QR Code Général pour Commandes À Emporter (Takeaway) -->
     <div class="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-transparent border border-brand-orange/30 rounded-brand-lg p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
-        <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-brand bg-white dark:bg-brand-dark-card border border-brand-orange/30 p-2 flex items-center justify-center shrink-0 shadow-sm">
+        <div class="flex flex-wrap items-center gap-4">
+            <div class="w-48 h-48 rounded-brand bg-white border border-brand-orange/30 p-2 flex items-center justify-center shrink-0 shadow-sm">
+                @if($takeawayQr)
+                    @can('manageQrCodes', $restaurant)
+                        <img src="{{ route('api.v1.restaurants.qr-codes.download', ['restaurant' => $restaurant->id, 'qrCode' => $takeawayQr->id, 'format' => 'svg', 'inline' => 1]) }}" alt="QR code du menu à emporter à scanner" class="w-full h-full" width="176" height="176">
+                    @endcan
+                @else
                 <!-- SVG QR Code Icon -->
                 <svg class="w-12 h-12 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zm-12 12h6v6H3v-6zm15 3h.01M18 15h3v3h-3v-3zm-3 3v3h3v-3h-3zm0-3h3v-3h-3v3zM6 6h.01M18 6h.01M6 18h.01"/></svg>
+                @endif
             </div>
             <div>
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-orange whitespace-nowrap">Accès comptoir</span>
-                    <span class="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Actif</span>
+                    @if($takeawayQr)
+                        <span class="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Actif</span>
+                    @endif
                 </div>
                 <h4 class="font-bold text-base text-brand-text dark:text-white mt-1">QR code « À emporter »</h4>
                 <p class="text-xs text-gray-500 mt-0.5 max-w-lg">
-                    À placer au comptoir pour les commandes à emporter.
+                    Scannez ce QR code directement à l’écran ou imprimez-le pour le comptoir.
                 </p>
             </div>
         </div>
@@ -108,7 +116,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span>PDF A5</span>
                 </a>
-                <a href="/?restaurant={{ $restaurant->slug }}" target="_blank" class="px-3.5 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1">
+                <a href="{{ url('/?qr='.$takeawayQr->token) }}" target="_blank" class="px-3.5 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1">
                     <span>Tester le menu ↗</span>
                 </a>
             @else

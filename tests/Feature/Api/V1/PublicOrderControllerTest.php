@@ -20,6 +20,21 @@ class PublicOrderControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_takeaway_qr_creates_an_order_without_a_table_and_cannot_be_used_for_dine_in(): void
+    {
+        Event::fake([OrderCreated::class]);
+        $restaurant = Restaurant::factory()->create(['settings' => ['order_modes' => ['dine_in', 'takeaway']]]);
+        $qr = QrCode::factory()->for($restaurant)->create(['type' => 'takeaway', 'restaurant_table_id' => null]);
+        $product = Product::factory()->for($restaurant)->create();
+        $payload = ['mode' => 'takeaway', 'qr_token' => $qr->token, 'items' => [['product_id' => $product->id, 'quantity' => 1]]];
+        $url = '/api/v1/public/restaurants/'.$restaurant->slug.'/orders';
+
+        $response = $this->postJson($url, $payload)->assertCreated()->assertJsonPath('data.mode', 'takeaway')->assertJsonPath('data.table', null);
+        $this->assertDatabaseHas('orders', ['id' => $response->json('data.id'), 'mode' => 'takeaway', 'restaurant_table_id' => null]);
+        $this->postJson($url, [...$payload, 'mode' => 'dine_in'])->assertUnprocessable()->assertJsonValidationErrors('qr_token');
+        Event::assertDispatchedTimes(OrderCreated::class, 1);
+    }
+
     public function test_public_order_recalculates_totals_and_preserves_item_snapshot(): void
     {
         Event::fake([OrderCreated::class]);
