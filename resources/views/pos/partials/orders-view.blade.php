@@ -51,4 +51,11 @@
             <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Aucune commande trouvée</p>
         </div>
     </div>
+    <nav aria-label="Pagination des commandes de caisse" class="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span id="pos-orders-page-label" class="text-gray-600 dark:text-gray-400">Page 1 / 1</span>
+        <div class="flex gap-2">
+            <button type="button" id="pos-orders-previous" disabled class="px-3 py-2 rounded-brand border border-brand-orange text-brand-orange hover:bg-brand-orange/10 disabled:opacity-40 disabled:cursor-not-allowed">Précédent</button>
+            <button type="button" id="pos-orders-next" disabled class="px-3 py-2 rounded-brand bg-brand-orange text-white hover:bg-brand-orange-dark disabled:opacity-40 disabled:cursor-not-allowed">Suivant</button>
+        </div>
+    </nav>
 </div>

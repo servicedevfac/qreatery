@@ -15,6 +15,25 @@ class OrderControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_payment_filters_and_counts_cover_all_pages_without_other_restaurants(): void
+    {
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        Order::factory()->for($restaurant)->count(18)->create(['payment_status' => 'unpaid']);
+        Order::factory()->for($restaurant)->count(2)->create(['payment_status' => 'partially_paid']);
+        Order::factory()->for($restaurant)->count(22)->create(['payment_status' => 'paid']);
+        Order::factory()->create(['payment_status' => 'unpaid']);
+
+        $url = "/api/v1/restaurants/{$restaurant->id}/orders?include_payment_counts=1&payment_filter=unpaid";
+        $this->actingAs($owner)->getJson($url)->assertOk()->assertJsonCount(15, 'data')
+            ->assertJsonPath('meta.total', 20)->assertJsonPath('meta.payment_counts.all', 42)
+            ->assertJsonPath('meta.payment_counts.unpaid', 20)->assertJsonPath('meta.payment_counts.paid', 22);
+        $this->getJson($url.'&page=2')->assertOk()->assertJsonCount(5, 'data');
+        $this->getJson("/api/v1/restaurants/{$restaurant->id}/orders?payment_filter=paid")
+            ->assertOk()->assertJsonCount(15, 'data')->assertJsonPath('meta.total', 22);
+    }
+
     public function test_owner_can_list_show_and_transition_order_status(): void
     {
         Event::fake([OrderStatusUpdated::class]);

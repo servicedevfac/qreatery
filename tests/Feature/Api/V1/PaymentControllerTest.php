@@ -13,6 +13,22 @@ class PaymentControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_payment_key_reuse_with_a_different_order_or_method_returns_422(): void
+    {
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        $orders = Order::factory()->for($restaurant)->count(2)->create();
+        $payload = ['amount_minor' => 1000, 'method' => 'cash', 'idempotency_key' => 'collision-key-001'];
+        $this->actingAs($owner)->postJson("/api/v1/restaurants/{$restaurant->id}/orders/{$orders[0]->id}/payments", $payload)->assertCreated();
+        $this->postJson("/api/v1/restaurants/{$restaurant->id}/orders/{$orders[1]->id}/payments", $payload)
+            ->assertUnprocessable()->assertJsonValidationErrors('idempotency_key');
+        $this->postJson("/api/v1/restaurants/{$restaurant->id}/orders/{$orders[0]->id}/payments", [...$payload, 'method' => 'card'])
+            ->assertUnprocessable()->assertJsonValidationErrors('idempotency_key');
+        $this->assertDatabaseCount('payments', 1);
+        $this->assertSame('unpaid', $orders[1]->fresh()->payment_status);
+    }
+
     public function test_payments_are_idempotent_and_update_order_balance(): void
     {
         $owner = User::factory()->create();
