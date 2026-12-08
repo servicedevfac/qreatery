@@ -1,6 +1,6 @@
 @php
     $panelData = $panelData ?? app(\App\Services\RestaurantPanelDataService::class);
-    $orders = $panelData->getOrdersData($restaurant);
+    $orders = $panelData->getOrdersData($restaurant, request()->only('order_search', 'order_mode', 'order_status'));
 @endphp
 
 <div class="space-y-6">
@@ -31,7 +31,7 @@
 
         <div class="flex items-center gap-2" data-live-region="orders-count">
             <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-light dark:bg-brand-orange/15 text-brand-orange">
-                {{ $orders->count() }} {{ $orders->count() > 1 ? 'commandes' : 'commande' }} au total
+                {{ $orders->total() }} {{ $orders->total() > 1 ? 'commandes' : 'commande' }} au total
             </span>
         </div>
     </div>
@@ -41,7 +41,7 @@
         <!-- Ligne 1 : Recherche et Filtre Mode -->
         <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
             <div class="relative w-full sm:w-80">
-                <input type="text" id="order-search-input" placeholder="Rechercher par n°, client, table..." class="w-full text-xs pl-8 pr-3 py-2 bg-gray-50 dark:bg-brand-dark border border-gray-200 dark:border-brand-dark-border rounded-brand text-brand-text dark:text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange">
+                <input type="text" id="order-search-input" value="{{ is_string(request('order_search')) ? request('order_search') : '' }}" placeholder="Rechercher par n°, client, table..." class="w-full text-xs pl-8 pr-3 py-2 bg-gray-50 dark:bg-brand-dark border border-gray-200 dark:border-brand-dark-border rounded-brand text-brand-text dark:text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange">
                 <span class="absolute left-2.5 top-2.5 text-gray-400">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </span>
@@ -160,7 +160,7 @@
 
                             <!-- Articles -->
                             <td class="p-3.5 text-gray-600 dark:text-gray-300">
-                                <span class="font-semibold">{{ $order->items->sum('quantity') }}</span> article(s)
+                                <span class="font-semibold">{{ $order->items_quantity ?? 0 }}</span> article(s)
                             </td>
 
                             <!-- Montant Total -->
@@ -229,6 +229,18 @@
                 </tbody>
             </table>
         </div>
+        <nav data-live-region="orders-pagination" aria-label="Pagination des commandes" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-gray-200 dark:border-brand-dark-border text-sm">
+            <span class="text-gray-500 dark:text-gray-400">{{ $orders->firstItem() ?? 0 }}–{{ $orders->lastItem() ?? 0 }} sur {{ $orders->total() }} commandes</span>
+            <div class="flex items-center gap-2">
+                @if($orders->previousPageUrl())
+                    <a href="{{ $orders->previousPageUrl() }}" class="px-3 py-2 rounded-brand border border-brand-orange text-brand-orange hover:bg-brand-orange/10">Précédent</a>
+                @endif
+                <span class="text-gray-500 dark:text-gray-400">Page {{ $orders->currentPage() }} / {{ max(1, $orders->lastPage()) }}</span>
+                @if($orders->nextPageUrl())
+                    <a href="{{ $orders->nextPageUrl() }}" class="px-3 py-2 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white">Suivant</a>
+                @endif
+            </div>
+        </nav>
     </div>
 </div>
 

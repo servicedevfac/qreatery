@@ -14,7 +14,7 @@ class OrderController extends Controller
 {
     public function index(OrderIndexRequest $request, Restaurant $restaurant): AnonymousResourceCollection
     {
-        $orders = $restaurant->orders()
+        $query = $restaurant->orders()
             ->with(['restaurantTable', 'items.options', 'preparationStations'])
             ->when($request->filled('status'), fn ($query) => $query->where('preparation_status', $request->string('status')->toString()))
             ->when($request->filled('mode'), fn ($query) => $query->where('mode', $request->string('mode')->toString()))
@@ -22,11 +22,21 @@ class OrderController extends Controller
             ->when($request->filled('number'), fn ($query) => $query->where('number', $request->string('number')->toString()))
             ->when($request->filled('date_from'), fn ($query) => $query->whereDate('created_at', '>=', $request->date('date_from')))
             ->when($request->filled('date_to'), fn ($query) => $query->whereDate('created_at', '<=', $request->date('date_to')))
-            ->when($request->filled('updated_after'), fn ($query) => $query->where('updated_at', '>', $request->date('updated_after')))
-            ->latest('id')
-            ->paginate();
+            ->when($request->filled('updated_after'), fn ($query) => $query->where('updated_at', '>', $request->date('updated_after')));
 
-        return OrderResource::collection($orders);
+        $counts = null;
+        if ($request->boolean('include_payment_counts')) {
+            $aggregate = (clone $query)->toBase()->selectRaw("COUNT(*) as total_orders, SUM(CASE WHEN payment_status IN ('unpaid', 'partially_paid') THEN 1 ELSE 0 END) as unpaid_orders, SUM(CASE WHEN payment_status = 'paid' THEN 1 ELSE 0 END) as paid_orders")->first();
+            $counts = ['all' => (int) $aggregate->total_orders, 'unpaid' => (int) $aggregate->unpaid_orders, 'paid' => (int) $aggregate->paid_orders];
+        }
+
+        $orders = $query->when($request->query('payment_filter') === 'unpaid', fn ($query) => $query->whereIn('payment_status', ['unpaid', 'partially_paid']))
+            ->when($request->query('payment_filter') === 'paid', fn ($query) => $query->where('payment_status', 'paid'))
+            ->latest('id')->paginate()->withQueryString();
+
+        $response = OrderResource::collection($orders);
+
+        return $counts === null ? $response : $response->additional(['meta' => ['payment_counts' => $counts]]);
     }
 
     public function show(Restaurant $restaurant, Order $order): OrderResource

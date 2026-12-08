@@ -780,33 +780,29 @@ document.addEventListener('DOMContentLoaded', function () {
     var filterModeBtns = document.querySelectorAll('.filter-mode-btn');
     var filterStatusBtns = document.querySelectorAll('.filter-status-btn');
 
-    var currentOrderMode = '';
-    var currentOrderStatus = '';
-    var currentOrderSearch = '';
+    var orderFilterParams = new URLSearchParams(window.location.search);
+    var currentOrderMode = orderFilterParams.get('order_mode') || '';
+    var currentOrderStatus = orderFilterParams.get('order_status') || '';
+    var currentOrderSearch = orderFilterParams.get('order_search') || '';
+    var orderSearchTimer;
 
     function filterOrders() {
-        document.querySelectorAll('.order-row').forEach(function (row) {
-            var num = row.getAttribute('data-number') || '';
-            var customer = row.getAttribute('data-customer') || '';
-            var mode = row.getAttribute('data-mode') || '';
-            var status = row.getAttribute('data-status') || '';
-
-            var matchSearch = !currentOrderSearch || num.includes(currentOrderSearch) || customer.includes(currentOrderSearch);
-            var matchMode = !currentOrderMode || mode === currentOrderMode;
-            var matchStatus = !currentOrderStatus || status === currentOrderStatus;
-
-            if (matchSearch && matchMode && matchStatus) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+        var url = new URL(window.location.href);
+        [['order_search', currentOrderSearch], ['order_mode', currentOrderMode], ['order_status', currentOrderStatus]].forEach(function (filter) {
+            if (filter[1]) url.searchParams.set(filter[0], filter[1]);
+            else url.searchParams.delete(filter[0]);
         });
+        url.searchParams.delete('orders_page');
+        window.history.replaceState({}, '', url);
+        if (liveUpdates) liveUpdates.refresh();
+        else window.location.assign(url.toString());
     }
 
     if (orderSearchInput) {
         orderSearchInput.addEventListener('input', function () {
-            currentOrderSearch = this.value.trim().toLowerCase();
-            filterOrders();
+            currentOrderSearch = this.value.trim();
+            clearTimeout(orderSearchTimer);
+            orderSearchTimer = setTimeout(filterOrders, 350);
         });
     }
 
@@ -868,6 +864,13 @@ document.addEventListener('DOMContentLoaded', function () {
             filterOrders();
         });
     });
+
+    if (orderSearchInput) {
+        var selectedMode = Array.from(filterModeBtns).find(function (button) { return (button.dataset.mode || '') === currentOrderMode; });
+        var selectedStatus = Array.from(filterStatusBtns).find(function (button) { return (button.dataset.status || '') === currentOrderStatus; });
+        if (selectedMode) activateFilterButton(filterModeBtns, selectedMode, currentOrderMode || 'all');
+        if (selectedStatus) activateFilterButton(filterStatusBtns, selectedStatus, currentOrderStatus || 'all');
+    }
 
     // Modale Détail & Transition de statut commande
     var modalOrder = document.getElementById('modal-order-detail');
@@ -2179,10 +2182,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * ========================================================== */
     var liveUpdates = initRestaurantLiveUpdates({
         restaurantId: restaurantId,
-        onRefreshed: function () {
-            // Les lignes de commandes ont été remplacées : on réapplique la recherche et les filtres en cours.
-            filterOrders();
-        },
         onOrderStatusUpdated: function (data) {
             // La modale de détail affiche cette commande : on met à jour son statut et ses actions.
             if (openedOrderId && data.id && String(data.id) === openedOrderId && modalOrder && !modalOrder.classList.contains('hidden')) {

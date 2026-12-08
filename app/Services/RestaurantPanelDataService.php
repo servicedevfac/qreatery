@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Actions\BuildRestaurantReportAction;
 use App\Models\Restaurant;
 use App\Models\User;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 /**
@@ -39,12 +40,10 @@ class RestaurantPanelDataService
      */
     public function getDashboardData(Restaurant $restaurant): array
     {
-        $ordersToday = $restaurant->orders()->with(['restaurantTable'])->whereDate('created_at', today())->get();
+        $ordersTodayCount = $restaurant->orders()->whereDate('created_at', today())->count();
 
-        $activeOrders = $restaurant->orders()
-            ->with(['restaurantTable'])
-            ->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready'])
-            ->get();
+        $activeOrders = $restaurant->orders()->whereIn('preparation_status', ['pending', 'accepted', 'preparing', 'ready']);
+        $activeOrdersCount = (clone $activeOrders)->count();
 
         $todaysCharges = $restaurant->payments()
             ->where('status', 'succeeded')
@@ -58,16 +57,15 @@ class RestaurantPanelDataService
         $occupiedTables = $tables->where('is_occupied', true)->count();
 
         $pendingAssistance = $restaurant->assistanceRequests()->where('status', 'pending')->with('restaurantTable')->latest()->take(5)->get();
-        $lateOrders = $activeOrders->filter(function ($order) {
-            return $order->created_at && $order->created_at->diffInMinutes(now()) >= 45;
-        })->take(5);
+        $lateOrders = $activeOrders->where('created_at', '<=', now()->subMinutes(45))
+            ->with('restaurantTable')->oldest()->limit(5)->get();
 
         $recentOrders = $restaurant->orders()->with(['restaurantTable', 'items'])->latest()->take(6)->get();
 
         return [
             'chargesTodayMinor' => $chargesTodayMinor,
-            'totalOrdersTodayCount' => $ordersToday->count(),
-            'activeOrdersCount' => $activeOrders->count(),
+            'totalOrdersTodayCount' => $ordersTodayCount,
+            'activeOrdersCount' => $activeOrdersCount,
             'totalTables' => $tables->count(),
             'occupiedTables' => $occupiedTables,
             'averageBasketMinor' => $paidOrdersTodayCount > 0 ? (int) round($chargesTodayMinor / $paidOrdersTodayCount) : 0,
@@ -79,12 +77,23 @@ class RestaurantPanelDataService
         ];
     }
 
-    public function getOrdersData(Restaurant $restaurant): Collection
+    /** @param array<string, mixed> $filters */
+    public function getOrdersData(Restaurant $restaurant, array $filters = []): LengthAwarePaginator
     {
+        $search = is_string($filters['order_search'] ?? null) ? mb_substr(trim($filters['order_search']), 0, 100) : '';
+        $mode = in_array($filters['order_mode'] ?? null, ['dine_in', 'takeaway'], true) ? $filters['order_mode'] : null;
+        $status = in_array($filters['order_status'] ?? null, ['pending', 'accepted', 'preparing', 'ready', 'served', 'completed', 'cancelled', 'rejected'], true) ? $filters['order_status'] : null;
+
         return $restaurant->orders()
-            ->with(['restaurantTable', 'items.options', 'payments', 'statusHistories'])
+            ->with('restaurantTable')
+            ->withSum('items as items_quantity', 'quantity')
+            ->when($mode, fn ($query) => $query->where('mode', $mode))
+            ->when($status, fn ($query) => $query->where('preparation_status', $status))
+            ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
+                ->whereLike('number', '%'.$search.'%')->orWhereLike('customer_name', '%'.$search.'%')
+                ->orWhereHas('restaurantTable', fn ($tableQuery) => $tableQuery->whereLike('label', '%'.$search.'%'))))
             ->latest('id')
-            ->get();
+            ->paginate(25, ['*'], 'orders_page')->withQueryString();
     }
 
     public function getOccupiedTables(Restaurant $restaurant): Collection

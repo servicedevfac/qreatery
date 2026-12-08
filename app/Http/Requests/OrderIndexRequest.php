@@ -22,6 +22,8 @@ class OrderIndexRequest extends FormRequest
             'mode' => ['nullable', Rule::in(['dine_in', 'takeaway'])],
             'table_id' => ['nullable', 'integer'],
             'number' => ['nullable', 'string', 'max:100'],
+            'payment_filter' => ['nullable', Rule::in(['unpaid', 'paid'])],
+            'include_payment_counts' => ['sometimes', 'boolean'],
             'date_from' => ['nullable', 'date_format:Y-m-d'],
             'date_to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
             'updated_after' => ['nullable', 'date'],

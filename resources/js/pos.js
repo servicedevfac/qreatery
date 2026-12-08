@@ -27,6 +27,10 @@ import { productVisualHtml } from './product-visual.js';
         lastReceiptData: null, // Données pour l'impression du reçu
         ordersHistory: [], // Historique des commandes du jour
         ordersFilter: 'all', // 'all' | 'unpaid' | 'paid'
+        ordersPage: 1,
+        ordersLastPage: 1,
+        ordersTotal: 0,
+        ordersCounts: { all: 0, unpaid: 0, paid: 0 },
         isSubmitting: false,
         realtimeClient: null,
         realtimeSub: null,
@@ -186,8 +190,16 @@ import { productVisualHtml } from './product-visual.js';
                 btn.classList.add('active', 'bg-brand-orange', 'text-white');
                 btn.classList.remove('text-gray-600', 'dark:text-gray-400', 'hover:text-brand-orange', 'hover:bg-brand-orange/10', 'focus-visible:text-brand-orange', 'focus-visible:bg-brand-orange/10');
                 state.ordersFilter = btn.getAttribute('data-filter') || 'all';
-                renderOrdersTable();
+                state.ordersPage = 1;
+                fetchOrdersHistory();
             });
+        });
+
+        document.getElementById('pos-orders-previous')?.addEventListener('click', function () {
+            if (state.ordersPage > 1) { state.ordersPage--; fetchOrdersHistory(); }
+        });
+        document.getElementById('pos-orders-next')?.addEventListener('click', function () {
+            if (state.ordersPage < state.ordersLastPage) { state.ordersPage++; fetchOrdersHistory(); }
         });
 
         // Actualiser l'historique des ventes
@@ -1521,8 +1533,12 @@ import { productVisualHtml } from './product-visual.js';
     async function fetchOrdersHistory() {
         if (!state.restaurantId) return;
 
+        const page = state.ordersPage;
+        const filter = state.ordersFilter;
+        const params = new URLSearchParams({ page: String(page), include_payment_counts: '1' });
+        if (filter !== 'all') params.set('payment_filter', filter);
         try {
-            const res = await fetch(`/api/v1/restaurants/${encodeURIComponent(state.restaurantId)}/orders`, {
+            const res = await fetch(`/api/v1/restaurants/${encodeURIComponent(state.restaurantId)}/orders?${params}`, {
                 headers: { 'Accept': 'application/json' },
                 credentials: 'same-origin',
             });
@@ -1530,10 +1546,18 @@ import { productVisualHtml } from './product-visual.js';
             if (!res.ok) return;
 
             const json = await res.json();
+            if (page !== state.ordersPage || filter !== state.ordersFilter) return;
+            if (page > Math.max(1, json.meta?.last_page || 1)) {
+                state.ordersPage = Math.max(1, json.meta?.last_page || 1);
+                return fetchOrdersHistory();
+            }
             state.ordersHistory = json.data || [];
+            state.ordersLastPage = Math.max(1, json.meta?.last_page || 1);
+            state.ordersTotal = json.meta?.total || 0;
+            state.ordersCounts = json.meta?.payment_counts || { all: 0, unpaid: 0, paid: 0 };
 
             // Décompte impayées
-            const unpaidCount = state.ordersHistory.filter(o => o.payment_status === 'unpaid' || o.payment_status === 'partially_paid').length;
+            const unpaidCount = state.ordersCounts.unpaid;
             const badge = document.getElementById('pos-badge-unpaid-count');
             if (badge) {
                 badge.textContent = unpaidCount;
@@ -1554,9 +1578,16 @@ import { productVisualHtml } from './product-visual.js';
 
         tbody.innerHTML = '';
 
-        const allCount = state.ordersHistory.length;
-        const unpaidCount = state.ordersHistory.filter(o => o.payment_status === 'unpaid' || o.payment_status === 'partially_paid').length;
-        const paidCount = state.ordersHistory.filter(o => o.payment_status === 'paid').length;
+        const allCount = state.ordersCounts.all;
+        const unpaidCount = state.ordersCounts.unpaid;
+        const paidCount = state.ordersCounts.paid;
+
+        const pageLabel = document.getElementById('pos-orders-page-label');
+        if (pageLabel) pageLabel.textContent = `Page ${state.ordersPage} / ${state.ordersLastPage} · ${state.ordersTotal} commandes`;
+        const previous = document.getElementById('pos-orders-previous');
+        const next = document.getElementById('pos-orders-next');
+        if (previous) previous.disabled = state.ordersPage <= 1;
+        if (next) next.disabled = state.ordersPage >= state.ordersLastPage;
 
         document.getElementById('pos-filter-count-all').textContent = allCount;
         document.getElementById('pos-filter-count-unpaid').textContent = unpaidCount;
