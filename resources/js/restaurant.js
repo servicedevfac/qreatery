@@ -894,6 +894,11 @@ document.addEventListener('DOMContentLoaded', function () {
         loadOrderDetail(this.getAttribute('data-id'), false);
     });
 
+    var linkedOrderId = new URLSearchParams(window.location.search).get('order');
+    if (modalOrder && linkedOrderId && /^[1-9]\d*$/.test(linkedOrderId)) {
+        loadOrderDetail(linkedOrderId, false);
+    }
+
     /**
      * Charge le détail d'une commande dans la modale. En rechargement silencieux
      * (changement de statut reçu en direct), le contenu actuel reste affiché pendant le chargement.
