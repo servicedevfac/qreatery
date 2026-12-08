@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @keyframes order-step-alarm {
-    0%, 100% { box-shadow: 0 0 0 0 transparent; }
-    50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand-orange) 35%, transparent); filter: brightness(1.12); }
+    0%, 100% { background-color: #dc2626; box-shadow: 0 0 0 0 transparent; }
+    50% { background-color: #991b1b; box-shadow: 0 0 0 4px rgb(220 38 38 / 35%); }
 }
 
 .order-step-alarm {
-    background-color: var(--color-brand-orange);
+    background-color: #dc2626;
     color: white;
     animation: order-step-alarm 1.8s ease-in-out infinite;
 }
