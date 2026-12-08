@@ -111,6 +111,12 @@
                 <a href="/?restaurant={{ $restaurant->slug }}" target="_blank" class="px-3.5 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm flex items-center gap-1">
                     <span>Tester le menu ↗</span>
                 </a>
+            @else
+                @can('manageQrCodes', $restaurant)
+                    <button type="button" class="btn-create-takeaway-qr px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-brand transition-colors shadow-sm disabled:opacity-60 disabled:cursor-wait">
+                        Générer le QR code à emporter
+                    </button>
+                @endcan
             @endif
         </div>
     </div>

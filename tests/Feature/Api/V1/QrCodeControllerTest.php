@@ -14,6 +14,27 @@ class QrCodeControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_owner_can_generate_missing_takeaway_qr_and_then_download_it(): void
+    {
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        $tableQr = QrCode::factory()->for($restaurant)->create(['type' => 'table']);
+        $url = '/?view=restaurant&section=tables&restaurant='.$restaurant->slug;
+
+        $this->actingAs($owner)->get($url)->assertOk()->assertSeeText('Générer le QR code à emporter');
+        $response = $this->postJson("/api/v1/restaurants/{$restaurant->id}/qr-codes", ['type' => 'takeaway'])
+            ->assertCreated()->assertJsonPath('data.type', 'takeaway')->assertJsonPath('data.table', null);
+        $id = $response->json('data.id');
+        $this->assertDatabaseHas('qr_codes', ['id' => $id, 'restaurant_id' => $restaurant->id, 'restaurant_table_id' => null, 'type' => 'takeaway', 'status' => 'active']);
+        $this->assertDatabaseHas('qr_codes', ['id' => $tableQr->id, 'status' => 'active']);
+        $this->get($url)->assertOk()->assertDontSeeText('Générer le QR code à emporter')
+            ->assertSee("/qr-codes/{$id}/download?format=svg", false)
+            ->assertSee("/qr-codes/{$id}/download?format=pdf", false);
+        $this->getJson('/api/v1/public/qr-codes/'.$response->json('data.token'))
+            ->assertOk()->assertJsonPath('data.type', 'takeaway')->assertJsonPath('data.table', null);
+    }
+
     public function test_generating_new_table_qr_revokes_previous_code_and_public_route_resolves_context(): void
     {
         $owner = User::factory()->create();

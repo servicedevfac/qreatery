@@ -1537,9 +1537,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 11.10 Générer un QR pour une table qui n'en a pas
-    onClickDelegated('.btn-create-table-qr', async function () {
+    // 11.10 Générer un QR de table ou le QR général à emporter.
+    onClickDelegated('.btn-create-table-qr, .btn-create-takeaway-qr', async function () {
+        if (this.disabled) return;
+        this.disabled = true;
+        var created = false;
         var tableId = this.getAttribute('data-table-id');
+        var payload = tableId ? { type: 'table', restaurant_table_id: tableId } : { type: 'takeaway' };
         try {
             var res = await fetch('/api/v1/restaurants/' + restaurantId + '/qr-codes', {
                 method: 'POST',
@@ -1549,10 +1553,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     'X-CSRF-TOKEN': csrfToken
                 },
                 credentials: 'same-origin',
-                body: JSON.stringify({
-                    type: 'table',
-                    restaurant_table_id: tableId
-                })
+                body: JSON.stringify(payload)
             });
 
             if (res.status === 401) {
@@ -1561,6 +1562,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (res.ok) {
+                created = true;
                 showToast('QR Code créé !', 'success');
                 setTimeout(function () { window.location.reload(); }, 500);
             } else {
@@ -1570,6 +1572,8 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (e) {
             console.error(e);
             showToast('Erreur réseau lors de la génération.', 'error');
+        } finally {
+            if (!created) this.disabled = false;
         }
     });
 
