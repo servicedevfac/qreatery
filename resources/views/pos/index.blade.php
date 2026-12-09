@@ -49,10 +49,11 @@
         <button
             type="button"
             id="btn-pos-fullscreen"
-            class="touch-target p-2 rounded-brand bg-[#111827] hover:bg-gray-800 border border-gray-700/80 text-gray-300 hover:text-white transition-all active:scale-95 focus-ring shadow-xs hidden sm:inline-flex"
+            class="touch-target w-11 h-11 shrink-0 items-center justify-center p-0 rounded-brand bg-[#111827] hover:bg-gray-800 border border-gray-700/80 text-gray-300 hover:text-white transition-all active:scale-95 focus-ring shadow-xs hidden sm:inline-flex"
             title="Plein écran"
+            aria-label="Plein écran"
         >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
             </svg>
         </button>
