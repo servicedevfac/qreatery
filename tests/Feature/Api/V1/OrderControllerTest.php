@@ -15,6 +15,27 @@ class OrderControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_daily_count_uses_restaurant_timezone_and_refreshes_independently_of_payment_filters(): void
+    {
+        $this->travelTo(new \DateTimeImmutable('2026-12-10 23:30:00 UTC'));
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create(['timezone' => 'Asia/Tokyo']);
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        Order::factory()->for($restaurant)->create(['created_at' => '2026-12-10 14:59:59', 'payment_status' => 'paid']);
+        Order::factory()->for($restaurant)->create(['created_at' => '2026-12-10 15:00:00', 'payment_status' => 'paid']);
+        Order::factory()->for($restaurant)->create(['created_at' => '2026-12-10 23:00:00', 'payment_status' => 'unpaid']);
+        Order::factory()->for($restaurant)->create(['created_at' => '2026-12-11 15:00:00', 'payment_status' => 'paid']);
+        Order::factory()->create(['created_at' => '2026-12-10 23:00:00']);
+        $url = "/api/v1/restaurants/{$restaurant->id}/orders?include_payment_counts=1&payment_filter=unpaid";
+
+        $this->actingAs($owner)->getJson($url)->assertOk()->assertJsonPath('meta.orders_today_count', 2)->assertJsonPath('meta.total', 1);
+        Order::factory()->for($restaurant)->create(['created_at' => '2026-12-10 23:30:00', 'payment_status' => 'paid']);
+        $this->getJson($url)->assertOk()->assertJsonPath('meta.orders_today_count', 3)->assertJsonPath('meta.total', 1);
+        $this->travelTo(new \DateTimeImmutable('2026-12-11 15:00:00 UTC'));
+        $this->getJson($url)->assertOk()->assertJsonPath('meta.orders_today_count', 1);
+        $this->travelBack();
+    }
+
     public function test_payment_filters_and_counts_cover_all_pages_without_other_restaurants(): void
     {
         $owner = User::factory()->create();

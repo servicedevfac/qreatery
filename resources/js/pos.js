@@ -74,7 +74,7 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
         // 3. Charger les tables actives et leurs QR codes
         await loadActiveTables();
 
-        // 4. Charger les commandes du jour pour le badge impayées
+        // 4. Charger l'historique et le compteur des commandes du jour.
         await fetchOrdersHistory();
 
         // 5. Initialiser les notifications temps réel (Assistance & Commandes)
@@ -84,6 +84,9 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
     }
 
     function bindEvents() {
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) fetchOrdersHistory();
+        });
         // Bascule d'onglets principaux (Nouvelle vente vs Commandes du jour)
         const tabSaleBtn = document.getElementById('btn-pos-tab-sale');
         const tabOrdersBtn = document.getElementById('btn-pos-tab-orders');
@@ -1540,18 +1543,20 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
 
         const page = state.ordersPage;
         const filter = state.ordersFilter;
+        const requestedRestaurantId = state.restaurantId;
         const params = new URLSearchParams({ page: String(page), include_payment_counts: '1' });
         if (filter !== 'all') params.set('payment_filter', filter);
         try {
             const res = await fetch(`/api/v1/restaurants/${encodeURIComponent(state.restaurantId)}/orders?${params}`, {
                 headers: { 'Accept': 'application/json' },
                 credentials: 'same-origin',
+                cache: 'no-store',
             });
 
             if (!res.ok) return;
 
             const json = await res.json();
-            if (page !== state.ordersPage || filter !== state.ordersFilter) return;
+            if (requestedRestaurantId !== state.restaurantId || page !== state.ordersPage || filter !== state.ordersFilter) return;
             if (page > Math.max(1, json.meta?.last_page || 1)) {
                 state.ordersPage = Math.max(1, json.meta?.last_page || 1);
                 return fetchOrdersHistory();
@@ -1561,12 +1566,10 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
             state.ordersTotal = json.meta?.total || 0;
             state.ordersCounts = json.meta?.payment_counts || { all: 0, unpaid: 0, paid: 0 };
 
-            // Décompte impayées
-            const unpaidCount = state.ordersCounts.unpaid;
-            const badge = document.getElementById('pos-badge-unpaid-count');
+            // Compteur du jour, indépendant des filtres et des pages de l'historique.
+            const badge = document.getElementById('pos-badge-today-count');
             if (badge) {
-                badge.textContent = unpaidCount;
-                badge.classList.toggle('hidden', unpaidCount === 0);
+                badge.textContent = json.meta?.orders_today_count ?? 0;
             }
 
             renderOrdersTable();
@@ -1615,7 +1618,10 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-gray-50 dark:hover:bg-brand-dark transition-colors';
 
-            const createdTime = order.created_at ? new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--';
+            const createdAt = order.created_at ? new Date(order.created_at) : null;
+            const dateOptions = { timeZone: state.restaurant?.timezone || 'UTC' };
+            const createdDate = createdAt ? createdAt.toLocaleDateString('fr-FR', { ...dateOptions, day: '2-digit', month: '2-digit', year: 'numeric' }) : '--/--/----';
+            const createdTime = createdAt ? createdAt.toLocaleTimeString('fr-FR', { ...dateOptions, hour: '2-digit', minute: '2-digit' }) : '--:--';
 
             let payBadge = '<span class="px-2 py-0.5 rounded text-[12px] font-bold bg-rose-50 text-rose-700 border border-rose-300">Impayé</span>';
             if (order.payment_status === 'paid') {
@@ -1630,7 +1636,7 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
                 <td class="p-3 font-mono font-bold text-brand-text dark:text-white">
                     #${escapeHtml(order.number || order.id)}
                 </td>
-                <td class="p-3 text-gray-500">${createdTime}</td>
+                <td class="p-3 text-gray-500 whitespace-nowrap"><span class="block">${createdDate}</span><span class="block text-xs">${createdTime}</span></td>
                 <td class="p-3">
                     ${order.mode === 'takeaway' ? 'À emporter' : 'Sur place'}
                 </td>
@@ -1745,6 +1751,9 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
     // CA-04 & CA-02 : Temps réel POS
     function initPosRealtime() {
         if (!state.restaurantId) return;
+        clearInterval(state.ordersPollingInterval);
+        const refreshVisibleOrders = () => { if (!document.hidden) fetchOrdersHistory(); };
+        state.ordersPollingInterval = setInterval(refreshVisibleOrders, 30000);
 
         if (state.realtimeClient) {
             state.realtimeClient.disconnect();
@@ -1755,7 +1764,7 @@ import { advanceOrder, renderOrderStep } from './order-actions.js';
         state.realtimeClient = createRealtimeClient({
             onDegraded(isDegraded) {
                 clearInterval(state.ordersPollingInterval);
-                state.ordersPollingInterval = isDegraded ? setInterval(fetchOrdersHistory, 5000) : null;
+                state.ordersPollingInterval = setInterval(refreshVisibleOrders, isDegraded ? 5000 : 30000);
             },
             onReconnect() {
                 fetchOrdersHistory();

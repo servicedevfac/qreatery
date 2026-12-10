@@ -25,7 +25,14 @@ class OrderController extends Controller
             ->when($request->filled('updated_after'), fn ($query) => $query->where('updated_at', '>', $request->date('updated_after')));
 
         $counts = null;
+        $todayCount = null;
         if ($request->boolean('include_payment_counts')) {
+            $dayStart = now($restaurant->timezone ?: config('app.timezone'))->startOfDay();
+            $dayEnd = $dayStart->copy()->addDay();
+            $todayCount = $restaurant->orders()
+                ->where('created_at', '>=', $dayStart->setTimezone(config('app.timezone')))
+                ->where('created_at', '<', $dayEnd->setTimezone(config('app.timezone')))
+                ->count();
             $aggregate = (clone $query)->toBase()->selectRaw("COUNT(*) as total_orders, SUM(CASE WHEN payment_status IN ('unpaid', 'partially_paid') THEN 1 ELSE 0 END) as unpaid_orders, SUM(CASE WHEN payment_status = 'paid' THEN 1 ELSE 0 END) as paid_orders")->first();
             $counts = ['all' => (int) $aggregate->total_orders, 'unpaid' => (int) $aggregate->unpaid_orders, 'paid' => (int) $aggregate->paid_orders];
         }
@@ -36,7 +43,7 @@ class OrderController extends Controller
 
         $response = OrderResource::collection($orders);
 
-        return $counts === null ? $response : $response->additional(['meta' => ['payment_counts' => $counts]]);
+        return $counts === null ? $response : $response->additional(['meta' => ['payment_counts' => $counts, 'orders_today_count' => $todayCount]]);
     }
 
     public function show(Restaurant $restaurant, Order $order): OrderResource
