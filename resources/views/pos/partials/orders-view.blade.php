@@ -32,7 +32,7 @@
             <thead class="sticky top-0 bg-gray-50/95 dark:bg-[#111827]/95 backdrop-blur-xs border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 uppercase tracking-wider font-black text-[13px] z-10">
                 <tr>
                     <th class="p-3.5">Numéro</th>
-                    <th class="p-3.5">Heure</th>
+                    <th class="p-3.5">Date et heure</th>
                     <th class="p-3.5">Service</th>
                     <th class="p-3.5">Total</th>
                     <th class="p-3.5">Paiement</th>
