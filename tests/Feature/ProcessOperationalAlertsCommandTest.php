@@ -19,6 +19,29 @@ class ProcessOperationalAlertsCommandTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_expiry_is_persisted_once_at_the_exact_deadline(): void
+    {
+        Notification::fake();
+        $this->travelTo(new \DateTimeImmutable('2026-12-17 12:00:00 UTC'));
+        $owner = User::factory()->create();
+        $restaurant = Restaurant::factory()->create();
+        RestaurantMembership::factory()->owner()->for($restaurant)->for($owner)->create();
+        $expired = Subscription::factory()->for($restaurant)->create(['status' => 'active', 'ends_at' => now(), 'grace_ends_at' => null]);
+        $grace = Subscription::factory()->for($restaurant)->create(['status' => 'active', 'ends_at' => now()->subDay(), 'grace_ends_at' => now()->addDay()]);
+        $endedGrace = Subscription::factory()->for($restaurant)->create(['status' => 'grace_period', 'ends_at' => now()->subDays(7), 'grace_ends_at' => now()]);
+        $suspended = Subscription::factory()->for($restaurant)->create(['status' => 'suspended', 'ends_at' => now()->subDay()]);
+
+        $this->artisan('alerts:process')->assertSuccessful();
+        $this->artisan('alerts:process')->assertSuccessful();
+        $this->assertSame(SubscriptionStatus::Expired, $expired->fresh()->status);
+        $this->assertSame(SubscriptionStatus::GracePeriod, $grace->fresh()->status);
+        $this->assertSame(SubscriptionStatus::Expired, $endedGrace->fresh()->status);
+        $this->assertSame(SubscriptionStatus::Suspended, $suspended->fresh()->status);
+        $this->assertDatabaseCount('subscription_status_histories', 3);
+        Notification::assertSentToTimes($owner, SubscriptionStatusChangedNotification::class, 3);
+        $this->travelBack();
+    }
+
     public function test_command_alerts_delayed_orders_only_once(): void
     {
         Notification::fake();

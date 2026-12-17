@@ -14,7 +14,7 @@ class SubscriptionResource extends JsonResource
             'id' => $this->id,
             'restaurant' => new RestaurantResource($this->whenLoaded('restaurant')),
             'plan' => new PlanResource($this->whenLoaded('plan')),
-            'status' => $this->status->value,
+            'status' => $this->resource->effectiveStatus()->value,
             'starts_at' => $this->starts_at,
             'ends_at' => $this->ends_at,
             'grace_ends_at' => $this->grace_ends_at,

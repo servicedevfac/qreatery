@@ -19,7 +19,7 @@ class SubscriptionController extends Controller
     {
         $subscriptions = Subscription::query()
             ->with(['plan', 'restaurant', 'payments.recorder', 'statusHistories.actor'])
-            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->string('status')->toString()))
+            ->when($request->filled('status'), fn ($query) => $query->havingEffectiveStatus($request->string('status')->toString()))
             ->when($request->filled('plan_id'), fn ($query) => $query->where('plan_id', $request->integer('plan_id')))
             ->when($request->filled('restaurant_id'), fn ($query) => $query->where('restaurant_id', $request->integer('restaurant_id')))
             ->when($request->filled('search'), function ($query) use ($request): void {
@@ -69,7 +69,7 @@ class SubscriptionController extends Controller
     {
         $subscriptions = $restaurant->subscriptions()
             ->with(['plan', 'restaurant'])
-            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->string('status')->toString()))
+            ->when($request->filled('status'), fn ($query) => $query->havingEffectiveStatus($request->string('status')->toString()))
             ->latest('starts_at')
             ->paginate();
 

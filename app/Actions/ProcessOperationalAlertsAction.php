@@ -116,25 +116,16 @@ class ProcessOperationalAlertsAction
         Subscription::query()
             ->with('restaurant.users')
             ->whereIn('status', [SubscriptionStatus::Trialing, SubscriptionStatus::Active, SubscriptionStatus::GracePeriod])
+            ->whereRaw("CASE WHEN status = 'grace_period' THEN COALESCE(grace_ends_at, ends_at) ELSE ends_at END <= ?", [now()])
             ->eachById(function (Subscription $subscription) use (&$count): void {
-                $targetStatus = null;
-
-                if ($subscription->status === SubscriptionStatus::GracePeriod && ($subscription->grace_ends_at ?? $subscription->ends_at)->isPast()) {
-                    $targetStatus = SubscriptionStatus::Expired;
-                } elseif (in_array($subscription->status, [SubscriptionStatus::Trialing, SubscriptionStatus::Active], true) && $subscription->ends_at->isPast()) {
-                    $targetStatus = $subscription->grace_ends_at?->isFuture()
-                        ? SubscriptionStatus::GracePeriod
-                        : SubscriptionStatus::Expired;
-                }
-
-                if ($targetStatus === null) {
-                    return;
-                }
-
                 $fromStatus = $subscription->status;
-                $changed = DB::transaction(function () use ($subscription, $fromStatus, $targetStatus): bool {
+                $changed = DB::transaction(function () use ($subscription, $fromStatus): bool {
                     $lockedSubscription = Subscription::query()->lockForUpdate()->findOrFail($subscription->id);
                     if ($lockedSubscription->status !== $fromStatus) {
+                        return false;
+                    }
+                    $targetStatus = $lockedSubscription->effectiveStatus();
+                    if ($targetStatus === $lockedSubscription->status) {
                         return false;
                     }
 

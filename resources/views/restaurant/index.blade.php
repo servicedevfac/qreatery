@@ -28,10 +28,10 @@
     // Vérification de l'état d'abonnement pour alerte éventuelle (DEC-07 / DEC-08)
     $activeSub = $restaurant?->subscriptions()->latest('id')->first();
     $graceAlert = null;
-    if ($activeSub && $activeSub->status->value === 'grace_period') {
-        $graceAlert = "Abonnement en période de grâce de 7 jours. Veuillez régulariser avant le " . ($activeSub->ends_at ? $activeSub->ends_at->copy()->addDays(7)->format('d/m/Y') : 'terme') . ".";
-    } elseif ($activeSub && $activeSub->status->value === 'expired') {
-        $graceAlert = "Abonnement expiré. Les nouvelles commandes clients sont suspendues. Les exports et le renouvellement restent accessibles.";
+    if ($activeSub && $activeSub->effectiveStatus()->value === 'grace_period') {
+        $graceAlert = "Abonnement en période de grâce. Veuillez régulariser avant le " . ($activeSub->grace_ends_at ?? $activeSub->ends_at)->format('d/m/Y') . ".";
+    } elseif ($activeSub && $activeSub->effectiveStatus()->value === 'expired') {
+        $graceAlert = "Abonnement expiré. Veuillez renouveler votre abonnement ou contacter l’administration.";
     }
 @endphp
 
