@@ -306,17 +306,24 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             var expiringCount = subscriptions.expiring_within_7_days || 0;
+            var expiredCount = subscriptions.expired || 0;
+            var graceCount = subscriptions.grace_period || 0;
             if (bannerExpiring) {
-                if (expiringCount > 0) {
+                if (expiredCount > 0 || graceCount > 0) {
+                    bannerExpiring.className = 'p-4 rounded-brand-lg border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100';
+                    if (bannerExpiringIcon) bannerExpiringIcon.className = 'w-9 h-9 rounded-brand flex items-center justify-center shrink-0 bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300';
+                    if (bannerExpiringTitle) bannerExpiringTitle.textContent = expiredCount + ' abonnement(s) expiré(s) · ' + graceCount + ' en période de grâce';
+                    if (bannerExpiringDesc) bannerExpiringDesc.textContent = 'Des échéances sont déjà dépassées. Vérifiez les renouvellements et les règlements.' + (expiringCount > 0 ? ' ' + expiringCount + ' échéance(s) dans les 7 prochains jours.' : '');
+                } else if (expiringCount > 0) {
                     bannerExpiring.className = 'p-4 rounded-brand-lg border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-100';
                     if (bannerExpiringIcon) bannerExpiringIcon.className = 'w-9 h-9 rounded-brand flex items-center justify-center shrink-0 bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300';
                     if (bannerExpiringTitle) bannerExpiringTitle.textContent = expiringCount + ' abonnement' + (expiringCount > 1 ? 's arrivent' : ' arrive') + ' à échéance dans les 7 jours';
-                    if (bannerExpiringDesc) bannerExpiringDesc.textContent = 'La période de grâce de 7 jours s’appliquera dès la date d’expiration.';
+                    if (bannerExpiringDesc) bannerExpiringDesc.textContent = 'Vérifiez les renouvellements avant l’échéance. Le délai de grâce dépend de chaque abonnement.';
                 } else {
                     bannerExpiring.className = 'p-4 rounded-brand-lg border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-100';
                     if (bannerExpiringIcon) bannerExpiringIcon.className = 'w-9 h-9 rounded-brand flex items-center justify-center shrink-0 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300';
-                    if (bannerExpiringTitle) bannerExpiringTitle.textContent = 'Aucun abonnement en fin d’échéance imminente';
-                    if (bannerExpiringDesc) bannerExpiringDesc.textContent = 'Tous les forfaits actifs ont une date de fin supérieure à 7 jours.';
+                    if (bannerExpiringTitle) bannerExpiringTitle.textContent = 'Aucun abonnement échu ou à échéance imminente';
+                    if (bannerExpiringDesc) bannerExpiringDesc.textContent = 'Aucun abonnement expiré, en période de grâce ou à échéance dans les 7 prochains jours.';
                 }
             }
         }

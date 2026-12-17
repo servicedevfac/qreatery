@@ -25,12 +25,13 @@ class DashboardController extends Controller
                     'suspended' => Restaurant::query()->where('status', RestaurantStatus::Suspended)->count(),
                 ],
                 'subscriptions' => [
-                    'active' => Subscription::query()->where('status', SubscriptionStatus::Active)->count(),
-                    'grace_period' => Subscription::query()->where('status', SubscriptionStatus::GracePeriod)->count(),
-                    'expired' => Subscription::query()->where('status', SubscriptionStatus::Expired)->count(),
+                    'active' => Subscription::query()->havingEffectiveStatus(SubscriptionStatus::Active)->count(),
+                    'grace_period' => Subscription::query()->havingEffectiveStatus(SubscriptionStatus::GracePeriod)->count(),
+                    'expired' => Subscription::query()->havingEffectiveStatus(SubscriptionStatus::Expired)->count(),
                     'expiring_within_7_days' => Subscription::query()
                         ->whereIn('status', [SubscriptionStatus::Trialing, SubscriptionStatus::Active, SubscriptionStatus::GracePeriod])
-                        ->whereBetween('ends_at', [$now, $now->copy()->addDays(7)])
+                        ->whereRaw("CASE WHEN status = 'grace_period' THEN COALESCE(grace_ends_at, ends_at) ELSE ends_at END > ?", [$now])
+                        ->whereRaw("CASE WHEN status = 'grace_period' THEN COALESCE(grace_ends_at, ends_at) ELSE ends_at END <= ?", [$now->copy()->addDays(7)])
                         ->count(),
                 ],
                 'subscription_revenue' => [
