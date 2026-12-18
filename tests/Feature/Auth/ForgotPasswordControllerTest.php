@@ -12,6 +12,14 @@ class ForgotPasswordControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_login_links_to_recovery_and_reset_link_opens_a_local_form(): void
+    {
+        $this->get('/login')->assertOk()->assertSeeText('Mot de passe oublié ?')->assertSee(route('password.request'), false);
+        $this->get('/forgot-password')->assertOk()->assertSeeText('Recevoir le lien');
+        $this->get('/reset-password/test-token?email=awa%40example.com')->assertOk()
+            ->assertSee('name="token" value="test-token"', false)->assertSee('value="awa@example.com"', false)->assertSeeText('Enregistrer mon mot de passe');
+    }
+
     public function test_sends_a_reset_link_to_an_existing_user(): void
     {
         Notification::fake();

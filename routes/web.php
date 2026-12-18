@@ -51,11 +51,11 @@ Route::get('api/v1/auth/email/verify/{id}/{hash}', VerifyEmailController::class)
     ->name('verification.verify');
 
 Route::get('/reset-password/{token}', function (Request $request, string $token) {
-    return redirect()->away(rtrim((string) config('app.frontend_url'), '/').'/reset-password?'.http_build_query([
-        'token' => $token,
-        'email' => $request->query('email'),
-    ]));
+    return view('auth.password-recovery', ['resetToken' => $token, 'email' => $request->string('email')->toString()]);
 })->middleware('guest')->name('password.reset');
+
+Route::get('/forgot-password', fn () => view('auth.password-recovery', ['resetToken' => null, 'email' => '']))
+    ->middleware('guest')->name('password.request');
 
 // Invitation d'un collaborateur : il crée son mot de passe à partir du lien reçu par e-mail.
 Route::get('/invitation/{token}', [AcceptInvitationController::class, 'show'])->name('invitation.show');
