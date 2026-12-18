@@ -103,6 +103,7 @@
                         <label for="portal-password" class="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                             Mot de passe
                         </label>
+                        <a href="{{ route('password.request') }}" class="text-xs font-semibold text-brand-orange hover:underline">Mot de passe oublié ?</a>
                     </div>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-xs">

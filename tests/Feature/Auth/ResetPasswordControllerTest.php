@@ -12,6 +12,15 @@ class ResetPasswordControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_password_reset_accepts_eight_characters_and_rejects_reusing_the_link(): void
+    {
+        $user = User::factory()->create();
+        $payload = ['email' => $user->email, 'token' => Password::createToken($user), 'password' => 'Abcdef12', 'password_confirmation' => 'Abcdef12'];
+        $this->postJson('/api/v1/auth/reset-password', $payload)->assertOk();
+        $this->assertTrue(Hash::check('Abcdef12', $user->fresh()->password));
+        $this->postJson('/api/v1/auth/reset-password', $payload)->assertUnprocessable();
+    }
+
     public function test_valid_token_resets_password_and_revokes_tokens(): void
     {
         $user = User::factory()->create(['email' => 'awa@example.com']);
