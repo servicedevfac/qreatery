@@ -6,6 +6,7 @@ if (form) {
         const message = document.getElementById('password-recovery-message');
         if (button.disabled) return;
         button.disabled = true;
+        message.className = 'text-sm text-gray-600 dark:text-gray-400';
         message.textContent = 'En cours…';
         try {
             const response = await fetch(form.action, {
@@ -14,6 +15,9 @@ if (form) {
                 body: JSON.stringify(Object.fromEntries(new FormData(form))),
             });
             const data = await response.json();
+            message.className = response.ok
+                ? 'text-sm font-semibold text-emerald-700 dark:text-emerald-400'
+                : 'text-sm font-semibold text-red-600 dark:text-red-400';
             message.textContent = Object.values(data.errors || {}).flat().join(' ') || data.message || 'Impossible de traiter la demande.';
             if (response.ok && form.dataset.reset === 'true') {
                 form.querySelectorAll('input[type="password"], input[data-password-field]').forEach(input => { input.value = ''; });
@@ -21,6 +25,7 @@ if (form) {
                 document.getElementById('password-recovery-login').focus();
             }
         } catch {
+            message.className = 'text-sm font-semibold text-red-600 dark:text-red-400';
             message.textContent = 'Impossible de traiter la demande. Vérifiez votre connexion et réessayez.';
         } finally {
             button.disabled = false;
