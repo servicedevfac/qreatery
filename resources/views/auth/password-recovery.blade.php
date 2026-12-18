@@ -36,7 +36,7 @@
                 @endforeach
                 <p class="text-xs text-gray-500">8 caractères minimum, avec une majuscule, une minuscule et un chiffre.</p>
             @endif
-            <p id="password-recovery-message" role="status" aria-live="polite" class="text-sm"></p>
+            <p id="password-recovery-message" role="status" aria-live="polite" class="text-sm text-center"></p>
             <button type="submit" class="w-full p-3 rounded-brand bg-brand-orange hover:bg-brand-orange-dark text-white font-bold disabled:opacity-60">{{ $resetToken ? 'Enregistrer mon mot de passe' : 'Recevoir le lien' }}</button>
         </form>
         <a id="password-recovery-login" href="{{ route('login') }}" class="inline-block text-sm font-semibold text-brand-orange hover:underline">Retour à la connexion</a>
